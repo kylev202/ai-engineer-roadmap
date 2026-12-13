@@ -1,6 +1,10 @@
 # AI Engineer Roadmap
 
-**Live site: https://kylev202.github.io/ai-engineer-roadmap/** (works on phone and desktop, and offline after the first visit)
+**▶ Start learning: https://kylev202.github.io/ai-engineer-roadmap/**
+
+Works on phone and desktop, installs like an app, and keeps working offline after the first visit.
+
+[![AI Engineer Roadmap](icons/social.png)](https://kylev202.github.io/ai-engineer-roadmap/)
 
 A free, self-paced roadmap of the concepts behind AI engineering: Python, data and maths,
 machine learning, how LLMs work, embeddings and RAG, evaluation, deployment, PyTorch and agents.
@@ -88,8 +92,9 @@ python3 -m http.server 8000
 
 ## Publish it with GitHub Pages
 
-Settings → Pages → Build and deployment → Deploy from a branch → `main`, folder `/ (root)`.
-The site appears at `https://<your-user>.github.io/ai-engineer-roadmap/`.
+This repo is published at https://kylev202.github.io/ai-engineer-roadmap/ from the `main` branch.
+To publish your own fork: Settings → Pages → Build and deployment → Deploy from a branch → `main`,
+folder `/ (root)`. It appears at `https://<your-user>.github.io/ai-engineer-roadmap/`.
 
 ## Change the content
 
@@ -99,8 +104,8 @@ The site appears at `https://<your-user>.github.io/ai-engineer-roadmap/`.
 
 ## Contributing
 
-Corrections and improvements are welcome. Open an issue for a mistake in a lesson, a broken link
-or an idea for a new module, or send a pull request. Please run `node test/run.js` before you do.
+Corrections and improvements are welcome. [Open an issue](https://github.com/kylev202/ai-engineer-roadmap/issues/new)
+for a mistake in a lesson, a broken link or an idea for a new module, or send a pull request. Please run `node test/run.js` before you do.
 
 ## Tests
 

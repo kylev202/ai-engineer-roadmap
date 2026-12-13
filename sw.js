@@ -1,7 +1,7 @@
 // Offline support. Network first (so updates show up straight away), falling back to the
 // cached copy when offline or the network is slow. Bump CACHE when releasing.
 // Only this app's own caches are cleared: other apps on the same site keep theirs.
-const CACHE = 'aier-v1.0.0';
+const CACHE = 'aier-v1.0.1';
 const UNITS = ["u01", "u02", "u03", "u04", "u05", "u06", "u07", "u08", "u09", "u10"];
 const SHELL = ['./', './index.html', './store.js', './py-worker.js', './data/plan.json', './manifest.webmanifest',
   './icons/apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon.svg', './icons/favicon-32.png',

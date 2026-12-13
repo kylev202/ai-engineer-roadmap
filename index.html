@@ -5,7 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
 <title>AI Engineer Roadmap</title>
-<meta name="description" content="A free, self-paced roadmap of the concepts behind AI engineering: Python, data, maths, machine learning, LLMs, RAG and agents, with a short lesson for every step.">
+<meta name="description" content="A free, self-paced roadmap of the concepts behind AI engineering: Python, data, maths, machine learning, LLMs, RAG and agents. 89 short lessons and two real projects, no sign-up.">
+<link rel="canonical" href="https://kylev202.github.io/ai-engineer-roadmap/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Engineer Roadmap">
+<meta property="og:title" content="AI Engineer Roadmap: learn AI engineering at your own pace">
+<meta property="og:description" content="A free, self-paced roadmap of the concepts behind AI engineering: Python, data, maths, machine learning, LLMs, RAG and agents. 89 short lessons and two real projects, no sign-up.">
+<meta property="og:url" content="https://kylev202.github.io/ai-engineer-roadmap/">
+<meta property="og:image" content="https://kylev202.github.io/ai-engineer-roadmap/icons/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Engineer Roadmap: a free, self-paced lesson path from Python to LLMs, RAG and agents">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Engineer Roadmap">
+<meta name="twitter:description" content="A free, self-paced roadmap of the concepts behind AI engineering: Python, data, maths, machine learning, LLMs, RAG and agents. 89 short lessons and two real projects, no sign-up.">
+<meta name="twitter:image" content="https://kylev202.github.io/ai-engineer-roadmap/icons/social.png">
 <meta name="apple-mobile-web-app-title" content="AI Roadmap">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
@@ -796,6 +810,8 @@ function viewProfile() {
   </div>
   ${rules.length ? `<section class="sec"><h2 class="head">How to use this roadmap</h2><ul class="rules small">${rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul>
    <p class="small muted" style="margin-top:var(--s3)">Your progress is saved in this browser only. Nothing is sent anywhere.</p></section>` : ''}
+  <section class="sec"><h2 class="head">About</h2><p class="small">A free, open-source study path. Found a mistake or have an idea for a lesson? Tell us.</p>
+  <ul class="links small" style="margin-top:var(--s2)"><li><a href="https://github.com/kylev202/ai-engineer-roadmap" target="_blank" rel="noopener">Source code and lessons on GitHub</a></li><li><a href="https://github.com/kylev202/ai-engineer-roadmap/issues/new" target="_blank" rel="noopener">Report a mistake or suggest a lesson</a></li></ul></section>
   ${reportsSec()}
   <section class="sec"><h2 class="head">Recent changes</h2>
   ${act.length ? `<ul class="list small">${act.map(a => `<li style="padding:var(--s3) 0">${esc(a.summary || a.action)}<br><span class="meta">${esc(fWhen(a.at))}</span></li>`).join('')}</ul>` : '<p class="small muted">Nothing changed yet. Ticks and notes show here.</p>'}</section>`;
