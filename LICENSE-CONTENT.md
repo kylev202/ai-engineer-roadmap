@@ -8,7 +8,9 @@ give appropriate credit, link to the license, and say if you made changes.
 
 Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
 
-Suggested credit: "Based on the AI Engineer Roadmap (https://github.com/kylev202/ai-engineer-roadmap), CC BY 4.0."
+Copyright (c) 2026 Kyle Vu.
+
+Suggested credit: "Based on the AI Engineer Roadmap by Kyle Vu (https://github.com/kylev202/ai-engineer-roadmap), CC BY 4.0."
 
 The external pages the lessons link to (courses, documentation, practice problems) belong to
 their own owners and keep their own licenses.
