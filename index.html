@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<title>AI Engineer Roadmap</title>
+<meta name="description" content="A free, self-paced roadmap of the concepts behind AI engineering: Python, data, maths, machine learning, LLMs, RAG and agents, with a short lesson for every step.">
+<meta name="apple-mobile-web-app-title" content="AI Roadmap">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<script src="store.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+/* VOICE: a lesson app's path, a blunt tutor, a pilot's logbook.
+   IDEA: the roadmap is a self-paced lesson path. Units are banners, modules are stops on a drawn track, checkpoints are chests.
+   No dates: where you are is simply the first module with a lesson left to do.
+   COLOUR: a bright lesson-app palette (green = the main action and green stages, blue = blue stages and selection,
+   gold = checkpoints and the goal). White labels sit on the bright fills; coloured text on
+   light grounds uses deeper shades of the same hues so it passes.
+   TYPE: Rubik only, tabular figures. LAYOUT: one 600px column, bottom tab bar, sheets for detail. */
+:root{
+  color-scheme:light; /* light only: light-dark() below always resolves to its first value */
+  --g:#58cc02;--g-e:#58a700;--g-ink:light-dark(#357a00,#7ed957);
+  --b:#1cb0f6;--b-e:#1899d6;--b-ink:light-dark(#0b6ea8,#5fc7ff);
+  --sel-bg:light-dark(#ddf4ff,#1b3a4b);--sel-ink:light-dark(#0b6ea8,#7fd3ff);--sel-line:light-dark(#84d8ff,#3f85a7);
+  --gold:#ffc800;--gold-e:#e0a800;--on-gold:#fff;
+  --ok-bg:light-dark(#d7ffb8,#1f3a14);--ok-ink:light-dark(#2f6e00,#9be26a);
+  --no-bg:light-dark(#ffdfe0,#3d1a1c);--no-ink:light-dark(#c42b2b,#ff8a8a);--no-fill:#ff4b4b;--no-edge:#ea2b2b;
+  --idle:light-dark(#e5e5e5,#37464f);--idle-e:light-dark(#afafaf,#202f36);--idle-ic:light-dark(#afafaf,#52656d);
+  --bg:light-dark(#fff,#131f24);
+  --surface:light-dark(#f7f7f7,#202f36);
+  --surface-2:light-dark(#e5e5e5,#37464f);
+  --ink:light-dark(#3c3c3c,#f1f7fb);
+  --ink-muted:light-dark(#6f6f6f,#a3b4bc);
+  --border:light-dark(#e5e5e5,#37464f);
+  --border-strong:light-dark(#afafaf,#52656d);
+  --accent:var(--g);
+  --on-accent:#fff;
+  --focus:var(--b-ink);
+  --danger:light-dark(#c42b2b,#ff7a7a);
+  --line-break:var(--g);
+  --line-sem:var(--b);
+  --on-line:#fff;
+  --btn-bg:var(--g);--btn-edge:var(--g-e);
+  --btn-ink:#fff;
+  --scrim:light-dark(rgb(0 0 0 / .45),rgb(0 0 0 / .6));
+  --font:"Rubik","Helvetica Neue",Arial,system-ui,sans-serif;
+  --t-meta:0.8125rem;--t-small:0.9375rem;--t-body:1.0625rem;--t-head:1.375rem;--t-title:1.875rem;--t-display:3.5rem;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:72px;
+  --col:600px;--gutter:18px;--r-ctl:14px;--r-sheet:20px;--r-full:999px;--bar-h:62px;--tab-h:60px;--row-min:56px;--hit:44px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--s7)}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--w,400) var(--t-body)/1.42 var(--font);font-variant-numeric:tabular-nums lining-nums;font-synthesis:none;overflow-x:clip;min-height:100dvh;-webkit-tap-highlight-color:transparent}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+h1,h2,h3{margin:0;text-wrap:balance;font-weight:800}
+p{margin:0;text-wrap:pretty}
+a{color:inherit;text-underline-offset:3px}
+main{max-width:var(--col);margin:0 auto;padding:max(var(--s4),env(safe-area-inset-top)) max(var(--gutter),env(safe-area-inset-right)) calc(var(--tab-h) + var(--s7) + env(safe-area-inset-bottom)) max(var(--gutter),env(safe-area-inset-left))}
+.title{font-size:var(--t-title);line-height:1.08;letter-spacing:-.015em}
+.head{font-size:var(--t-head);line-height:1.2;font-weight:700;letter-spacing:-.005em}
+.meta{font-size:var(--t-meta);line-height:1.35;color:var(--ink-muted)}
+.small{font-size:var(--t-small);line-height:1.4}
+.muted{color:var(--ink-muted)}
+.strong{font-weight:700}
+.sec{margin-top:var(--s6)}
+.sec>h2{font-size:var(--t-head);line-height:1.2;font-weight:700;margin-bottom:var(--s3)}
+.row-between{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3)}
+.nowrap{white-space:nowrap}
+
+/* Module header */
+.wk{display:grid;gap:var(--s1);padding-top:var(--s2)}
+.wk h1{display:grid;gap:var(--s1);text-wrap:balance}
+.wk-num{display:block;font-size:var(--t-display);line-height:.95;letter-spacing:-.025em;font-weight:800}
+.wk-goal{display:block;font-size:var(--t-head);line-height:1.2;font-weight:700;letter-spacing:0}
+.pace{font-size:var(--t-small);font-weight:700;margin-top:var(--s2)}
+
+/* Rail list: lessons are stops on the module's stretch of line */
+.rail{list-style:none;margin:var(--s4) 0 0;padding:0}
+.rail>li{--line:var(--line-break);position:relative}
+.rail>li.sem{--line:var(--line-sem)}
+.rail.quiet>li{--line:var(--border-strong)}
+/* the module's stretch of line: solid = green stage, cased (two rails) = blue stage, so the code survives grayscale */
+.rail>li::before{content:"";position:absolute;left:13px;top:0;bottom:0;width:4px;background:var(--line)}
+.rail>li.sem::before{background:linear-gradient(90deg,var(--line) 0 1.5px,transparent 1.5px 2.5px,var(--line) 2.5px 4px)}
+.rail>li:first-child::before{top:6px}.rail>li:last-child::before{bottom:6px}
+.rail.norail>li::before{display:none}
+.stop{display:grid;grid-template-columns:30px 1fr;gap:var(--s3);align-items:start;width:100%;min-height:var(--row-min);padding:var(--s3) 0;border:0;background:none;text-align:left;position:relative}
+.stop .dot{width:30px;height:30px;border-radius:50%;background:var(--bg);border:3px solid var(--line);display:grid;place-items:center;transition:background-color .16s var(--ease),transform .16s var(--ease)}
+.stop .dot svg{width:16px;height:16px;stroke:var(--on-line);stroke-width:3;fill:none;opacity:0;transform:scale(.6);transition:opacity .16s var(--ease),transform .16s var(--ease)}
+.stop[aria-checked=true] .dot{background:var(--line)}
+.stop[aria-checked=true] .dot svg{opacity:1;transform:none}
+.stop[aria-checked=true] .txt{color:var(--ink-muted)}
+.stop:active .dot{transform:scale(.92)}
+.stop .txt{padding-top:3px;text-wrap:pretty}
+.item>span,dd,td,.slip{text-wrap:pretty}
+.stop .when{display:block;margin-top:2px}
+.stop.cp .dot{border-color:var(--gold-e);box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 7px var(--gold)}
+.stop.cp[aria-checked=true] .dot{background:var(--gold);border-color:var(--gold);box-shadow:none}
+.stop.cp .dot svg{stroke:var(--on-gold)}
+.stop:disabled{cursor:default}
+/* Task rows with details: the dot ticks, the name opens the task sheet. */
+.stop.two .tick{width:44px;height:44px;margin:-7px;padding:0;border:0;background:none;display:grid;place-items:center;color:inherit}
+.stop.two .tick:disabled{cursor:default}
+.tick[aria-checked=true] .dot{background:var(--line)}
+.tick[aria-checked=true] .dot svg{opacity:1;transform:none}
+.tick:active .dot{transform:scale(.92)}
+.stop.two:has(.tick[aria-checked=true]) .txt{color:var(--ink-muted)}
+.stop.two .more{display:flex;justify-content:space-between;align-items:start;gap:var(--s2);width:100%;min-height:var(--hit);margin:0;padding:3px 0 0;border:0;background:none;color:inherit;font:inherit;text-align:left}
+.stop.two .more .txt{padding-top:0}
+.more .chev{flex:none;width:18px;height:18px;margin-top:3px;stroke:var(--ink-muted);stroke-width:2;fill:none}
+.wk-can{margin-top:var(--s3)}
+.tdet{padding:0 0 var(--s4) calc(30px + var(--s3))}
+.more .chev{transition:transform .16s var(--ease)}
+.more[aria-expanded=true] .chev{transform:rotate(90deg)}
+.tsec{margin-top:var(--s4)}
+.tsec:first-child{margin-top:0}
+.tsec h3{margin:0;font-size:var(--t-small);font-weight:700;color:var(--ink-muted)}
+.tsec p{margin:var(--s1) 0 0}
+.steps{margin:var(--s1) 0 0;padding-left:1.3em}
+.steps li,.links li{margin-top:var(--s2)}
+.links{list-style:none;margin:0;padding:0}
+.wtag{font-size:var(--t-meta);color:var(--ink-muted);font-weight:700}
+.lcode{display:block;font-size:var(--t-meta);color:var(--ink-muted);font-weight:700;letter-spacing:.02em}
+.by{font-weight:700;color:var(--ink)}
+details.later{margin-top:var(--s3);border-top:1px solid var(--border)}
+details.later>summary{min-height:var(--hit);display:flex;align-items:center;font-weight:700;cursor:pointer;list-style:none;padding:var(--s3) 0}
+details.later>summary::-webkit-details-marker{display:none}
+details.later>summary::after{content:"Show";margin-left:auto;font-size:var(--t-meta);color:var(--ink-muted)}
+details.later[open]>summary::after{content:"Hide"}
+.danger{color:var(--danger)}
+
+/* Progress meter */
+.meter{--line:var(--line-break);height:16px;border-radius:8px;background:var(--surface-2);position:relative;overflow:hidden;margin:var(--s2) 0 var(--s3)}
+.meter.sem{--line:var(--line-sem)}
+.meter>b{position:absolute;inset:0 auto 0 0;background:var(--line);border-radius:8px;transition:width .3s var(--ease)}
+.meter>i{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(100% / var(--n) - 2px),var(--bg) 0 calc(100% / var(--n)))}
+.meter.plain>i{display:none}
+.meter.plain{height:16px;border-radius:8px}
+.meter.plain>b{background:var(--g);border-radius:8px}
+
+/* Controls */
+.btn{min-height:48px;margin-bottom:4px;padding:0 var(--s5);border-radius:var(--r-ctl);border:0;background:var(--btn-bg);color:var(--btn-ink);box-shadow:0 4px 0 var(--btn-edge);font-weight:700;font-size:var(--t-body);white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2)}
+.btn.sec2{background:var(--bg);color:var(--b-ink);border:2px solid var(--border);box-shadow:0 4px 0 var(--border)}
+.btn.wide{width:100%}
+.btn:active{transform:translateY(4px);box-shadow:none}
+.btn[aria-busy=true]{opacity:.6}
+.btn:disabled{opacity:.45;cursor:default}
+.linkbtn{min-height:var(--hit);border:0;background:none;padding:0;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+label.f{display:grid;gap:var(--s1);margin-top:var(--s4);font-weight:700;font-size:var(--t-small)}
+label.f .hint{font-weight:400;color:var(--ink-muted);font-size:var(--t-meta)}
+input.in,textarea.in,select.in{width:100%;min-height:var(--hit);padding:var(--s2) var(--s3);border:2px solid var(--border);border-radius:var(--r-ctl);background:var(--surface);font-size:var(--t-body);font-weight:500}
+.in:focus{border-color:var(--b-ink);outline:none}
+textarea.in{min-height:112px;resize:vertical;line-height:1.42}
+.in::placeholder{color:var(--ink-muted);opacity:1}
+.err{color:var(--danger);font-weight:700;font-size:var(--t-meta)}
+.seg{display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));gap:var(--s1);background:var(--bg);border:2px solid var(--border);padding:var(--s1);border-radius:var(--r-ctl)}
+.seg button{min-height:var(--hit);border:0;border-radius:calc(var(--r-ctl) - var(--s1));background:transparent;font-weight:700;font-size:var(--t-small);line-height:1.15;padding:var(--s1)}
+.seg button[aria-pressed=true]{background:var(--sel-bg);color:var(--sel-ink);box-shadow:inset 0 0 0 2px var(--sel-line)}
+
+/* Lists, ledger, tables */
+.list{list-style:none;margin:0;padding:0}
+.list>li{border-top:2px solid var(--border)}
+.list>li:last-child{border-bottom:2px solid var(--border)}
+.item{display:grid;grid-template-columns:22px 1fr auto;gap:var(--s3);align-items:center;width:100%;min-height:var(--row-min);padding:var(--s2) 0;border:0;background:none;text-align:left}
+.item .end{text-align:right}
+.glyph{width:22px;height:22px}
+.glyph circle{fill:none;stroke:var(--g-e);stroke-width:2.5}
+.glyph .f{fill:var(--g);stroke:none}
+.ledger{display:grid;gap:var(--s6);margin-top:var(--s6)}
+.ledger>section{padding-top:var(--s4);border-top:2px solid var(--border)}
+.focal{margin-top:var(--s4)}
+.fig-xl{font-size:var(--t-display);font-weight:800;line-height:1;letter-spacing:-.02em}
+.fig-xl .head{letter-spacing:0;font-weight:700}
+.meter.stack>b{background:var(--g)}
+.about{margin-top:var(--s4)}
+.about[open]>summary{border-bottom:0}
+.fig{font-size:var(--t-head);font-weight:800;line-height:1.1}
+.chart{position:relative;height:180px;margin-top:var(--s3)}
+.chart>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+table{width:100%;border-collapse:collapse;font-size:var(--t-small)}
+th{font-weight:700;text-align:left;color:var(--ink-muted);font-size:var(--t-meta);padding:var(--s2) var(--s2) var(--s2) 0;border-bottom:1px solid var(--border)}
+td{padding:var(--s3) var(--s2) var(--s3) 0;border-bottom:1px solid var(--border);vertical-align:top}
+td.num,th.num{text-align:right;padding-right:0;white-space:nowrap}
+dl.spec{margin:var(--s4) 0 0;display:grid;gap:var(--s3)}
+dl.spec dt{font-weight:700;font-size:var(--t-small)}
+dl.spec dd{margin:2px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);margin-top:var(--s3);font-size:var(--t-meta);color:var(--ink-muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:18px;height:6px;border-radius:3px;display:inline-block}
+.sw.dash{background:repeating-linear-gradient(90deg,var(--border-strong) 0 5px,transparent 5px 9px);height:3px}
+
+/* Roadmap: a winding path in the style of a lesson map. Months are banners, weeks are raised round nodes,
+   checkpoints are chests, the finish is the trophy. Its own rounded type and bright palette, this tab only. */
+.path{list-style:none;margin:var(--s5) 0 0;padding:0}
+.unit+.unit{margin-top:var(--s6)}
+.banner{--u:var(--g);--ue:var(--g-e);position:sticky;top:calc(var(--bar-h) + env(safe-area-inset-top) + var(--s2));z-index:5;display:grid;grid-template-columns:1fr auto;gap:0 var(--s3);align-items:center;width:100%;padding:var(--s3) var(--s4);border:0;border-radius:var(--r-sheet);background:var(--u);color:#fff;font-family:inherit;text-align:left;box-shadow:0 5px 0 var(--ue);transition:transform .1s var(--ease),box-shadow .1s var(--ease)}
+.banner.sem{--u:var(--b);--ue:var(--b-e)}
+.banner:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ue)}
+.banner .b-name{font-size:var(--t-head);font-weight:800;line-height:1.15}
+.banner .b-theme{font-size:var(--t-small);font-weight:500;line-height:1.3}
+.banner .b-side{grid-column:2;grid-row:1/span 2;text-align:right;font-size:var(--t-meta);font-weight:500;line-height:1.2}
+.banner .b-side b{display:block;font-size:var(--t-head);font-weight:800}
+.phase{margin:0 0 var(--s3);display:flex;align-items:center;gap:var(--s2);font-size:var(--t-small);font-weight:500;color:var(--ink-muted)}
+.phase::before{content:"";flex:none;width:18px;height:6px;border-radius:3px;background:var(--line-break)}
+.phase.sem::before{background:linear-gradient(var(--line-sem) 0 2px,transparent 2px 4px,var(--line-sem) 4px 6px)}
+.unit+.phase{margin-top:var(--s6)}
+/* the track: drawn behind the stops, joining them in order (solid = green stage, cased = blue stage) */
+.nodes{position:relative}
+.track{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.nodes>li>*{position:relative;z-index:1}
+.nodes{--amp:clamp(44px,17vw,100px);list-style:none;margin:var(--s5) 0 0;padding:0;display:grid;justify-items:center;gap:var(--s4)}
+.nodes>li{display:grid;justify-items:center;width:max-content;max-width:100%;transform:translateX(calc(var(--x) * var(--amp)))}
+.nodes>li.is-here{padding-top:40px;transform:none}
+.node{--u:var(--g);--ue:var(--g-e);--uink:var(--g-ink);--face:var(--idle);--edge:var(--idle-e);--ic:var(--idle-ic);position:relative;width:88px;height:88px;padding:0;border:0;border-radius:50%;background:none;display:grid;place-items:center}
+.node.sem{--u:var(--b);--ue:var(--b-e);--uink:var(--b-ink)}
+.node .disc{position:relative;width:70px;height:63px;margin-top:-8px;border-radius:50%;background:var(--face);box-shadow:0 8px 0 var(--edge);display:grid;place-items:center;color:var(--ic);transition:transform .1s var(--ease),box-shadow .1s var(--ease)}
+.node:active .disc{transform:translateY(6px);box-shadow:0 2px 0 var(--edge)}
+.node .disc svg{width:34px;height:34px}
+.node.cp .disc svg{width:40px;height:40px}
+.node.done,.node.here{--face:var(--u);--edge:var(--ue);--ic:#fff}
+/* lessons done in this module, as a ring round the node */
+.node.ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--u) calc(var(--p) * 1%),var(--idle) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px))}
+.node.cp.done,.node.goal{--face:var(--gold);--edge:var(--gold-e);--ic:var(--on-gold)}
+.node.goal{cursor:default}
+.node.goal:active .disc{transform:none;box-shadow:0 8px 0 var(--edge)}
+.nlabel{margin-top:var(--s1);padding:2px var(--s2);border-radius:var(--r-ctl);background:var(--bg);max-width:176px;text-align:center;font-size:var(--t-small);line-height:1.25;font-weight:700;text-wrap:balance}
+.nlabel .meta{display:block;font-weight:500;margin-top:2px}
+.here-tag{position:absolute;bottom:calc(100% + 4px);left:50%;translate:-50% 0;white-space:nowrap;padding:6px var(--s3);border-radius:var(--r-ctl);background:var(--bg);border:2px solid var(--idle);color:var(--uink);font-size:var(--t-small);font-weight:700;animation:bob .5s var(--ease) 2 alternate}
+.here-tag::after{content:"";position:absolute;top:100%;left:50%;width:11px;height:11px;background:var(--bg);border:2px solid var(--idle);border-width:0 2px 2px 0;translate:-50% -5px;rotate:45deg}
+@keyframes bob{to{transform:translateY(-4px)}}
+.goal-txt{max-width:300px;text-align:center;margin-top:var(--s2);font-weight:500}
+
+/* Roadmap top bar: where you are and how far along, always in reach (like the stats bar in a lesson app) */
+.topbar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:var(--s3);margin:calc(-1 * max(var(--s4),env(safe-area-inset-top))) calc(-1 * var(--gutter)) 0;padding:calc(env(safe-area-inset-top) + var(--s2)) var(--gutter) var(--s2);background:var(--bg);border-bottom:2px solid var(--border)}
+.chip{min-height:var(--hit);display:inline-flex;align-items:center;gap:6px;padding:0 var(--s3);border-radius:var(--r-ctl);border:2px solid var(--border);border-bottom-width:4px;background:var(--bg);font-weight:800;font-size:var(--t-small);white-space:nowrap}
+.chip .muted{font-weight:700}
+.chip svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--b-ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.chip:active{transform:translateY(2px);border-bottom-width:2px}
+.chip.static:active{transform:none;border-bottom-width:4px}
+.rules{margin:var(--s2) 0 0;padding-left:1.2em}
+.rules li+li{margin-top:var(--s2)}
+.rm>.title{margin-top:var(--s5)}
+.here-go{margin-top:var(--s3)}
+.here-next{max-width:280px;text-align:center;margin-top:0;padding:2px var(--s2);border-radius:var(--r-ctl);background:var(--bg)}
+.start-hero{margin:var(--s4) 0 0}
+.start-hero+.meta{margin-top:var(--s1)}
+
+/* Lesson player: full screen, one step at a time (teaching cards, then a quiz), like a lesson in a language app */
+.lesson{position:fixed;inset:0;z-index:60;background:var(--bg);display:grid;grid-template-rows:auto 1fr auto}
+.ls-top{display:flex;align-items:center;gap:var(--s3);max-width:var(--col);width:100%;margin:0 auto;padding:max(var(--s3),env(safe-area-inset-top)) var(--gutter) var(--s3)}
+.ls-top .x{border:0}
+.ls-top .meter{flex:1;margin:0}
+.ls-body{overflow:auto;max-width:var(--col);width:100%;margin:0 auto;padding:var(--s4) var(--gutter) var(--s6)}
+.ls-kicker{font-size:var(--t-small);font-weight:500;color:var(--b-ink)}
+.ls-body h2{font-size:var(--t-head);line-height:1.2;margin:var(--s2) 0 var(--s4)}
+.ls-body p+p{margin-top:var(--s3)}
+.ls-code{margin:var(--s4) 0 0;padding:var(--s4);border-radius:var(--r-ctl);background:var(--surface);border:2px solid var(--border);overflow-x:auto;font:600 0.875rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+.ls-src{margin-top:var(--s4);font-size:var(--t-meta);color:var(--ink-muted)}
+.opts{display:grid;gap:var(--s3);margin-top:var(--s2)}
+.opt{width:100%;min-height:56px;padding:var(--s3) var(--s4);border-radius:var(--r-ctl);border:2px solid var(--border);border-bottom-width:4px;background:var(--bg);text-align:left;font-weight:500;line-height:1.3}
+.opt[aria-checked=true]{border-color:var(--sel-line);background:var(--sel-bg);color:var(--sel-ink)}
+.opt.right{border-color:var(--g);background:var(--ok-bg);color:var(--ok-ink)}
+.opt.wrong{border-color:var(--no-fill);background:var(--no-bg);color:var(--no-ink)}
+.opt:disabled{cursor:default}
+.ls-foot{border-top:2px solid var(--border);padding:var(--s4) var(--gutter) max(var(--s4),env(safe-area-inset-bottom))}
+.ls-foot.ok{background:var(--ok-bg);border-color:transparent}
+.ls-foot.no{background:var(--no-bg);border-color:transparent}
+.ls-foot>div{max-width:var(--col);margin:0 auto;display:grid;gap:var(--s3)}
+.ls-fb h3{font-size:var(--t-head);color:var(--ok-ink)}
+.ls-foot.no .ls-fb h3,.ls-foot.no .ls-fb p{color:var(--no-ink)}
+.ls-foot.ok .ls-fb p{color:var(--ok-ink)}
+.ls-foot.no .btn{--btn-bg:var(--no-fill);--btn-edge:var(--no-edge)}
+.ls-end{text-align:center;display:grid;justify-items:center;gap:var(--s3);padding-top:var(--s6)}
+.ls-end .disc{width:96px;height:88px;border-radius:50%;background:var(--gold);box-shadow:0 8px 0 var(--gold-e);display:grid;place-items:center;color:var(--on-gold)}
+.ls-end .disc svg{width:48px;height:48px}
+.ls-end ul{text-align:left;width:100%}
+.start-ls{margin-bottom:var(--s4)}
+/* Lesson text: formatted paragraphs, lists, inline code, output and tips */
+.ls-text p+p,.ls-text p+.ls-list,.ls-text .ls-list+p{margin-top:var(--s3)}
+.ls-list{margin:var(--s2) 0 0;padding-left:1.2em}
+.ls-list li+li{margin-top:var(--s2)}
+.ls-list li::marker{color:var(--g)}
+.ls-text strong,.ls-tip strong{font-weight:700}
+.ls-body :not(pre)>code{font:500 .9em/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:1px 5px;border-radius:6px;background:var(--surface);border:1px solid var(--border);overflow-wrap:anywhere}
+.ls-out{margin-top:var(--s2);padding:var(--s2) var(--s4) var(--s3);border-radius:var(--r-ctl);background:var(--surface-2)}
+.ls-out pre{margin:var(--s1) 0 0;overflow-x:auto;font:600 0.875rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.ls-tip{margin-top:var(--s4);padding:var(--s3) var(--s4);border-radius:var(--r-ctl);background:var(--sel-bg);color:var(--ink);border:2px solid var(--sel-line);font-size:var(--t-small)}
+.ls-tip>strong:first-child{color:var(--sel-ink);margin-right:var(--s1)}
+.ls-kicker.k-example{color:var(--g-ink)}
+.ls-kicker.k-mistake{color:var(--danger)}
+.ls-kicker.k-real{color:var(--b-ink)}
+.ls-kicker.k-try,.ls-kicker.k-check{color:var(--g-ink)}
+.ls-kicker.k-warm,.ls-kicker.k-explain{color:var(--b-ink)}
+/* /teach: explain it back (write first, then compare with the key points and rate yourself) */
+.ex-l{display:block;font-size:var(--t-small);color:var(--ink-muted);margin-bottom:var(--s2)}
+.ex-ta{width:100%;min-height:128px;padding:var(--s3);border:2px solid var(--border);border-radius:var(--r-ctl);background:var(--surface);font-size:var(--t-body);line-height:1.42;resize:vertical}
+.ex-ta[readonly]{color:var(--ink-muted)}
+.ex-key{margin-top:var(--s4);padding:var(--s3) var(--s4);border-radius:var(--r-ctl);background:var(--ok-bg);border:2px solid var(--g)}
+.ex-key h3{font-size:var(--t-small);color:var(--ok-ink)}
+.ex-key .ls-list{margin-top:var(--s1)}
+.ex-q{margin-top:var(--s4);font-weight:700}
+.ex-rate{margin-top:var(--s2)}
+.ex-fb{margin-top:var(--s3);font-size:var(--t-small)}
+.ls-ask{color:var(--ink-muted)}
+.note details{margin-top:var(--s2)}
+.note summary{cursor:pointer;font-weight:700;color:var(--b-ink)}
+.ls-fig{margin:var(--s4) 0 0;padding:var(--s3) var(--s3) var(--s2);border:2px solid var(--border);border-radius:var(--r-ctl);background:var(--bg)}
+.ls-fig svg{display:block;width:100%;height:auto;font-family:var(--font);overflow:visible}
+.ls-fig figcaption{margin-top:var(--s2);text-wrap:pretty}
+.ls-fig .s1{animation:fig-in .35s var(--ease) .15s both}
+.ls-fig .s2{animation:fig-in .35s var(--ease) .75s both}
+.ls-fig .s3{animation:fig-in .35s var(--ease) 1.35s both}
+.ls-fig .s4{animation:fig-in .35s var(--ease) 1.95s both}
+@keyframes fig-in{from{opacity:0}}
+/* Lesson motion: each one answers "what just happened" (.unslop/motion.md) */
+.ls-top{position:relative}
+.ls-streak{position:absolute;left:calc(var(--gutter) + var(--hit) + var(--s3));top:calc(100% - var(--s2));font-size:var(--t-meta);font-weight:700;color:var(--g-ink);opacity:0;transition:opacity .2s var(--ease)}
+.ls-streak.on{opacity:1}
+.ls-streak.pop{animation:streak .4s var(--ease)}
+.ls-bar>b{transition:width .45s var(--ease),background-color .3s var(--ease)}
+.ls-bar.hot>b{background:var(--gold)}
+.ls-body.slide{animation:slide-in .26s var(--ease)}
+.opt.pop{animation:press .18s var(--ease)}
+.opt.right{animation:bounce .32s var(--ease)}
+.opt.wrong{animation:shake .34s var(--ease)}
+.ls-foot.ok,.ls-foot.no{animation:rise-up .22s var(--ease)}
+@keyframes slide-in{from{opacity:0;transform:translateX(28px)}}
+@keyframes press{45%{transform:scale(.96)}}
+@keyframes bounce{40%{transform:scale(1.04)}}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes rise-up{from{transform:translateY(100%)}}
+@keyframes streak{40%{transform:scale(1.3)}}
+/* Finish: the trophy lands, a short burst, stats rise and count up */
+.burst{position:relative;display:grid;place-items:center}
+.burst i{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--gold);opacity:0;animation:fly .7s var(--ease) .2s}
+.burst i:nth-child(3n+1){background:var(--g)}.burst i:nth-child(3n+2){background:var(--b)}
+.ls-end .disc{animation:land .5s var(--ease)}
+@keyframes fly{0%{opacity:1;transform:rotate(var(--a)) translateY(0) scale(.5)}100%{opacity:0;transform:rotate(var(--a)) translateY(-96px) scale(1)}}
+@keyframes land{0%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.12)}}
+.stats{list-style:none;margin:var(--s2) 0 0;padding:0;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.stats li{--c:var(--g);--ci:var(--g-ink);text-align:center;border:2px solid var(--c);border-radius:var(--r-ctl);overflow:hidden;animation:rise .4s var(--ease) both}
+.stats li:nth-child(2){--c:var(--b);--ci:var(--b-ink);animation-delay:.08s}
+.stats li:nth-child(3){--c:var(--gold);--ci:var(--ink);animation-delay:.16s}
+.stats .st-h{display:block;padding:var(--s1);background:var(--c);color:#fff;font-size:var(--t-meta);font-weight:700}
+.stats li:nth-child(3) .st-h{color:var(--ink)}
+.stats b{display:block;padding:var(--s3) var(--s1);font-size:var(--t-head);font-weight:800;color:var(--ci)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+
+/* IDE: build lessons open as a workbench (.unslop/ide-direction.md).
+   Laptop: project strip on top, Brief / Tests / Notes on the left, code over the console on the right.
+   Phone and narrow windows: the same five panes as tabs. Run is always in the code bar. */
+.kbd-hint{display:none}
+.lesson.ide{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"top" "tabs" "main"}
+.ide-top{grid-area:top;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);padding:max(var(--s2),env(safe-area-inset-top)) var(--s3) var(--s2) max(var(--s2),env(safe-area-inset-left));border-bottom:2px solid var(--border)}
+.ide-top .x{border:0}
+.ide-title{flex:1;display:grid;min-width:0;line-height:1.25}
+.ide-title .meta{font-size:var(--t-meta);font-weight:700;color:var(--b-ink)}
+.ide-title h2{font-size:var(--t-body);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ide-saved{font-size:var(--t-meta);color:var(--ink-muted);white-space:nowrap}
+.ide-saved.bad{color:var(--danger);font-weight:700}
+@media (max-width:599.98px){.ide-saved:not(.bad){display:none}}
+@media (max-width:1023.98px){.side{padding-inline:max(var(--s4),calc((100% - 680px) / 2))}}
+.ide-top .done-top{display:none}
+.ide-projects{order:3;flex-basis:100%;display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.ide-projects::-webkit-scrollbar{display:none}
+.ide-projects button{flex:none;display:inline-flex;align-items:center;gap:var(--s2);min-height:var(--hit);padding:0 var(--s3) 0 var(--s2);border-radius:var(--r-full);border:2px solid var(--border);background:var(--bg);font-weight:700;font-size:var(--t-small);color:var(--ink)}
+.ide-projects button:hover{border-color:var(--border-strong)}
+.ide-projects button[aria-selected=true]{background:var(--sel-bg);border-color:var(--sel-line);color:var(--sel-ink)}
+.ide-projects button:disabled{opacity:.55;cursor:default}
+.pnum{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--ink);font-size:var(--t-meta);font-weight:800}
+[aria-selected=true]>.pnum{background:var(--b);color:#fff}
+.pnum.all{background:var(--gold);color:var(--ink)}
+.pnum svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tally{font-size:var(--t-meta);font-weight:700;color:var(--ink-muted)}
+[aria-selected=true]>.tally{color:var(--sel-ink)}
+.ide-tabs{grid-area:tabs;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:2px solid var(--border);background:var(--bg)}
+.ide-tabs button{min-height:var(--hit);padding:0 var(--s1);border:0;border-bottom:3px solid transparent;margin-bottom:-2px;background:none;font-weight:700;font-size:var(--t-small);color:var(--ink-muted);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.ide-tabs button[aria-selected=true]{color:var(--sel-ink);border-bottom-color:var(--b)}
+.ide-tabs .dot{min-width:20px;height:20px;padding:0 5px;border-radius:var(--r-full);background:var(--surface-2);color:var(--ink);font-size:.75rem;line-height:20px}
+.ide-tabs .dot.all{background:var(--gold)}.ide-tabs .dot.bad{background:var(--no-bg);color:var(--no-ink)}
+.pane{min-height:0;display:none}
+@media (max-width:1023.98px){
+  .lesson.ide[data-tab=brief] [data-pane=brief],.lesson.ide[data-tab=tests] [data-pane=tests],.lesson.ide[data-tab=notes] [data-pane=notes]{grid-area:main;display:block}
+  .lesson.ide[data-tab=code] [data-pane=code],.lesson.ide[data-tab=output] [data-pane=output]{grid-area:main;display:grid}
+}
+@media (min-width:1024px){
+  .lesson.ide{grid-template-columns:clamp(340px,30vw,440px) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) minmax(150px,34%);grid-template-areas:"top top" "tabs code" "side code" "side out"}
+  .ide-top{flex-wrap:nowrap;padding-right:var(--s4)}
+  .ide-title{flex:0 1 auto;max-width:320px;margin-right:var(--s3)}
+  .ide-projects{order:0;flex:1 1 auto;flex-basis:auto;padding:0}
+  .ide-top .done-top{display:inline-flex}
+  .ide-tabs{grid-template-columns:repeat(3,minmax(0,1fr));border-right:2px solid var(--border)}
+  .ide-tabs [data-tab=code],.ide-tabs [data-tab=output],.pane-done{display:none}
+  .lesson.ide [data-pane=code]{grid-area:code;display:grid}
+  .lesson.ide [data-pane=output]{grid-area:out;display:grid}
+  .lesson.ide[data-side=brief] [data-pane=brief],.lesson.ide[data-side=tests] [data-pane=tests],.lesson.ide[data-side=notes] [data-pane=notes]{grid-area:side;display:block;border-right:2px solid var(--border)}
+  .kbd-hint{display:block;margin-top:var(--s4);font-size:var(--t-meta);color:var(--ink-muted)}
+}
+.ide .btn{min-height:40px;padding:0 var(--s4);font-size:var(--t-small)}
+.ide .btn[hidden]{display:none}
+.ide .btn svg{width:13px;height:13px;fill:currentColor}
+.ide .btn.blue{--btn-bg:var(--b);--btn-edge:var(--b-e)}
+/* side panes: the brief, the tests and the lesson notes */
+.side{overflow:auto;padding:var(--s4) var(--s4) var(--s7)}
+.side h3{font-size:var(--t-head);line-height:1.2}
+.side h4{margin:var(--s5) 0 var(--s2);font-size:var(--t-small);font-weight:800;color:var(--ink)}
+.side p,.side li{font-size:var(--t-small);line-height:1.5}
+.side .lead{margin-top:var(--s2);font-size:var(--t-body);line-height:1.45}
+.side .intro{font-size:var(--t-meta);color:var(--ink-muted);margin-bottom:var(--s3)}
+.side ul.plain{margin:0;padding-left:1.15em}
+.side ul.plain li+li{margin-top:var(--s2)}
+.side ul.plain li::marker{color:var(--border-strong)}
+.must{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.must li{display:grid;grid-template-columns:22px 1fr;gap:var(--s2);align-items:start}
+.tick{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--idle-e);background:var(--bg)}
+.tick svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tick.ok{background:var(--g);border-color:var(--g-e)}
+.tick.no{background:var(--no-fill);border-color:var(--no-edge)}
+.tick.run{border-color:var(--b);border-right-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.side .ls-code{margin-top:0;font-size:.8125rem}
+.links-d{display:grid;gap:var(--s1);margin:0;padding:0;list-style:none}
+.links-d a{font-size:var(--t-small);font-weight:500;color:var(--b-ink)}
+.hint{margin-top:var(--s2);padding:var(--s3);border-radius:var(--r-ctl);background:var(--sel-bg);border:2px solid var(--sel-line)}
+.hint b{color:var(--sel-ink);margin-right:var(--s1)}
+.side .more{margin-top:var(--s2);border:0;background:none;padding:var(--s2) 0;font-weight:700;font-size:var(--t-small);color:var(--b-ink)}
+.done-when{margin-top:var(--s5);padding-top:var(--s4);border-top:2px solid var(--border)}
+.pane-done{margin-top:var(--s5)}
+.t-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-bottom:var(--s3)}
+.t-head p{font-weight:700}
+.t-sum{color:var(--ink-muted);font-size:var(--t-small)}
+.t-sum.all{color:var(--ink)}
+.t-stale{margin:0 0 var(--s3);font-size:var(--t-meta);color:var(--ink-muted)}
+.tests{list-style:none;margin:0;padding:0;display:grid;gap:var(--s1)}
+.tests>li{display:grid;grid-template-columns:22px 1fr;gap:var(--s3);padding:var(--s2) var(--s3);border-radius:var(--r-ctl);border:2px solid transparent}
+.tests>li.no{margin:var(--s1) 0;padding:var(--s3);border-color:var(--no-bg);background:color-mix(in srgb,var(--no-bg) 45%,var(--bg))}
+.tests .tn{padding-top:1px}
+.tests .tn{font-weight:700;font-size:var(--t-small)}
+.tests .why{margin-top:var(--s1);color:var(--no-ink);font-size:var(--t-small)}
+.tests .st{display:block;margin-top:2px;font-size:var(--t-meta);color:var(--ink-muted)}
+.tests details{margin-top:var(--s2)}
+.tests summary{cursor:pointer;font-size:var(--t-meta);font-weight:700;color:var(--b-ink)}
+.tests pre{margin:var(--s2) 0 0;padding:var(--s2) var(--s3);border-radius:10px;background:var(--bg);border:2px solid var(--border);overflow:auto;max-height:220px;font:500 .78rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap}
+.empty-note{padding:var(--s4);border-radius:var(--r-ctl);background:var(--surface);font-size:var(--t-small)}
+.note+.note{margin-top:var(--s6)}
+.note h3{font-size:var(--t-body);margin-bottom:var(--s2)}
+.note .ls-kicker{margin-bottom:var(--s1)}
+.qc{margin-top:var(--s6);padding-top:var(--s5);border-top:2px solid var(--border)}
+.qc .q+.q{margin-top:var(--s5)}
+.qc .q>p{font-weight:700;margin-bottom:var(--s2)}
+.qc .opts{gap:var(--s2)}
+.qc .opt{min-height:44px;font-size:var(--t-small)}
+.qc .why{margin-top:var(--s2);font-size:var(--t-small)}
+/* code pane: file tabs and actions, the editor, and on phones a row of keys */
+.pane-code{grid-template-rows:auto minmax(0,1fr) auto;min-height:0;background:var(--bg)}
+.code-bar{display:flex;align-items:center;gap:var(--s2);padding:var(--s2) var(--s3) var(--s2) 0;border-bottom:2px solid var(--border);background:var(--surface);position:relative}
+.ftabs{flex:1;display:flex;align-items:stretch;gap:2px;overflow-x:auto;scrollbar-width:none;padding-left:var(--s2)}
+.ftabs::-webkit-scrollbar{display:none}
+.ftabs button{flex:none;min-height:36px;padding:0 var(--s3);border:2px solid transparent;border-radius:10px;background:none;font:600 .8125rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink-muted)}
+.ftabs button:hover{color:var(--ink);background:var(--surface-2)}
+.ftabs button[aria-current=true]{background:var(--bg);border-color:var(--border);color:var(--ink)}
+.ftabs .dir{font-weight:400;opacity:.8}
+.ftabs .new{min-height:36px;width:150px;padding:0 var(--s2);border:2px solid var(--sel-line);border-radius:10px;font:500 .8125rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--bg)}
+.icon-btn{flex:none;width:36px;height:36px;border-radius:10px;border:0;background:none;display:grid;place-items:center;color:var(--ink-muted)}
+.icon-btn:hover{background:var(--surface-2);color:var(--ink)}
+.icon-btn svg{width:18px;height:18px;fill:currentColor}
+.menu{position:absolute;z-index:3;top:calc(100% - 4px);right:var(--s3);min-width:220px;padding:var(--s2);border-radius:var(--r-ctl);background:var(--bg);border:2px solid var(--border);box-shadow:0 8px 24px rgb(0 0 0 / .12);display:grid}
+.menu[hidden]{display:none}
+.menu button{text-align:left;min-height:40px;padding:0 var(--s3);border:0;border-radius:10px;background:none;font-weight:600;font-size:var(--t-small)}
+.menu button:hover,.menu button:focus-visible{background:var(--surface)}
+.menu button.danger{color:var(--danger)}
+.keys{display:flex;gap:var(--s1);overflow-x:auto;padding:var(--s2);border-top:2px solid var(--border);background:var(--surface);scrollbar-width:none}
+.keys button{flex:none;min-width:var(--hit);min-height:var(--hit);padding:0 var(--s2);border-radius:10px;border:2px solid var(--border);background:var(--bg);box-shadow:0 2px 0 var(--border);font:600 1rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+@media (min-width:1024px){.keys{display:none}}
+@media (max-width:1023.98px){#lab-test-top{display:none}}
+/* Editor: a textarea over a highlighted copy of the same text, with line numbers. Same font and padding in all three. */
+.ed{position:relative;min-height:0;overflow:hidden;background:var(--bg);--ed-font:500 16px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--ed-pad:var(--s3);--gut:38px}
+@media (min-width:1024px){.ed{--ed-font:500 0.875rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--gut:46px}}
+.ed-gut,.ed-hl,.ed textarea{margin:0;font:var(--ed-font);letter-spacing:0;tab-size:4;white-space:pre;overflow-wrap:normal}
+/* Long lines wrap. Both layers reserve the same scrollbar space so they wrap at the same column; each line number takes its line's wrapped height. */
+.ed-hl,.ed textarea{white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:hidden;scrollbar-gutter:stable}
+.ed-gut{position:absolute;inset:0 auto 0 0;width:var(--gut);padding:var(--ed-pad) var(--s2) 0 0;text-align:right;color:var(--ink-muted);background:var(--surface);overflow:hidden;user-select:none}
+.ed-hl,.ed textarea{position:absolute;inset:0 0 0 var(--gut);padding:var(--ed-pad) var(--ed-pad) var(--s7) var(--ed-pad);border:0;border-radius:0}
+.ed-hl{overflow:hidden;color:var(--ink);pointer-events:none}
+.ed textarea{resize:none;overflow:auto;background:transparent;color:transparent;caret-color:var(--ink);outline:0}
+.ed textarea::selection{background:rgb(28 176 246 / .28);color:transparent}
+.ed:focus-within{box-shadow:inset 0 0 0 2px var(--focus)}
+.ed.plain .ed-hl{display:none}.ed.plain textarea{color:var(--ink)}
+.ed-hl .kw{color:var(--b-ink);font-weight:700}
+.ed-hl .st{color:var(--g-ink)}
+.ed-hl .cm{color:var(--ink-muted);font-style:italic}
+.ed-hl .nu{color:#a35200}
+.ed-hl .bi,.ed-hl .fn{font-weight:700}
+/* Console: what the program prints, errors in red, your typed answers in blue */
+.pane-output{grid-template-rows:auto auto minmax(0,1fr);min-height:0;border-top:2px solid var(--border);background:var(--bg)}
+@media (max-width:1023.98px){.pane-output{border-top:0}.con-top h3{display:none}}
+.con-top .run-again{min-height:36px;margin:0}
+@media (min-width:1024px){.con-top .run-again{display:none}}
+.con-top{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);padding:var(--s2) var(--s3) var(--s2) var(--s4);background:var(--surface);border-bottom:2px solid var(--border)}
+.con-top h3{font-size:var(--t-small);font-weight:800}
+.con-top .meta{flex:1;min-width:10ch;color:var(--ink-muted);font-size:var(--t-meta)}
+.con-top .meta.run{color:var(--g-ink);font-weight:700}
+.con-top .meta.bad{color:var(--danger);font-weight:700}
+.con-top .txt-btn{border:0;background:none;min-height:36px;padding:0 var(--s2);border-radius:8px;font-size:var(--t-meta);font-weight:700;color:var(--b-ink)}
+.con-top .txt-btn:hover{background:var(--surface-2)}
+.lab-args{display:flex;align-items:center;gap:var(--s2);font-size:var(--t-meta);font-weight:700;color:var(--ink-muted)}
+.lab-args code{font:600 .8125rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+.lab-args input{width:190px;min-height:36px;padding:0 var(--s2);border:2px solid var(--border);border-radius:10px;background:var(--bg);font:500 16px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+@media (min-width:1024px){.lab-args input{font-size:.8125rem}}
+.con-stdin{display:grid;gap:4px;padding:var(--s2) var(--s4);background:var(--surface);font-size:var(--t-meta);font-weight:700;color:var(--ink-muted)}
+.con-stdin textarea{min-height:52px;max-height:110px;resize:vertical;padding:var(--s2);border:2px solid var(--border);border-radius:10px;background:var(--bg);font:500 16px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+.con-out{margin:0;padding:var(--s3) var(--s4) var(--s5);overflow:auto;background:var(--bg);font:500 0.875rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.con-out .e{color:var(--danger)}
+.con-out .u{color:var(--b-ink);font-weight:700}
+.con-out .sys{color:var(--ink-muted)}
+.con-out .empty{color:var(--ink-muted);font-family:var(--font);white-space:normal}
+.con-in{display:inline-block;min-width:12ch;width:calc(100% - 2ch);max-width:48ch;padding:0 4px;border:0;border-bottom:2px solid var(--b);background:var(--sel-bg);font:inherit;font-size:max(1em,16px);color:var(--b-ink);font-weight:700;outline:0}
+@media (min-width:1024px){.con-in{font-size:inherit}}
+/* lesson language toggle: EN | VI, in the lesson's top bar */
+.ls-body:lang(vi),.side:lang(vi),.ide-projects:lang(vi){font-family:"Be Vietnam Pro",var(--font)}
+.lang{flex:none;display:inline-flex;padding:2px;border:2px solid var(--border);border-radius:var(--r-full);background:var(--bg)}
+.lang button{min-width:42px;min-height:38px;padding:0 var(--s2);border:0;border-radius:var(--r-full);background:none;font-weight:800;font-size:var(--t-meta);color:var(--ink-muted)}
+.lang button[aria-pressed=true]{background:var(--sel-bg);color:var(--sel-ink);box-shadow:inset 0 0 0 2px var(--sel-line)}
+/* lesson player: Back sits beside Continue */
+.ls-nav{display:flex;gap:var(--s3)}
+.ls-nav .btn.wide{flex:1}
+.ls-nav .back{flex:none;padding:0 var(--s4)}
+.ls-body.slide-back{animation:slide-back .26s var(--ease)}
+@keyframes slide-back{from{opacity:0;transform:translateX(-28px)}}
+
+/* Report slip */
+.slip{margin-top:var(--s5);padding:var(--s4);background:var(--surface);border:2px solid var(--border);border-radius:var(--r-sheet);white-space:pre-wrap;font-size:var(--t-small);line-height:1.5}
+.actions{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
+
+/* Status panels */
+.state{margin-top:var(--s7);display:grid;gap:var(--s3)}
+.skel{background:var(--surface-2);border-radius:6px;height:16px}
+.note-bar{margin-top:var(--s3);padding:var(--s3) var(--s4);border-radius:var(--r-ctl);background:var(--surface);border:2px solid var(--border);font-size:var(--t-small)}
+
+/* Tab bar */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:2px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs>div{max-width:var(--col);margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+nav.tabs a{min-height:var(--tab-h);display:grid;justify-items:center;align-content:center;gap:2px;text-decoration:none;font-size:var(--t-meta);font-weight:700;color:var(--ink-muted);position:relative;isolation:isolate}
+nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs a[aria-current=page]{color:var(--sel-ink)}
+nav.tabs a[aria-current=page]::before{content:"";position:absolute;inset:5px 3px;z-index:-1;border-radius:var(--r-ctl);border:2px solid var(--sel-line);background:var(--sel-bg)}
+
+/* Sheet */
+.scrim{position:fixed;inset:0;z-index:40;background:transparent;display:flex;align-items:flex-end;justify-content:center;transition:background-color .2s var(--ease)}
+.scrim.open{background:var(--scrim)}
+.sheet{width:100%;max-width:var(--col);max-height:88dvh;overflow:auto;background:var(--bg);border-radius:var(--r-sheet) var(--r-sheet) 0 0;padding:var(--s4) max(var(--gutter),env(safe-area-inset-right)) calc(var(--s6) + env(safe-area-inset-bottom)) max(var(--gutter),env(safe-area-inset-left));transform:translateY(24px);transition:transform .22s var(--ease)}
+.scrim.open .sheet{transform:none}
+.sheet-top{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);position:sticky;top:calc(-1 * var(--s4));background:var(--bg);padding:var(--s2) 0 var(--s3);z-index:1}
+.x{width:var(--hit);height:var(--hit);flex:none;border-radius:50%;border:2px solid var(--border);background:var(--bg);display:grid;place-items:center}
+.x svg{width:18px;height:18px;stroke:var(--ink);stroke-width:2.5;fill:none}
+.toast{position:fixed;left:0;right:0;margin-inline:auto;width:max-content;bottom:calc(var(--tab-h) + var(--s4) + env(safe-area-inset-bottom));transform:translateY(8px);z-index:50;max-width:calc(100% - 2 * var(--gutter));padding:var(--s3) var(--s4);border-radius:var(--r-ctl);background:var(--ink);color:var(--bg);font-weight:700;font-size:var(--t-small);opacity:0;pointer-events:none;transition:opacity .2s var(--ease),transform .2s var(--ease)}
+.toast.show{opacity:1;transform:none}
+.toast span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.toast.act{pointer-events:auto;display:flex;align-items:center;gap:var(--s4)}
+.toast button{flex:none;min-height:var(--hit);border:0;background:none;color:var(--bg);font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:0 var(--s2);white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mark-row{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);min-height:var(--hit)}
+.mark-row .nowrap{display:flex;align-items:center;gap:var(--s4)}
+.src{margin:calc(-1 * var(--s1)) 0 var(--s3);padding-left:calc(30px + var(--s3))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main id="main">
+  <div class="state" id="boot"><p class="head">Opening your roadmap…</p><div class="skel" style="width:40%"></div><div class="skel"></div><div class="skel" style="width:85%"></div><div class="skel" style="width:70%"></div></div>
+</main>
+<nav class="tabs" aria-label="Screens"><div>
+  <a href="#roadmap" data-tab="roadmap"><svg viewBox="0 0 24 24"><path d="M3 19h5l8-14h5"/><circle cx="3.5" cy="19" r="1.5"/><circle cx="12" cy="12" r="3"/><circle cx="20.5" cy="5" r="1.5"/></svg>Roadmap</a>
+  <a href="#skills" data-tab="skills"><svg viewBox="0 0 24 24"><path d="M1 12h22"/><circle cx="4" cy="12" r="2.25" fill="var(--bg)"/><circle cx="12" cy="12" r="2.25" fill="var(--bg)"/><path d="M12 9.75a2.25 2.25 0 0 1 0 4.5z" fill="currentColor" stroke="none"/><circle cx="20" cy="12" r="2.25" fill="currentColor"/></svg>Skills</a>
+  <a href="#projects" data-tab="projects"><svg viewBox="0 0 24 24"><path d="M6 3v18M6 13c0-4 4-5 8-5h4"/><circle cx="6" cy="21" r="0.5"/><circle cx="18" cy="8" r="2.5"/></svg>Projects</a>
+  <a href="#profile" data-tab="profile"><svg viewBox="0 0 24 24"><path d="M12 22v-9"/><circle cx="12" cy="8" r="5"/><circle cx="12" cy="8" r="1.5" fill="currentColor"/><path d="M7 22h10"/></svg>Progress</a>
+</div></nav>
+<div class="toast" id="toast"></div>
+<p class="sr" id="sr" aria-live="polite"></p>
+<script>
+{
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = u => typeof u === 'string' && /^https:\/\/[^\s"'<>]+$/.test(u) ? u : '';
+// dates only stamp what you did (ticks, notes, reports), in this device's own time zone; the roadmap itself has no dates
+const dayFmt = new Intl.DateTimeFormat('en-CA', {year: 'numeric', month: '2-digit', day: '2-digit'});
+const timeFmt = new Intl.DateTimeFormat(undefined, {hour: 'numeric', minute: '2-digit'});
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DAY = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const today = () => dayFmt.format(new Date());
+const D = s => new Date(s + 'T00:00:00Z');
+const addDays = (s, n) => { const d = D(s); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const dow = s => D(s).getUTCDay();
+const fDay = s => `${DAY[dow(s)]} ${+s.slice(8)} ${MON[+s.slice(5, 7) - 1]}`;
+const fWhen = iso => { const d = new Date(iso); return isNaN(d) ? '' : `${fDay(dayFmt.format(d))}, ${timeFmt.format(d).replace(' ', ' ')}`; };
+const n2 = n => String(Math.round(n * 100) / 100);
+const cap = s => (s = String(s || '')) && s.charAt(0).toUpperCase() + s.slice(1);
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0);
+const CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+const XICON = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>';
+const STATUS = [['not-started', 'Not started'], ['learning', 'Learning'], ['can-explain', 'Can explain it'], ['proven', 'Proven']];
+const statusName = k => (STATUS.find(s => s[0] === k) || STATUS[0])[1];
+const glyph = k => {
+  const i = Math.max(0, STATUS.findIndex(s => s[0] === k));
+  const inner = ['', '<path class="f" d="M11 3a8 8 0 0 1 0 16z"/>', '<path class="f" d="M11 11V3A8 8 0 1 1 3 11z"/>', '<circle class="f" cx="11" cy="11" r="8"/>'][i];
+  return `<svg class="glyph" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8"/>${inner}</svg>`;
+};
+
+/* ---------- state ---------- */
+const COLS = ['months', 'weeks', 'tasks', 'checkpoints', 'skills', 'projects', 'guardrails', 'metrics', 'reports', 'activity'];
+const S = {db: null, status: 'loading', canWrite: true, meta: null, profile: null, metaKnown: false, slow: false, error: null};
+COLS.forEach(c => S[c] = {});
+let tab = 'roadmap', project = 'p1', reportView = null, drawn = false;
+try { project = localStorage.getItem('aier-project') || 'p1'; } catch {}
+
+const arr = col => Object.entries(S[col]).map(([id, d]) => ({id, ...d}));
+const weeks = () => arr('weeks').sort((a, b) => a.number - b.number);
+const months = () => arr('months').sort(byOrder);
+const tasksOf = (k, v) => arr('tasks').filter(t => t[k] === v).sort(byOrder);
+const weekTasks = () => arr('tasks').filter(t => t.weekId);
+const sum = (xs, f) => xs.reduce((a, x) => a + (Number(f(x)) || 0), 0);
+const routineOf = x => x?.routine === 'blue' ? 'sem' : 'brk'; // 'sem' = the blue (cased) look, 'brk' = the green (solid) look
+const phaseName = id => (S.profile?.phases || []).find(p => p.id === id)?.name || '';
+
+/* Where you are: the first module with a lesson left to do. The roadmap is self-paced, so there are no dates or deadlines. */
+function position() {
+  const ws = weeks(); if (!ws.length) return null;
+  const w = ws.find(w => tasksOf('weekId', w.id).some(t => t.status !== 'done'));
+  return w ? {week: w, K: w.number, finished: false} : {week: ws[ws.length - 1], K: ws.length, finished: true};
+}
+function progress() { const all = arr('tasks'), dn = all.filter(t => t.status === 'done').length; return {dn, n: all.length, pct: all.length ? Math.round(dn / all.length * 100) : 0}; }
+/* DSA problems count from the lessons you tick: each DSA lesson says how many problems it has */
+const dsaDone = () => sum(arr('tasks').filter(t => t.status === 'done'), t => t.dsa);
+const dsaPlanned = () => sum(arr('tasks'), t => t.dsa);
+const doneMeta = t => t.status === 'done' ? `<span class="when meta">Done ${t.doneAt ? esc(fDay(t.doneAt)) : ''}</span>` : '';
+
+/* ---------- rendering ---------- */
+const segOf = t => routineOf(S.weeks[t.weekId] || S.months[t.monthId]) === 'sem' ? ' class="sem"' : '';
+const label = t => t.title || t.text;
+const lessonCode = t => t.code || `M${S.weeks[t.weekId]?.number ?? '?'}-L${t.order}`;
+const openTasks = new Set(); // task ids whose details are open; kept across re-renders
+const CHEV = '<svg class="chev" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4l5 5-5 5"/></svg>';
+function stopRow(t, extra = '') {
+  const on = t.status === 'done';
+  if (t.title) { const open = openTasks.has(t.id); return `<li${segOf(t)}><div class="stop two"><button class="tick" role="checkbox" aria-checked="${on}" aria-label="Done: ${esc(t.title)}" data-act="tick" data-id="${esc(t.id)}" ${S.canWrite ? '' : 'disabled'}><span class="dot">${CHECK}</span></button><button class="more" data-act="task" data-id="${esc(t.id)}" aria-expanded="${open}" aria-controls="td-${esc(t.id)}"><span class="txt">${extra}<span class="lcode">${esc(lessonCode(t))}</span>${esc(t.title)}${doneMeta(t)}</span>${CHEV}</button></div>${open ? taskDetails(t) : ''}</li>`; }
+  return `<li${segOf(t)}><button class="stop" role="checkbox" aria-checked="${on}" data-act="tick" data-id="${esc(t.id)}" ${S.canWrite ? '' : 'disabled'}><span class="dot">${CHECK}</span><span class="txt">${extra}<span class="lcode">${esc(lessonCode(t))}</span>${esc(t.text)}${doneMeta(t)}</span></button></li>`;
+}
+function cpRow(m) {
+  const c = S.checkpoints[m.id]; if (!c) return '';
+  const on = c.status === 'done', lw = S.weeks[(m.weekIds || []).slice(-1)[0]];
+  return `<li${routineOf(lw || m) === 'sem' ? ' class="sem"' : ''}><button class="stop cp" role="checkbox" aria-checked="${on}" data-act="cp" data-id="${esc(m.id)}" ${S.canWrite ? '' : 'disabled'}><span class="dot">${CHECK}</span><span class="txt"><span class="strong">${esc(m.name)} checkpoint:</span> ${esc(c.text)}${on ? `<span class="when meta">Checked ${c.doneAt ? esc(fDay(c.doneAt)) : ''}</span>` : ''}</span></button></li>`;
+}
+
+/* Every lesson in roadmap order */
+const allInOrder = () => months().flatMap(m => (m.weekIds || []).flatMap(id => tasksOf('weekId', id)));
+/* The lesson Start opens: the next one not done, in roadmap order */
+function nextLesson() { return allInOrder().find(t => t.status !== 'done') || null; }
+const startBtn = (t, cls = 'start-hero') => t ? `<button class="btn wide ${cls}" data-act="lesson" data-id="${esc(t.id)}" aria-label="Start lesson ${esc(lessonCode(t))}: ${esc(label(t))}" ${S.canWrite ? '' : 'disabled'}>Start lesson</button><p class="meta">${esc(lessonCode(t))} ∙ ${esc(label(t))}</p>` : '';
+
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.5l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>';
+const DCHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2L18.5 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CHEST = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5C3 6 5.5 3.5 9 3.5h6c3.5 0 6 2.5 6 6v1H3z" fill="currentColor" opacity=".8"/><path d="M3 11.5h18v6.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18z" fill="currentColor"/><rect x="9.5" y="8.5" width="5" height="6.5" rx="2" fill="var(--face)"/><circle cx="12" cy="11.6" r="1.1" fill="currentColor"/></svg>';
+const TROPHY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5H4.5v1.5a3.5 3.5 0 0 0 3.5 3.5M17 5h2.5v1.5A3.5 3.5 0 0 1 16 10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M7 3h10v6a5 5 0 0 1-10 0z" fill="currentColor"/><path d="M10.5 13.5h3v3.5h-3z" fill="currentColor"/><rect x="7.5" y="17" width="9" height="3.5" rx="1.75" fill="currentColor"/></svg>';
+function viewRoadmap() {
+  const pos = position(); if (!pos) return '';
+  const pr = progress();
+  const nextCp = months().find(m => S.checkpoints[m.id] && S.checkpoints[m.id].status !== 'done');
+  const hereTxt = pos.finished ? 'All done' : pr.dn ? 'You are here' : 'Start here';
+  // nodes zigzag: each unit starts in the middle and swings right, then left
+  const zig = i => Math.round(Math.sin(i * Math.PI / 4) * 100) / 100;
+  const nx = nextLesson();
+  const node = ({cls, routine, p, inner, act, id, aria, title, sub, here}) => `<li style="--x:${zig(node.i++)}"${here ? ' class="is-here" id="here-node"' : ''}><button class="node ${cls}${routine === 'blue' ? ' sem' : ''}${here || (p > 0 && p < 100) ? ' ring' : ''}" style="--p:${p}" data-act="${act}" data-id="${esc(id)}" aria-label="${esc(aria)}">${here ? `<span class="here-tag" aria-hidden="true">${esc(hereTxt)}</span>` : ''}<span class="disc">${inner}</span></button><span class="nlabel" aria-hidden="true">${esc(title)}<span class="meta">${esc(sub)}</span></span>${here ? startBtn(nx, 'here-go').replace('class="meta"', 'class="meta here-next"') : ''}</li>`;
+  const state = (dn, n, here) => dn === n && n ? 'done' : here ? 'here' : dn ? 'started' : 'todo';
+  let lastPhase = null;
+  const units = months().map(m => {
+    node.i = 0;
+    const pk = m.phase || m.routine, phase = pk !== lastPhase && phaseName(m.phase) ? `<li class="phase${routineOf(m) === 'sem' ? ' sem' : ''}">${esc(phaseName(m.phase))}</li>` : '';
+    lastPhase = pk;
+    const mt = (m.weekIds || []).flatMap(id => tasksOf('weekId', id));
+    const mdn = mt.filter(t => t.status === 'done').length, cp = S.checkpoints[m.id];
+    let ns = '';
+    for (const wid of m.weekIds || []) {
+      const w = S.weeks[wid]; if (!w) continue;
+      const wt = tasksOf('weekId', wid), dn = wt.filter(t => t.status === 'done').length, here = !pos.finished && pos.week.id === wid, st = state(dn, wt.length, here);
+      ns += node({cls: st, routine: w.routine, p: wt.length ? Math.round(dn / wt.length * 100) : 0, inner: st === 'done' ? DCHECK : STAR, act: 'week', id: wid, here,
+        aria: `Module ${w.number}: ${w.title}, ${dn} of ${plural(wt.length, 'lesson')} done${here ? ', you are here' : ''}. Show lessons`, title: w.title, sub: `Module ${w.number} ∙ ${dn}/${wt.length}`});
+    }
+    if (cp) { const on = cp.status === 'done', lw = S.weeks[(m.weekIds || []).slice(-1)[0]];
+      ns += node({cls: `cp${on ? ' done' : ''}`, routine: (lw || m).routine, p: 0, inner: CHEST, act: 'month', id: m.id,
+        aria: `${m.name} checkpoint, ${on ? 'checked' : 'open'}. Show the unit`, title: 'Checkpoint', sub: on ? 'Done' : 'Open'}); }
+    return `${phase}<li class="unit"><button class="banner${routineOf(m) === 'sem' ? ' sem' : ''}" data-act="month" data-id="${esc(m.id)}" aria-label="${esc(`${m.name}: ${m.theme}, ${mdn} of ${mt.length} lessons done${cp ? `, checkpoint ${cp.status === 'done' ? 'checked' : 'open'}` : ''}. Show modules and lessons`)}">
+      <span class="b-name">${esc(m.name)}</span><span class="b-theme">${esc(m.theme)}</span>
+      <span class="b-side" aria-hidden="true"><b>${mdn}/${mt.length}</b>lessons</span></button><ol class="nodes">${ns}</ol></li>`;
+  }).join('');
+  const goal = S.profile?.goal;
+  const term = `<li class="unit"><ol class="nodes"><li style="--x:0"><div class="node goal" role="img" aria-label="The finish line"><span class="disc">${TROPHY}</span></div><span class="nlabel" style="font-size:var(--t-body);font-weight:700">The finish line</span>${goal ? `<p class="small muted goal-txt">You ${esc(goal)}</p>` : ''}</li></ol></li>`;
+  const where = pos.finished ? 'Finished' : `Module ${pos.K}`;
+  const bar = `<div class="topbar"><button class="chip" data-act="here" aria-label="${esc(`${where} of ${weeks().length}. Show ${pos.finished ? 'the last module' : 'this module'}`)}">${esc(where)} <span class="muted">of ${weeks().length}</span></button>
+    <span class="chip static" role="img" aria-label="${esc(`${pr.dn} of ${pr.n} lessons done`)}">${STAR.replace('<svg', '<svg style="color:var(--gold);stroke:none"')}<span>${pr.pct}%<span class="muted"> done</span></span></span></div>`;
+  return `${bar}<div class="rm"><h1 class="title">AI Engineer Roadmap</h1>
+  <p class="pace" style="font-size:var(--t-body)">${pos.finished ? 'Every lesson done. Well done.' : `${pr.dn} of ${plural(pr.n, 'lesson')} done ∙ go at your own pace`}</p>
+  ${nextCp ? `<p class="small muted">Next checkpoint: end of ${esc(nextCp.name)}</p>` : ''}
+  <ol class="path" aria-label="Roadmap, ${months().length} units">${units}${term}</ol></div>`;
+}
+
+/* The track joins each month's stops in order. Drawn after layout, from where the stops actually are. */
+function drawTrack() {
+  document.querySelectorAll('#main ol.nodes').forEach(ol => {
+    ol.querySelector(':scope > .track')?.remove();
+    const box = ol.getBoundingClientRect(), nodes = [...ol.querySelectorAll(':scope > li > .node')];
+    if (nodes.length < 2) return;
+    const pts = nodes.map(n => { const r = n.querySelector('.disc').getBoundingClientRect(); return {x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top, n}; });
+    let d = '';
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i], my = (a.y + b.y) / 2, seg = `M${a.x} ${a.y}C${a.x} ${my} ${b.x} ${my} ${b.x} ${b.y}`;
+      const lit = a.n.classList.contains('done') || (a.n.classList.contains('cp') && a.n.classList.contains('done'));
+      const sem = b.n.classList.contains('sem'), col = lit ? (sem ? 'var(--line-sem)' : 'var(--line-break)') : 'var(--idle)';
+      d += sem ? `<path d="${seg}" stroke="${col}" stroke-width="12"/><path d="${seg}" stroke="var(--bg)" stroke-width="4"/>` : `<path d="${seg}" stroke="${col}" stroke-width="10"/>`;
+    }
+    ol.insertAdjacentHTML('afterbegin', `<svg class="track" aria-hidden="true" fill="none" stroke-linecap="round">${d}</svg>`);
+  });
+}
+
+function viewSkills() {
+  const sk = arr('skills').sort(byOrder);
+  if (!sk.length) return `<h1 class="title">Skills</h1><p class="state small">No skills in the plan data.</p>`;
+  const cnt = k => sk.filter(s => (s.status || 'not-started') === k).length;
+  const pct = n => Math.round(n / sk.length * 100);
+  const groups = [...new Map(sk.map(s => [s.group, s.groupName])).entries()];
+  return `<h1 class="title">Skills</h1>
+  <section class="focal" aria-label="Skills proven"><p class="fig-xl">${cnt('proven')}<span class="head muted"> of ${sk.length} proven</span></p>
+  <div class="meter stack" role="img" aria-label="${cnt('proven')} proven, ${cnt('can-explain')} can explain, ${cnt('learning')} learning, of ${sk.length}"><b style="width:${pct(cnt('proven') + cnt('can-explain') + cnt('learning'))}%;opacity:.35"></b><b style="width:${pct(cnt('proven') + cnt('can-explain'))}%;opacity:.6"></b><b style="width:${pct(cnt('proven'))}%"></b></div>
+  <p class="small muted">${cnt('can-explain')} can explain ∙ ${cnt('learning')} learning ∙ ${cnt('not-started')} not started</p></section>
+  ${groups.map(([g, name]) => { const gs = sk.filter(s => s.group === g); const pr = gs.filter(s => s.status === 'proven').length;
+    return `<section class="sec"><div class="row-between" style="margin-bottom:var(--s2)"><h2 class="head">${esc(name)}</h2><span class="meta nowrap">${pr} of ${gs.length} proven</span></div>
+    <ul class="list">${gs.map(s => { const st = s.status || 'not-started', on = st !== 'not-started';
+      return `<li><button class="item" data-act="skill" data-id="${esc(s.id)}">${glyph(st)}<span>${esc(s.name)}${s.evidence?.url || s.evidence?.note ? '<span class="meta"> ∙ evidence</span>' : ''}</span><span class="end small">${on ? `<span class="strong">${esc(statusName(st))}</span>${s.statusDate ? `<br><span class="meta">${esc(fDay(s.statusDate))}</span>` : ''}` : `<span class="sr">${esc(statusName(st))}</span>`}</span></button></li>`; }).join('')}</ul></section>`; }).join('')}`;
+}
+
+function viewProjects() {
+  const ps = arr('projects').sort(byOrder);
+  if (!ps.length) return `<h1 class="title">Projects</h1><p class="state small">No projects in the db yet.</p>`;
+  const p = ps.find(x => x.id === project) || ps[0];
+  const stages = arr('tasks').filter(t => t.project === p.id).sort((a, b) => (S.weeks[a.weekId]?.number ?? 99) - (S.weeks[b.weekId]?.number ?? 99) || a.order - b.order);
+  const sd = stages.filter(t => t.status === 'done').length;
+  const latest = key => arr('metrics').filter(m => m.project === p.id && m.metric === key).sort((a, b) => (a.date + (a.updatedAt || '')) < (b.date + (b.updatedAt || '')) ? 1 : -1)[0];
+  const grs = arr('guardrails').sort(byOrder);
+  const gd = grs.filter(g => g.checks?.[p.id]?.done).length;
+  return `<h1 class="title">Projects</h1>
+  <div class="seg" style="--k:${ps.length};margin-top:var(--s4)" role="group" aria-label="Project">${ps.map(x => `<button data-act="proj" data-id="${esc(x.id)}" aria-pressed="${x.id === p.id}">${esc(x.title)}</button>`).join('')}</div>
+  <h2 class="head" style="margin-top:var(--s5)">${esc(cap(p.name))}</h2>
+  <details class="later about"><summary>About this project</summary><dl class="spec">${(p.fields || []).map(f => `<div><dt>${esc(f.label)}</dt><dd>${esc(f.text)}</dd></div>`).join('')}</dl></details>
+  <section class="sec"><div class="row-between"><h2 class="head">Stages</h2><span class="meta nowrap">${sd} of ${stages.length} done</span></div>
+  <ul class="rail">${stages.map(t => stopRow(t)).join('')}</ul></section>
+  <section class="sec"><h2 class="head">Targets</h2>
+  <table><thead><tr><th>Metric</th><th>Target in the plan</th><th class="num">Latest</th></tr></thead><tbody>
+  ${(p.metrics || []).map(m => { const l = latest(m.key); return `<tr><td class="strong">${esc(m.label)}</td><td>${m.target ? esc(m.target) : '<span class="muted">No target in the plan</span>'}</td><td class="num">${l ? `${esc(n2(l.value))}${esc(m.unit)}<br><span class="meta">${esc(fDay(l.date))}</span>` : '<span class="muted">None yet</span>'}</td></tr>`; }).join('')}
+  </tbody></table><div class="actions"><button class="btn sec2" data-act="metric" ${S.canWrite ? '' : 'disabled'}>Record a result</button></div></section>
+  <section class="sec"><div class="row-between"><h2 class="head">Responsible AI checks</h2><span class="meta nowrap">${gd} of ${grs.length} met</span></div>
+  <ul class="rail quiet norail">${grs.map(g => { const c = g.checks?.[p.id] || {}; return `<li><button class="stop" role="checkbox" aria-checked="${!!c.done}" data-act="guard" data-id="${esc(g.id)}" ${S.canWrite ? '' : 'disabled'}><span class="dot">${CHECK}</span><span class="txt"><span class="strong">${esc(g.label)}:</span> ${esc(g.text)}${c.done ? `<span class="when meta">Met ${c.at ? esc(fDay(c.at.slice(0, 10))) : ''}</span>` : ''}</span></button>
+  ${(g.sources || []).filter(s => safeUrl(s.url)).length ? `<p class="meta src">Sources: ${(g.sources || []).filter(s => safeUrl(s.url)).map(s => `<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.text)}</a>`).join(', ')}</p>` : ''}</li>`; }).join('')}</ul></section>`;
+}
+
+function viewProfile() {
+  const pos = position(); if (!pos) return '';
+  const pr = progress(), dsa = dsaDone(), dsaN = dsaPlanned();
+  const act = arr('activity').sort((a, b) => a.at < b.at ? 1 : -1).slice(0, 12);
+  const rules = S.profile?.rules || [];
+  return `<h1 class="title">Progress</h1>
+  <section class="focal" aria-label="Roadmap complete"><p class="fig-xl">${pr.pct}%<span class="head muted"> of the roadmap done</span></p><div class="meter plain"><b style="width:${pr.pct}%"></b></div><p class="meta">${pr.dn} of ${plural(pr.n, 'lesson')} done</p></section>
+  <div class="ledger">
+   <section><h2 class="head">Units</h2>
+   <ul class="list small">${months().map(m => { const mt = (m.weekIds || []).flatMap(id => tasksOf('weekId', id)), dn = mt.filter(t => t.status === 'done').length, cp = S.checkpoints[m.id];
+     return `<li><button class="item" style="grid-template-columns:1fr auto" data-act="month" data-id="${esc(m.id)}"><span><span class="strong">${esc(m.name)}:</span> ${esc(m.theme)}${cp?.status === 'done' ? ' <span class="meta">∙ checkpoint done</span>' : ''}</span><span class="meta nowrap">${dn}/${mt.length}</span></button></li>`; }).join('')}</ul></section>
+   <section><div class="row-between"><h2 class="head">DSA problems</h2><span class="fig">${esc(dsa)}<span class="small muted"> of ${esc(dsaN)}</span></span></div>
+     <div class="meter plain" role="img" aria-label="${esc(dsa)} of ${esc(dsaN)} DSA problems, counted from the lessons you've ticked"><b style="width:${dsaN ? Math.min(100, dsa / dsaN * 100) : 0}%"></b></div>
+     <p class="meta">Counted from the DSA lessons you've ticked.</p></section>
+  </div>
+  ${rules.length ? `<section class="sec"><h2 class="head">How to use this roadmap</h2><ul class="rules small">${rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul>
+   <p class="small muted" style="margin-top:var(--s3)">Your progress is saved in this browser only. Nothing is sent anywhere.</p></section>` : ''}
+  ${reportsSec()}
+  <section class="sec"><h2 class="head">Recent changes</h2>
+  ${act.length ? `<ul class="list small">${act.map(a => `<li style="padding:var(--s3) 0">${esc(a.summary || a.action)}<br><span class="meta">${esc(fWhen(a.at))}</span></li>`).join('')}</ul>` : '<p class="small muted">Nothing changed yet. Ticks and notes show here.</p>'}</section>`;
+}
+
+function reportsSec() {
+  const rs = arr('reports').sort((a, b) => a.generatedAt < b.generatedAt ? 1 : -1);
+  const cur = rs.find(r => r.id === reportView) || rs[0];
+  return `<section class="sec" aria-labelledby="reports-h"><h2 id="reports-h" class="head">Reports</h2><p class="small muted">A snapshot built from your ticks and notes, to keep or share. Saved on this device.</p>
+  <div class="actions"><button class="btn" data-act="report" data-kind="progress" ${S.canWrite ? '' : 'disabled'}>Write progress report</button></div>
+  ${cur ? `<div style="margin-top:var(--s5)"><h3 id="rep-h" class="head" tabindex="-1">${esc(cur.title)}</h3><p class="meta" style="margin-top:4px">Written ${esc(fWhen(cur.generatedAt))}</p>
+    <div class="slip" id="slip">${esc(cur.text)}</div><div class="actions"><button class="btn sec2" data-act="copy" data-id="${esc(cur.id)}">Copy as text</button></div></div>
+    ${rs.length > 1 ? `<div style="margin-top:var(--s5)"><h3 class="strong" style="margin-bottom:var(--s2)">Earlier reports</h3><ul class="list">${rs.filter(r => r.id !== cur.id).map(r => `<li><button class="item" style="grid-template-columns:1fr auto" data-act="viewrep" data-id="${esc(r.id)}"><span>${esc(r.title)}</span><span class="meta">${esc(fWhen(r.generatedAt))}</span></button></li>`).join('')}</ul></div>` : ''}`
+  : `<p class="small muted" style="margin-top:var(--s4)">No reports yet. Write one whenever you finish a module.</p>`}</section>`;
+}
+
+/* ---------- reports ---------- */
+function buildReport() {
+  const pos = position(), pr = progress(), now = new Date().toISOString(), L = [];
+  const taskLine = t => `${t.status === 'done' ? '[x]' : '[ ]'} ${lessonCode(t)} ${label(t)}`;
+  const w = pos.week, m = {id: w.monthId, ...S.months[w.monthId]}, list = tasksOf('weekId', w.id);
+  const ut = (m.weekIds || []).flatMap(id => tasksOf('weekId', id)), cp = S.checkpoints[m.id];
+  const ws = weeks(), nw = ws.find(x => x.number === w.number + 1);
+  const title = pos.finished ? 'Progress report: roadmap finished' : `Progress report: Module ${w.number}, ${w.title}`;
+  L.push(title, `Written ${fWhen(now)}`, '');
+  L.push(`Overall: ${pr.dn} of ${plural(pr.n, 'lesson')} done (${pr.pct}%)`, `DSA problems: ${dsaDone()} of ${dsaPlanned()}`, '');
+  L.push(`${m.name}: ${m.theme}`, `Goal: ${m.goal || ''}`, `Done: ${ut.filter(t => t.status === 'done').length} of ${plural(ut.length, 'lesson')}`);
+  if (cp) L.push(`Checkpoint (${cp.status === 'done' ? 'checked' : 'open'}): ${cp.text}`);
+  L.push('', `Module ${w.number}: ${w.title}`, ...list.map(taskLine));
+  const notes = ws.filter(x => x.note?.trim() && x.number <= w.number).map(x => `Module ${x.number} note: ${x.note.trim()}`);
+  if (notes.length) L.push('', 'Notes', ...notes.map(x => `- ${x}`));
+  const nx = nextLesson();
+  L.push('', `Next: ${nx ? `${lessonCode(nx)} ${label(nx)}` : 'nothing left. Pick a project to take further.'}`);
+  if (nw && !pos.finished) L.push(`After this module: Module ${nw.number}, ${nw.title}`);
+  return {id: `progress-${now.replace(/[^0-9]/g, '').slice(0, 14)}`, kind: 'progress', title, generatedAt: now, text: L.join('\n'),
+    numbers: {lessonsDone: pr.dn, lessons: pr.n, dsaDone: dsaDone(), module: w.number}};
+}
+
+/* ---------- writes: every write records by + updatedAt and adds an activity entry ---------- */
+const queues = {};
+// where focus goes when its control disappears: tried in this order (a selector list would pick document order)
+const fallbackEl = () => { for (const root of ['#scrim', '#main']) for (const sel of ['[data-act="report"]']) { const el = $(`${root} ${sel}`); if (el) return el; } const h = $('#main h1'); if (h) h.tabIndex = -1; return h; };
+const toastEl = $('#toast');
+// the toast empties when it hides, so nothing invisible stays in the tab order; focus goes back to the control
+// that had it before the toast took it (the row whose save failed), else to the fallback
+function hideToast() {
+  clearTimeout(toast.h); const had = toastEl.contains(document.activeElement), k = toast.origin; toast.origin = null;
+  toastEl.classList.remove('show', 'act'); toastEl.replaceChildren();
+  if (had) ((k && ($('#scrim') || $('#main')).querySelector(keySel(k))) || fallbackEl())?.focus({preventScroll: true});
+}
+// A plain confirmation hides after 2.6 s. A toast with an action (Undo, Try again) has no timer: it stays until a tap
+// or a click somewhere else, Escape, a screen change or the next toast, so a timer never takes it away (VoiceOver included).
+function toast(msg, action, label = 'Undo') {
+  const inToast = toastEl.contains(document.activeElement);
+  if (!inToast) toast.origin = focusKey(document);
+  clearTimeout(toast.h); toastEl.replaceChildren(); toast.at = performance.now();
+  const m = document.createElement('span'); m.textContent = msg; toastEl.append(m);
+  toastEl.classList.toggle('act', !!action);
+  let b = null;
+  if (action) { b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.addEventListener('click', () => { hideToast(); action(); }); toastEl.append(b); }
+  toastEl.classList.add('show');
+  if (!action) toast.h = setTimeout(hideToast, 2600);
+  announce(action ? `${msg}. ${label} is available.` : msg);
+  if (b) b.focus({preventScroll: true});
+}
+const dismissOutside = e => { if (toastEl.classList.contains('act') && e.timeStamp > toast.at && !toastEl.contains(e.target)) hideToast(); };
+let downAt = null; // a tap is a press and release that barely moves; a scroll is not a tap
+document.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; }, true);
+document.addEventListener('pointerup', e => { if (downAt && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) < 10) dismissOutside(e); downAt = null; }, true);
+document.addEventListener('click', e => { if (e.detail === 0) dismissOutside(e); }, true); // keyboard activation of another control
+toastEl.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); hideToast(); } });
+const announce = msg => { const r = $('#sr'); r.textContent = ''; setTimeout(() => { r.textContent = msg; }, 50); };
+async function attempt(fn, summary, retry) {
+  try { await fn(); return true; } catch (e) {
+    if (e?.code === 'unavailable') { await new Promise(r => setTimeout(r, 400 + Math.random() * 600)); try { await fn(); return true; } catch (e2) { e = e2; } }
+    if (e?.code === 'invalid_argument' || e?.code === 'revoked') { S.canWrite = false; toast('This roadmap is read-only for you now.'); render(); }
+    else if (e?.code === 'quota_exceeded') toast('This device’s storage for the roadmap is full.');
+    else toast(`Couldn’t save: ${summary}`, retry, 'Try again');
+    sfx('error');
+    return false;
+  }
+}
+function write(path, data, summary, mode = 'update') {
+  if (!S.db || !S.canWrite) { toast('You can view this roadmap but not change it.'); return Promise.resolve(false); }
+  const at = new Date().toISOString(), body = {...data, by: 'me', updatedAt: at};
+  const run = () => attempt(async () => {
+    const ref = S.db.doc(path);
+    if (mode === 'set') await ref.set(body); else if (mode === 'delete') await ref.delete(); else await ref.update(body);
+    await S.db.collection('activity').add({at, by: 'me', action: mode, path, summary});
+    announce(summary);
+  }, summary, () => write(path, data, summary, mode));
+  return (queues[path] = (queues[path] || Promise.resolve()).then(run, run));
+}
+
+/* ---------- sheets ---------- */
+let lastFocus = null, lastKey = null;
+function openSheet(title, body, onReady, focus) {
+  closeSheet(true); sfx('open');
+  lastFocus = document.activeElement; lastKey = focusKey(document);
+  const el = document.createElement('div');
+  el.className = 'scrim'; el.id = 'scrim';
+  el.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-h"><div class="sheet-top"><h2 class="head" id="sheet-h" tabindex="-1">${title}</h2><button class="x" data-act="close" aria-label="Close">${XICON}</button></div><div id="sheet-body">${body}</div></div>`;
+  document.body.appendChild(el);
+  requestAnimationFrame(() => el.classList.add('open'));
+  el.addEventListener('click', e => { if (e.target === el) closeSheet(); });
+  ((focus && el.querySelector(focus)) || el.querySelector('#sheet-h')).focus({preventScroll: true});
+  onReady && onReady(el);
+}
+function closeSheet(now, sound = 'close') {
+  const el = $('#scrim'); if (!el) return; el.remove(); sheetRender = null;
+  if (now) return;
+  sfx(sound);
+  if (lastFocus && document.contains(lastFocus)) lastFocus.focus({preventScroll: true}); else if (lastKey) refocus(document, lastKey);
+}
+let sheetRender = null;
+function taskDetails(t) {
+  const sec = (h, inner) => inner ? `<section class="tsec"><h3>${h}</h3>${inner}</section>` : '';
+  const links = (t.links || []).filter(l => safeUrl(l.url));
+  const steps = Array.isArray(t.steps) ? t.steps : [];
+  return `<div class="tdet" id="td-${esc(t.id)}"><button class="btn wide start-ls" data-act="lesson" data-id="${esc(t.id)}">Start lesson</button>${sec('What you’ll learn', t.learn ? `<p>${esc(t.learn)}</p>` : '')}
+    ${sec('You’ll be able to', t.outcome ? `<p>${esc(t.outcome)}</p>` : '')}
+    ${sec('Why it helps you later', t.why ? `<p>${esc(t.why)}</p>` : '')}
+    ${sec('Links', links.length ? `<ul class="links">${links.map(l => `<li><a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join('')}</ul>` : '')}
+    ${sec('Steps', steps.length ? `<ol class="steps">${steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : '')}
+    ${sec('Lesson code', `<p class="strong">${esc(lessonCode(t))}</p>`)}</div>`;
+}
+/* ---------- lessons: written content in lessons/<monthId>.json, loaded when a lesson opens ---------- */
+const lessonCache = {};
+async function lessonFor(t) {
+  const f = t.monthId; if (!f) return null;
+  if (!(f in lessonCache)) lessonCache[f] = fetch(`lessons/${f}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  return (await lessonCache[f])[t.id] || null;
+}
+/* Lesson language: lesson text, quizzes and project briefs can show in Vietnamese (lessons/vi/<unit>.json,
+   once translations are added). Code, outputs, figures, IDE tests and the app's buttons stay in English. */
+let LLANG = 'en'; try { LLANG = localStorage.getItem('aier-lesson-lang') === 'vi' ? 'vi' : 'en'; } catch {}
+const viCache = {}, VI_ON = false;
+async function lessonVi(t) {
+  if (!VI_ON) return null; // no translations ship yet: set VI_ON and add lessons/vi/<unit>.json to turn the language switch on
+  const f = t.monthId; if (!f) return null;
+  if (!(f in viCache)) viCache[f] = fetch(`lessons/vi/${f}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  return (await viCache[f])[t.id] || null;
+}
+function viOverlay(L, V) { // the Vietnamese strings over the English lesson; anything not translated stays English
+  if (!V) return L;
+  const pick = (v, e) => v || e, o = {...L};
+  o.cards = (L.cards || []).map((c, i) => { const v = V.cards?.[i]; if (!v) return c;
+    return {...c, h: pick(v.h, c.h), p: pick(v.p, c.p), tip: pick(v.tip, c.tip), ...(c.fig && v.cap ? {fig: {...c.fig, cap: v.cap}} : {}),
+      ...(c.check && v.check ? {check: {...c.check, q: pick(v.check.q, c.check.q), why: pick(v.check.why, c.check.why), a: c.check.a.map((a, j) => pick(v.check.a?.[j], a))}} : {})}; });
+  if (L.explain && V.explain) o.explain = {...L.explain, q: pick(V.explain.q, L.explain.q), pts: L.explain.pts.map((x, j) => pick(V.explain.pts?.[j], x))};
+  o.quiz = (L.quiz || []).map((q, i) => { const v = V.quiz?.[i]; if (!v) return q;
+    return {...q, q: pick(v.q, q.q), why: pick(v.why, q.why), a: q.a.map((a, j) => pick(v.a?.[j], a))}; });
+  if (L.lab && V.lab) o.lab = {...L.lab, intro: pick(V.lab.intro, L.lab.intro), outro: pick(V.lab.outro, L.lab.outro), projects: L.lab.projects.map(p => {
+    const v = V.lab.projects?.[p.id]; if (!v) return p;
+    return {...p, title: pick(v.title, p.title), goal: pick(v.goal, p.goal), specs: p.specs.map((x, j) => pick(v['spec' + j], x)),
+      hints: p.hints.map((x, j) => pick(v['hint' + j], x)), need: p.need.map((n, j) => ({...n, label: pick(v['need' + j], n.label)}))}; })};
+  return o;
+}
+const langToggle = () => LS?.Vi ? `<div class="lang" role="group" aria-label="Lesson language">${[['en', 'EN', 'English'], ['vi', 'VI', 'Tiếng Việt']].map(([k, n, full]) =>
+  `<button data-lang="${k}" aria-pressed="${LLANG === k}" lang="${k}" title="${full}"><span aria-hidden="true">${n}</span><span class="sr">${full}</span></button>`).join('')}</div>` : '';
+function setLang(lang) {
+  if (!LS?.Vi || lang === LLANG) return;
+  LLANG = lang; try { localStorage.setItem('aier-lesson-lang', lang); } catch {}
+  LS.L = lang === 'vi' ? viOverlay(LS.Len, LS.Vi) : LS.Len;
+  document.querySelectorAll('#lesson [data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  if (LS.ide && LAB) { LAB.L = LS.L; LAB.def = LS.L.lab; ['#pane-brief', '#pane-notes'].forEach(k => lab$(k)?.setAttribute('lang', lang)); renderNotes(); renderBrief(); renderTests(); }
+  else { LS.anim = ''; drawLesson(); }
+  announce(lang === 'vi' ? 'Tiếng Việt' : 'English');
+}
+document.addEventListener('click', e => { const b = e.target.closest('#lesson [data-lang]'); if (b) setLang(b.dataset.lang); });
+document.addEventListener('input', e => {
+  if (e.target.id === 'ex-lab' && LAB) { LAB.ex = e.target.value; return; }
+  if (e.target.id !== 'ex-ta' || !LS) return; LS.ex.text = e.target.value;
+  const b = $('#lesson [data-ls="reveal"]'); if (b) b.disabled = LS.ex.text.trim().length < 20;
+});
+/* ---------- the /teach lesson flow ----------
+   A lesson runs: warm-up (up to 3 questions from earlier lessons) -> each card, then its quick check -> explain it back -> quiz -> end.
+   Cards of kind "try" are partly finished examples (Your turn). A question missed the first time goes into a review list in this
+   browser and comes back in later warm-ups after 1 day; each right answer pushes it out (3, 7, 21 days) until it drops off.
+   Warm-ups take review questions that are due first, then spaced picks: one question each from the lesson before, 4 back and 12 back. */
+const REV_KEY = 'aier-review-v1', REV_DAYS = [1, 3, 7, 21];
+const revLoad = () => { try { return JSON.parse(localStorage.getItem(REV_KEY) || '{}') || {}; } catch { return {}; } };
+const revSave = r => { try { localStorage.setItem(REV_KEY, JSON.stringify(r)); } catch { /* private mode: no review list */ } };
+function revMark(key, right) {
+  const r = revLoad();
+  if (!right) r[key] = {box: 0, due: addDays(today(), REV_DAYS[0])};
+  else if (r[key]) { const box = r[key].box + 1; if (box >= REV_DAYS.length) delete r[key]; else r[key] = {box, due: addDays(today(), REV_DAYS[box])}; }
+  else return;
+  revSave(r);
+}
+const isQ = st => st.kind === 'warm' || st.kind === 'check' || st.kind === 'quiz';
+const qKey = (id, st) => `${id}|${st.kind === 'check' ? 'c' : 'q'}${st.k}`;
+async function warmFor(t) {
+  const order = allInOrder().map(x => x.id), i = order.indexOf(t.id); if (i <= 0) return [];
+  const before = new Set(order.slice(0, i)), now = today();
+  const keys = Object.entries(revLoad()).filter(([k, v]) => v.due <= now && before.has(k.split('|')[0]))
+    .sort((a, b) => a[1].due.localeCompare(b[1].due)).map(([k]) => k).slice(0, 3);
+  for (const back of [1, 4, 12]) {
+    const id = order[i - back]; if (keys.length >= 3 || !id) continue;
+    const n = (await lessonFor({id, ...S.tasks[id]}))?.quiz?.length; if (!n) continue;
+    const k = `${id}|q${+hash(t.id + id) % n}`; if (!keys.includes(k)) keys.push(k);
+  }
+  const items = await Promise.all(keys.map(async key => {
+    const [id, ref] = key.split('|'), task = S.tasks[id]; if (!task) return null;
+    const [en, vi] = await Promise.all([lessonFor({id, ...task}), lessonVi({id, ...task})]); if (!en) return null;
+    const pickQ = L => ref[0] === 'c' ? L?.cards?.[+ref.slice(1)]?.check : L?.quiz?.[+ref.slice(1)];
+    const q = pickQ(en); if (!q) return null;
+    return {key, from: lessonCode({id, ...task}), en: q, vi: vi ? pickQ(viOverlay(en, vi)) : null};
+  }));
+  return items.filter(Boolean);
+}
+const qOf = st => st.kind === 'warm' ? (LLANG === 'vi' && LS.warm[st.k].vi) || LS.warm[st.k].en : st.kind === 'check' ? LS.L.cards[st.k].check : LS.L.quiz[st.k];
+const RATE = [['all', 'Got it all', 'Good: that’s the idea in your own words.'], ['some', 'Got some', 'Read the point you missed, then say the whole thing once more, out loud.'],
+  ['miss', 'Missed it', 'That’s useful to know. Go back through the cards, then try this again tomorrow.']];
+let LS = null; // {t, L, Len, Vi, steps, warm, i, picked, checked, ex, ...}
+async function openLesson(id) {
+  const t = S.tasks[id]; if (!t) return;
+  const [Len, Vi] = await Promise.all([lessonFor({id, ...t}), lessonVi({id, ...t})]);
+  if (!Len) return toast('This lesson isn’t written yet. Use the links in its details for now.');
+  const L = LLANG === 'vi' && Vi ? viOverlay(Len, Vi) : Len;
+  if (L.lab?.projects?.length) { // build lessons open straight into the IDE
+    LS = {t: {id, ...t}, L, Len, Vi, ide: true, steps: [], i: 0, opener: document.activeElement};
+    const el = document.createElement('div'); el.className = 'lesson'; el.id = 'lesson';
+    el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', `Lesson ${lessonCode(LS.t)}: ${label(LS.t)}`);
+    document.body.appendChild(el); document.body.style.overflow = 'hidden'; sfx('open');
+    ideOpen(el, LS.t, L.lab);
+    return el.querySelector(labWide.matches ? '#lab-ed' : '#ide-h')?.focus({preventScroll: true});
+  }
+  const warm = await warmFor({id, ...t});
+  const steps = [...warm.map((w, k) => ({kind: 'warm', k})),
+    ...(L.cards || []).flatMap((c, k) => [{kind: 'card', k}, ...(c.check ? [{kind: 'check', k}] : [])]),
+    ...(L.explain ? [{kind: 'explain'}] : []), ...(L.quiz || []).map((q, k) => ({kind: 'quiz', k})), {kind: 'end'}];
+  LS = {t: {id, ...t}, L, Len, Vi, steps, warm, i: 0, picked: null, checked: false, right: 0, total: steps.filter(isQ).length, missed: new Set(), opener: document.activeElement,
+    streak: 0, best: 0, t0: performance.now(), anim: 'next', hist: [], ex: {text: '', shown: false, rate: null}};
+  const el = document.createElement('div'); el.className = 'lesson'; el.id = 'lesson';
+  el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', `Lesson ${lessonCode(LS.t)}: ${label(LS.t)}`);
+  document.body.appendChild(el); document.body.style.overflow = 'hidden'; sfx('open');
+  drawLesson();
+}
+function closeLesson(sound = 'close') {
+  const el = $('#lesson'); if (!el) return; labUnmount(); el.remove(); document.body.style.overflow = ''; sfx(sound);
+  const o = LS?.opener; LS = null; if (o && document.contains(o)) o.focus({preventScroll: true});
+}
+const srcLine = (L, i) => { const s = (L.src || [])[i]; return s && safeUrl(s.url) ? `<p class="ls-src">Source: <a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.label)}</a></p>` : ''; };
+/* Lesson text: blank lines split paragraphs, "- " lines make a list, **bold** and `code` inline. Escaped first, so nothing in the JSON becomes markup. */
+const inline = x => esc(x).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+function rich(text) {
+  return String(text || '').split('\n\n').map(block => {
+    let html = '', list = [];
+    const flush = () => { if (list.length) { html += `<ul class="ls-list">${list.map(li => `<li>${inline(li)}</li>`).join('')}</ul>`; list = []; } };
+    for (const line of block.split('\n')) { if (line.startsWith('- ')) list.push(line.slice(2)); else { flush(); html += `<p>${inline(line)}</p>`; } }
+    flush(); return html;
+  }).join('');
+}
+/* Lesson figures: simple SVG diagrams shipped in the lesson JSON. Parts marked s1-s4 appear in turn, so the picture builds with the idea. */
+const safeSvg = x => typeof x === 'string' && /^<svg[\s>]/.test(x) && !/<script|<foreignObject|\son\w+\s*=|javascript:|href\s*=/i.test(x) ? x : '';
+const figure = f => f && safeSvg(f.svg) ? `<figure class="ls-fig"><div role="img" aria-label="${esc(f.alt || f.cap || 'Diagram')}">${f.svg}</div>${f.cap ? `<figcaption class="meta">${inline(f.cap)}</figcaption>` : ''}</figure>` : '';
+const KIND = {example: 'Worked example', try: 'Your turn', mistake: 'Common mistake', real: 'In real AI work'};
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Sounds: original tones made with Web Audio. Every control taps; ticks, sheets, saves and the lesson have their own sound. */
+/* Your own sound files: list them in sounds/sounds.json, e.g. {"right": "correct.mp3", "wrong": "wrong.mp3"}. A sound with no file uses the tone below. */
+let AC = null, OUT = null; const BUF = {};
+const audio = () => {
+  try {
+    if (!AC) { // everything goes through one limiter, so stacked sounds stay clean
+      AC = new (window.AudioContext || window.webkitAudioContext)();
+      const lim = AC.createDynamicsCompressor(); lim.threshold.value = -12; lim.knee.value = 6; lim.ratio.value = 8; lim.attack.value = 0.002; lim.release.value = 0.1;
+      const up = AC.createGain(); up.gain.value = 2.6; OUT = AC.createGain(); OUT.connect(lim).connect(up).connect(AC.destination); loadSounds(AC);
+    }
+    if (AC.state === 'suspended') AC.resume();
+  } catch { AC = null; }
+  return AC;
+};
+async function loadSounds(ac) {
+  if (!/^https?:$/.test(location.protocol)) return;
+  try {
+    const list = await (await fetch('sounds/sounds.json', {cache: 'no-cache'})).json();
+    await Promise.all(Object.entries(list).map(async ([kind, file]) => {
+      try { BUF[kind] = await ac.decodeAudioData(await (await fetch(`sounds/${encodeURIComponent(file)}`)).arrayBuffer()); } catch { /* bad or missing file: keep the tone */ }
+    }));
+  } catch { /* no list: tones only */ }
+}
+/* Game-feel tones: a bubbly tap that varies a touch each time, a bright ping for a tick that climbs while you keep ticking (a combo),
+   an airy whoosh for sheets, and a quick power-up arpeggio for saves. */
+let NOISE = null;
+function sfx(kind) {
+  sfx.at = performance.now(); // a specific sound in this tap replaces the generic tap
+  const ac = audio(); if (!ac) return;
+  try {
+    if (BUF[kind]) { const src = ac.createBufferSource(); src.buffer = BUF[kind]; src.connect(ac.destination); src.start(); return; }
+    const t0 = ac.currentTime + 0.01, ST = 2 ** (1 / 12);
+    const note = (f, at, dur, type = 'sine', vol = 0.18, to, pan = 0) => {
+      const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t0 + at);
+      if (to) o.frequency.exponentialRampToValueAtTime(to, t0 + at + dur * 0.8);
+      g.gain.setValueAtTime(0, t0 + at); g.gain.linearRampToValueAtTime(vol, t0 + at + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t0 + at + dur);
+      let n = o.connect(g); if (pan && ac.createStereoPanner) { const sp = ac.createStereoPanner(); sp.pan.value = pan; n = n.connect(sp); }
+      n.connect(OUT); o.start(t0 + at); o.stop(t0 + at + dur + 0.03);
+    };
+    const whoosh = (from, to, dur, vol) => { // filtered noise swept up or down
+      if (!NOISE) { NOISE = ac.createBuffer(1, ac.sampleRate * 0.5, ac.sampleRate); const d = NOISE.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+      const src = ac.createBufferSource(), bp = ac.createBiquadFilter(), g = ac.createGain(); src.buffer = NOISE;
+      bp.type = 'bandpass'; bp.Q.value = 1.6; bp.frequency.setValueAtTime(from, t0); bp.frequency.exponentialRampToValueAtTime(to, t0 + dur);
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + dur * 0.35); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      src.connect(bp).connect(g).connect(OUT); src.start(t0); src.stop(t0 + dur + 0.03);
+    };
+    const jit = () => 1 + (Math.random() - 0.5) * 0.06;
+    if (kind === 'on') { // the combo: each tick within 2.5 s goes up a step, up to 8 steps
+      const now = performance.now(); sfx.combo = now - (sfx.comboAt || 0) < 2500 ? Math.min((sfx.combo || 0) + 1, 8) : 0; sfx.comboAt = now;
+      const k = ST ** (sfx.combo * 2);
+      note(740 * k, 0, 0.07, 'square', 0.07); note(1109 * k, 0.05, 0.22, 'square', 0.07);
+      note(2218 * k, 0.05, 0.16, 'sine', 0.05, 0, 0.3); note(2960 * k, 0.09, 0.14, 'sine', 0.035, 0, -0.3);
+    }
+    else if (kind === 'tap') { const f = 620 * jit(); note(f, 0, 0.07, 'sine', 0.09, f * 1.7); note(f * 3, 0, 0.025, 'triangle', 0.02); }
+    else if (kind === 'off') { note(560, 0, 0.16, 'triangle', 0.13, 240); note(280, 0.02, 0.12, 'sine', 0.08, 140); }
+    else if (kind === 'open') { whoosh(500, 3200, 0.2, 0.09); note(523, 0.03, 0.08, 'triangle', 0.07, 0, -0.2); note(784, 0.08, 0.12, 'triangle', 0.07, 0, 0.2); }
+    else if (kind === 'close') { whoosh(2800, 450, 0.18, 0.08); note(659, 0.02, 0.09, 'triangle', 0.06, 440); }
+    else if (kind === 'save') {
+      [587, 740, 880, 1175].forEach((f, n) => note(f, n * 0.055, n === 3 ? 0.34 : 0.1, 'square', 0.055, 0, (n - 1.5) * 0.15));
+      note(2350, 0.17, 0.3, 'sine', 0.05); note(3520, 0.21, 0.25, 'sine', 0.03);
+    }
+    else if (kind === 'error') { note(233, 0, 0.12, 'square', 0.06); note(185, 0.1, 0.22, 'square', 0.06, 165); }
+    else if (kind === 'right') { note(880, 0, 0.16, 'triangle'); note(1318.5, 0.09, 0.32, 'triangle'); note(2637, 0.09, 0.22, 'sine', 0.04); }
+    else if (kind === 'wrong') { note(196, 0, 0.18, 'square', 0.07); note(146.8, 0.13, 0.3, 'square', 0.07); }
+    else if (kind === 'end') { [523.3, 659.3, 784, 1046.5].forEach((f, n) => note(f, n * 0.11, n === 3 ? 0.6 : 0.18, 'triangle', 0.16)); note(1568, 0.33, 0.5, 'sine', 0.05); }
+  } catch { /* no audio available: stay silent */ }
+}
+/* the generic tap: any enabled control, unless its action played its own sound during the same click */
+document.addEventListener('click', e => {
+  const c = e.target.closest('button,a[href],summary,select,input[type=checkbox],input[type=radio],[role=button],[role=tab]');
+  if (!c || c.disabled || c.getAttribute('aria-disabled') === 'true') return;
+  audio(); const at = performance.now();
+  setTimeout(() => { if (!(sfx.at >= at)) sfx('tap'); }, 0);
+}, true);
+const fmtTime = ms => { const s = Math.max(1, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+/* numbers on the finish screen count up from 0 (shown at once under reduced motion) */
+function countUp(root) {
+  root.querySelectorAll('[data-count]').forEach(el => {
+    const end = +el.dataset.count, fmt = el.dataset.fmt, show = v => { el.textContent = fmt === 'time' ? fmtTime(v) : fmt === 'pct' ? `${Math.round(v)}%` : String(Math.round(v)); };
+    if (reduced()) return show(end);
+    const t0 = performance.now(), dur = 700, tick = now => { const k = Math.min(1, (now - t0) / dur); show(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+    show(0); requestAnimationFrame(tick);
+  });
+}
+/* Back: every step remembers its answer, so going back shows a checked question as it was */
+const nav = primary => `<div class="ls-nav">${LS.i > 0 ? '<button class="btn sec2 back" data-ls="back">Back</button>' : ''}${primary}</div>`;
+function goStep(n, anim) {
+  if (n < 0 || n >= LS.steps.length) return;
+  LS.hist[LS.i] = {picked: LS.picked, checked: LS.checked};
+  LS.i = n; const h = LS.hist[n] || {};
+  LS.picked = h.picked ?? null; LS.checked = !!h.checked; LS.anim = anim;
+  drawLesson();
+}
+function drawLesson() {
+  const el = $('#lesson'); if (!el || !LS) return;
+  const {L, steps, i, t} = LS, st = steps[i], done = steps.length - 1, anim = LS.anim; LS.anim = '';
+  // the top bar stays put between steps, so the progress bar can fill smoothly
+  if (!el.querySelector('.ls-top')) el.innerHTML = `<div class="ls-top"><button class="x" data-ls="close" aria-label="Close lesson">${XICON}</button><div class="meter plain ls-bar" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100"><b></b></div>${langToggle()}<span class="ls-streak" aria-live="polite"></span></div><div class="ls-body"></div><div class="ls-foot"><div></div></div>`;
+  let body = '', foot = '', cls = '';
+  if (st.kind === 'card') {
+    const c = L.cards[st.k], kind = KIND[c.k];
+    body = `<p class="ls-kicker${kind ? ` k-${c.k}` : ''}">${kind ? `${esc(kind)} ∙ ${esc(lessonCode(t))}` : `${esc(lessonCode(t))} ∙ ${esc(label(t))}`}</p><h2 tabindex="-1">${esc(c.h)}</h2><div class="ls-text">${rich(c.p)}</div>${figure(c.fig)}${c.code ? `<pre class="ls-code"><code>${esc(c.code)}</code></pre>` : ''}${c.out ? `<div class="ls-out"><span class="meta">Output</span><pre><code>${esc(c.out)}</code></pre></div>` : ''}${c.tip ? `<p class="ls-tip"><strong>Tip</strong> ${inline(c.tip)}</p>` : ''}${srcLine(L, c.src)}`;
+    foot = nav(`<button class="btn wide" data-ls="next">Continue</button>`);
+  } else if (isQ(st)) {
+    const q = qOf(st), chk = LS.checked;
+    const kick = st.kind === 'warm' ? `<p class="ls-kicker k-warm">Warm-up ∙ from ${esc(LS.warm[st.k].from)}</p>` : st.kind === 'check' ? '<p class="ls-kicker k-check">Quick check</p>' : '<p class="ls-kicker">Question</p>';
+    body = `${kick}<h2 tabindex="-1">${inline(q.q)}</h2><div class="opts" role="radiogroup" aria-label="Answers">${q.a.map((a, n) => {
+      const c = chk ? (n === q.ok ? ' right' : n === LS.picked ? ' wrong' : '') : (anim === 'pick' && n === LS.picked ? ' pop' : '');
+      return `<button class="opt${c}" role="radio" aria-checked="${LS.picked === n}" data-ls="pick" data-n="${n}" ${chk ? 'disabled' : ''}>${inline(a)}</button>`; }).join('')}</div>${chk ? '' : `<p class="kbd-hint">Keys: 1 to ${q.a.length} picks an answer, Enter checks it.</p>`}`;
+    if (!chk) foot = nav(`<button class="btn wide" data-ls="check" ${LS.picked == null ? 'disabled' : ''}>Check</button>`);
+    else { const ok = LS.picked === q.ok; cls = ok ? 'ok' : 'no';
+      foot = `<div class="ls-fb" role="status"><h3>${ok ? (LS.streak >= 2 ? `${LS.streak} in a row!` : 'Nice!') : 'Not quite'}</h3><p>${ok ? '' : `Answer: ${inline(q.a[q.ok])}. `}${inline(q.why || '')}${!ok && st.kind !== 'warm' && !st.again ? ' You’ll get this one again before the end.' : ''}</p></div>${nav('<button class="btn wide" data-ls="next">Continue</button>')}`; }
+  } else if (st.kind === 'explain') { // explain it back: write it in your own words first, then compare and rate yourself
+    const E = L.explain, x = LS.ex;
+    body = `<p class="ls-kicker k-explain">Explain it back</p><h2 tabindex="-1">${esc(E.q)}</h2>
+      <label class="ex-l" for="ex-ta">Write it in your own words, as if you were telling a friend. Rough is fine: pulling it out of your head is what makes it stick.</label>
+      <textarea id="ex-ta" class="ex-ta" rows="5" ${x.shown ? 'readonly' : ''}>${esc(x.text)}</textarea>
+      ${x.shown ? `<section class="ex-key" aria-labelledby="ex-kh"><h3 id="ex-kh">Key points</h3><ul class="ls-list">${E.pts.map(pt => `<li>${inline(pt)}</li>`).join('')}</ul></section>
+      <p class="ex-q">How close was yours?</p><div class="opts ex-rate" role="radiogroup" aria-label="How close was your explanation?">${RATE.map(([k, n]) => `<button class="opt" role="radio" aria-checked="${x.rate === k}" data-ls="rate" data-r="${k}">${n}</button>`).join('')}</div>
+      ${x.rate ? `<p class="ex-fb" role="status">${esc(RATE.find(r => r[0] === x.rate)[2])}</p>` : ''}` : ''}`;
+    foot = nav(x.shown ? `<button class="btn wide" data-ls="next" ${x.rate ? '' : 'disabled'}>Continue</button>` : `<button class="btn wide" data-ls="reveal" ${x.text.trim().length < 20 ? 'disabled' : ''}>Compare with the key points</button>`);
+  } else {
+    const isDone = S.tasks[t.id]?.status === 'done';
+    const all = (L.src || []).filter(s => safeUrl(s.url)), first = all.includes((L.src || [])[L.read || 0]) ? L.src[L.read || 0] : all[0], srcs = all.filter(s => s !== first);
+    const acc = LS.total ? Math.round(LS.right / LS.total * 100) : 100, ms = performance.now() - LS.t0;
+    body = `<div class="ls-end"><div class="burst" aria-hidden="true">${Array.from({length: 12}, (_, n) => `<i style="--a:${n * 30}deg"></i>`).join('')}<span class="disc">${TROPHY}</span></div><h2 tabindex="-1">Lesson complete!</h2>
+      <ul class="stats" aria-label="Lesson results">
+        <li class="st-acc"><span class="st-h">Accuracy</span><b data-count="${acc}" data-fmt="pct">${acc}%</b></li>
+        <li class="st-time"><span class="st-h">Time</span><b data-count="${Math.round(ms)}" data-fmt="time">${fmtTime(ms)}</b></li>
+        <li class="st-row"><span class="st-h">Best streak</span><b data-count="${LS.best}">${LS.best}</b></li></ul>
+      ${LS.total ? `<p class="small muted">${LS.right} of ${LS.total} right first time. ${acc < 80 ? 'That’s under 80%, so run this lesson again before you tick it off. The ones you missed will also come back in your next warm-ups.' : 'Next, do the steps in this lesson’s details: that’s where the real practice is.'}</p>` : ''}
+      ${first ? `<section class="sec ls-read" style="width:100%;text-align:left"><h3 class="head">Read this first</h3><p><a href="${esc(safeUrl(first.url))}" target="_blank" rel="noopener">${esc(first.label)}</a></p></section>` : ''}
+      <p class="small ls-ask" style="text-align:left;width:100%">Still fuzzy on something? Ask Claude. Start with “${esc(lessonCode(t))}: ${esc(label(t))}” so it knows which lesson you mean.</p>
+      ${srcs.length ? `<section class="sec" style="width:100%;text-align:left"><h3 class="head">More sources</h3><ul class="links">${srcs.map(s => `<li><a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul></section>` : ''}</div>`;
+    foot = `${isDone ? '' : `<button class="btn wide" data-ls="done" ${S.canWrite ? '' : 'disabled'}>Mark lesson done</button>`}${nav(`<button class="btn wide sec2" data-ls="close">${isDone ? 'Finish' : 'Not yet, close'}</button>`)}`;
+  }
+  const pct = Math.round(i / done * 100), bar = el.querySelector('.ls-bar');
+  bar.setAttribute('aria-valuenow', pct); bar.querySelector('b').style.width = `${pct}%`;
+  const sk = el.querySelector('.ls-streak'), showStreak = LS.streak >= 2 && st.kind !== 'end';
+  sk.textContent = showStreak ? `${LS.streak} in a row` : ''; sk.classList.toggle('on', showStreak); bar.classList.toggle('hot', showStreak);
+  if (anim === 'right' && showStreak) { sk.classList.remove('pop'); void sk.offsetWidth; sk.classList.add('pop'); }
+  const bd = el.querySelector('.ls-body'), ft = el.querySelector('.ls-foot');
+  bd.innerHTML = body; bd.lang = LLANG === 'vi' && LS.Vi ? 'vi' : 'en'; bd.classList.toggle('slide', anim === 'next'); bd.classList.toggle('slide-back', anim === 'back'); if (anim === 'next' || anim === 'back') bd.scrollTop = 0;
+  ft.className = `ls-foot ${cls}`; ft.firstElementChild.innerHTML = foot;
+  if (st.kind === 'end') { if (anim === 'back') bd.querySelectorAll('[data-count]').forEach(x => { x.removeAttribute('data-count'); }); else countUp(bd); if (anim === 'next') sfx('end'); }
+  const cont = el.querySelector('.ls-foot [data-ls="next"]');
+  if (anim === 'keep') return;
+  (isQ(st) && LS.checked && cont ? cont : el.querySelector('h2')).focus({preventScroll: true});
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-ls]'); if (!b || !LS || b.disabled) return;
+  const a = b.dataset.ls, st = LS.steps[LS.i];
+  if (a === 'close') return closeLesson();
+  if (a === 'pick') { LS.picked = +b.dataset.n; LS.anim = 'pick'; return drawLesson(); }
+  if (a === 'check') {
+    const q = qOf(st), ok = LS.picked === q.ok, id = st.kind + st.k, first = !LS.missed.has(id); LS.checked = true;
+    if (ok) { if (first) LS.right++; LS.streak++; LS.best = Math.max(LS.best, LS.streak); LS.anim = 'right'; }
+    else { LS.streak = 0; LS.anim = 'wrong'; }
+    if (st.kind === 'warm') revMark(LS.warm[st.k].key, ok); // warm-ups move a question along the review list (or back to the start)
+    else if (first) revMark(qKey(LS.t.id, st), ok);
+    if (!ok && first) { LS.missed.add(id); if (st.kind !== 'warm') LS.steps.splice(LS.steps.length - 1, 0, {kind: st.kind, k: st.k, again: true}); } // ask it again before the end
+    announce(ok ? 'Correct' : `Not quite. The answer is ${q.a[q.ok]}`); sfx(ok ? 'right' : 'wrong');
+    return drawLesson();
+  }
+  if (a === 'reveal') { LS.ex.text = $('#ex-ta')?.value ?? LS.ex.text; LS.ex.shown = true; sfx('open'); drawLesson(); return $('#ex-kh')?.scrollIntoView({block: 'nearest'}); }
+  if (a === 'rate') { LS.ex.rate = b.dataset.r; LS.anim = 'keep'; drawLesson(); return $('#lesson .ls-foot [data-ls="next"]')?.focus({preventScroll: true}); }
+  if (a === 'next') return goStep(LS.i + 1, 'next');
+  if (a === 'back') return goStep(LS.i - 1, 'back');
+  if (a === 'done') {
+    const t = LS.t; b.setAttribute('aria-busy', 'true');
+    if (await write(`tasks/${t.id}`, {status: 'done', doneAt: today()}, `Ticked: ${label(t)}`)) { closeLesson('save'); toast(`${lessonCode(t)} done`); }
+    else b.removeAttribute('aria-busy');
+  }
+});
+/* ---------- IDE: build lessons open as a workbench with a brief, tests and the Python editor ----------
+   A lesson opts in with "lab": {intro, outro?, projects: [{id, title, main, files, goal, specs, example, need, hints, tests, args?}]}
+   in lessons/<unit>.json. Python runs in the browser (py-worker.js, Pyodide).
+   Your files, hints and test results are saved per lesson in this browser's localStorage. */
+const LAB_KEY = 'aier-lab-v1', LAB_OLD = 'aier-lab-v0', labWide = matchMedia('(min-width: 1024px)');
+// input() can pause for typing where JS Promise Integration exists, except on WebKit, where Pyodide runs in a mode that can't pause
+const canAsk = typeof WebAssembly === 'object' && typeof WebAssembly.Suspending === 'function' && !(/Safari\//.test(navigator.userAgent) && !/Chrome\/|Chromium\/|Edg\//.test(navigator.userAgent));
+const RUNICON = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.8v10.4L12 7z"/></svg>';
+const DOTS = '<svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="4" cy="9" r="1.8"/><circle cx="9" cy="9" r="1.8"/><circle cx="14" cy="9" r="1.8"/></svg>';
+const TICKOK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3l2.3 2.2L9.5 3.5"/></svg>', TICKNO = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 3.5l5 5M8.5 3.5l-5 5"/></svg>';
+const TEST_MS = 6000; // a test still running after this is stopped: usually a loop that never ends
+let LAB = null;
+const labStore = k => { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch { return {}; } };
+const isPy = n => /\.py$/i.test(n);
+const lab$ = s => LAB?.el.querySelector(s);
+const proj = () => LAB.def.projects.find(p => p.id === LAB.pid) || LAB.def.projects[0];
+const pst = (p = proj()) => LAB.p[p.id];
+const hash = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) | 0; return String(h >>> 0); };
+const codeHash = p => hash(JSON.stringify(Object.entries(pst(p).files).filter(([n]) => isPy(n)).sort()));
+const hasCode = p => (pst(p).files[p.main] || '').split('\n').some(l => l.trim() && !l.trim().startsWith('#'));
+const fileOrder = (p, names) => [...names].sort((a, b) => (a.includes('/') - b.includes('/')) || ((Object.keys(p.files).indexOf(a) + 1 || 1e4) - (Object.keys(p.files).indexOf(b) + 1 || 1e4)) || a.localeCompare(b));
+let labSaveTimer;
+function labSave(now) {
+  if (!LAB) return;
+  clearTimeout(labSaveTimer);
+  const go = () => {
+    if (!LAB) return;
+    const all = labStore(LAB_KEY); all[LAB.id] = {pid: LAB.pid, side: LAB.side, p: LAB.p, at: new Date().toISOString()};
+    const st = lab$('#lab-saved');
+    try { localStorage.setItem(LAB_KEY, JSON.stringify(all)); if (st) { st.textContent = 'Saved on this device'; st.classList.remove('bad'); } }
+    catch { if (st) { st.textContent = 'Couldn’t save: storage is full'; st.classList.add('bad'); } }
+  };
+  if (now) go(); else { const st = lab$('#lab-saved'); if (st) st.textContent = 'Saving…'; labSaveTimer = setTimeout(go, 500); }
+}
+function labLoad(id, def) {
+  const saved = labStore(LAB_KEY)[id], old = labStore(LAB_OLD)[id]?.files, p = {};
+  for (const pr of def.projects) {
+    const s = saved?.p?.[pr.id], files = s?.files && Object.keys(s.files).length ? s.files : {...pr.files};
+    if (!s && old) for (const n of Object.keys(pr.files)) if (old[n] != null) files[n] = old[n]; // carry over code from the first version of the editor
+    p[pr.id] = {files, open: files[s?.open] != null ? s.open : pr.main, args: s?.args ?? pr.args ?? '', stdin: s?.stdin || '', hints: s?.hints || 0, results: s?.results || null};
+  }
+  return {p, pid: def.projects.some(x => x.id === saved?.pid) ? saved.pid : def.projects[0].id, side: saved?.side || 'brief'};
+}
+function ideOpen(el, t, def) {
+  const st = labLoad(t.id, def);
+  LAB = {id: t.id, t, el, def, L: LS.L, ...st, tab: 'code', worker: null, ready: false, state: 'idle', buf: [], waiting: null, quiz: {}};
+  if (!labWide.matches) LAB.tab = 'brief';
+  el.classList.add('ide');
+  el.innerHTML = `<header class="ide-top"><button class="x" data-ls="close" aria-label="Close lesson">${XICON}</button>
+      <div class="ide-title"><span class="meta">${esc(lessonCode(t))}</span><h2 id="ide-h" tabindex="-1">${esc(label(t))}</h2></div>
+      <div class="ide-projects" role="tablist" aria-label="Projects"></div>
+      ${langToggle()}<span class="ide-saved" id="lab-saved">Saved on this device</span>
+      <button class="btn sec2 done-top" data-ls="done"></button></header>
+    <div class="ide-tabs" role="tablist" aria-label="Panels">${[['brief', 'Brief'], ['code', 'Code'], ['output', 'Output'], ['tests', 'Tests'], ['notes', 'Notes']].map(([k, n]) =>
+      `<button role="tab" data-tab="${k}" id="tab-${k}" aria-controls="pane-${k}">${n}${k === 'tests' ? '<span class="dot" id="tests-dot" hidden></span>' : ''}</button>`).join('')}</div>
+    <section class="pane side pane-brief" data-pane="brief" id="pane-brief" role="tabpanel" aria-labelledby="tab-brief" lang="${LLANG === 'vi' && LS.Vi ? 'vi' : 'en'}"></section>
+    <section class="pane side pane-tests" data-pane="tests" id="pane-tests" role="tabpanel" aria-labelledby="tab-tests"></section>
+    <section class="pane side pane-notes" data-pane="notes" id="pane-notes" role="tabpanel" aria-labelledby="tab-notes" lang="${LLANG === 'vi' && LS.Vi ? 'vi' : 'en'}"></section>
+    <section class="pane pane-code" data-pane="code" id="pane-code" aria-label="Code">
+      <div class="code-bar"><div class="ftabs" role="group" aria-label="Files"></div>
+        <button class="icon-btn" id="file-menu-btn" aria-haspopup="true" aria-expanded="false" aria-label="File options">${DOTS}</button>
+        <div class="menu" id="file-menu" hidden><button data-m="new">New file</button><button data-m="del" class="danger" id="m-del"></button><button data-m="reset" class="danger" id="m-reset"></button></div>
+        <button class="btn sec2" id="lab-test-top" title="Run the tests (Ctrl + Shift + Enter)">Run tests</button>
+        <button class="btn sec2" id="lab-stop" hidden>Stop</button>
+        <button class="btn" id="lab-run" aria-keyshortcuts="Control+Enter" title="Run (Ctrl + Enter)"></button></div>
+      <div class="ed"><div class="ed-gut" aria-hidden="true"></div><pre class="ed-hl" aria-hidden="true"></pre><textarea id="lab-ed" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="soft" aria-describedby="lab-ed-hint"></textarea><span class="sr" id="lab-ed-hint">Tab indents. Press Escape, then Tab, to leave the editor. Ctrl + Enter runs the program.</span></div>
+      <div class="keys" aria-label="Code keys">${[['⇥', '\t', 'Indent'], ['⇤', '\b', 'Outdent'], [':'], ['('], [')'], ['['], [']'], ['"'], ["'"], ['='], ['#'], ['_'], ['{'], ['}']].map(([k, v, n]) => `<button type="button" data-key="${esc(v ?? k)}" aria-label="${esc(n || k)}">${esc(k)}</button>`).join('')}</div></section>
+    <section class="pane pane-output" data-pane="output" id="pane-output" aria-label="Output">
+      <div class="con-top"><h3>Output</h3><span class="meta" id="lab-status" role="status"></span><span id="args-slot"></span><button class="txt-btn" id="lab-clear">Clear</button><button class="btn run-again" id="lab-run2">${RUNICON}Run again</button></div>
+      ${canAsk ? '<div></div>' : `<label class="con-stdin" for="lab-stdin">Answers for input(), one per line. This browser can’t pause to let you type, so write them before you press Run.<textarea id="lab-stdin" spellcheck="false"></textarea></label>`}
+      <pre class="con-out" id="lab-out" role="log" tabindex="0" aria-label="Program output"></pre></section>`;
+  const ta = lab$('#lab-ed');
+  ta.addEventListener('input', () => { pst().files[pst().open] = ta.value; edPaint(); labSave(); testsStale(); });
+  ta.addEventListener('scroll', edScroll);
+  const edBox = lab$('.ed'); new ResizeObserver((_, ro) => { if (!edBox.isConnected || LAB?.el !== el) return ro.disconnect(); edGutSize(); edScroll(); }).observe(edBox);
+  ta.addEventListener('keydown', edKey);
+  lab$('#lab-run').addEventListener('click', labRun); lab$('#lab-run2').addEventListener('click', labRun);
+  lab$('#lab-test-top').addEventListener('click', () => labTest());
+  lab$('#lab-stop').addEventListener('click', labStop);
+  lab$('#lab-clear').addEventListener('click', () => { conClear(); conStatus(''); conEmpty(); });
+  lab$('#lab-stdin')?.addEventListener('input', e => { pst().stdin = e.target.value; labSave(); });
+  lab$('#lab-out').addEventListener('click', () => { if (LAB.waiting && !getSelection().toString()) LAB.waiting.focus(); });
+  lab$('.ide-projects').addEventListener('click', e => { const b = e.target.closest('[data-pid]'); if (b && !b.disabled) ideProject(b.dataset.pid); });
+  lab$('.ide-tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) ideTab(b.dataset.tab); });
+  lab$('.ide-tabs').addEventListener('keydown', ideTabKeys); lab$('.ide-projects').addEventListener('keydown', ideTabKeys);
+  lab$('.ftabs').addEventListener('click', e => { const f = e.target.closest('[data-f]'); if (f) { labShow(f.dataset.f); labSave(); } });
+  lab$('#file-menu-btn').addEventListener('click', () => fileMenu());
+  lab$('#file-menu').addEventListener('click', fileMenuPick);
+  lab$('.keys').addEventListener('pointerdown', e => { if (e.target.closest('[data-key]')) e.preventDefault(); }); // keep the keyboard up
+  lab$('.keys').addEventListener('click', e => { const k = e.target.closest('[data-key]'); if (k) edQuickKey(k.dataset.key); });
+  el.addEventListener('click', ideClicks);
+  renderNotes(); ideProject(LAB.pid, true); ideTab(LAB.tab, true);
+  if (labWide.matches) labWorker(); // load Python in the background, so the first Run is quick
+}
+function labUnmount() {
+  if (!LAB) return;
+  labSave(true); LAB.worker?.terminate(); clearTimeout(LAB.timer); LAB = null;
+}
+labWide.addEventListener('change', () => { if (!LAB) return; if (labWide.matches && !LAB.worker) labWorker(); ideTab(LAB.tab, true); });
+/* projects and panels */
+function ideProject(pid, first) {
+  LAB.pid = pid; const p = proj(), s = pst();
+  if (!first) labSave();
+  renderProjects(); renderBrief(); renderTests(); renderFiles(); labShow(s.open);
+  const slot = lab$('#args-slot');
+  slot.innerHTML = p.args != null ? `<label class="lab-args"><code>python ${esc(p.main)}</code><input id="lab-args" spellcheck="false" autocomplete="off" autocapitalize="off" value="${esc(s.args)}" aria-label="Arguments after python ${esc(p.main)}"></label>` : '';
+  lab$('#lab-args')?.addEventListener('input', e => { pst().args = e.target.value; labSave(); });
+  const si = lab$('#lab-stdin'); if (si) si.value = s.stdin;
+  if (LAB.state === 'idle') { conClear(); conStatus(LAB.ready ? 'Python is ready' : ''); conEmpty(); }
+  labButtons();
+  if (!first) { lab$('.side')?.scrollTo?.(0, 0); ['brief', 'tests'].forEach(k => { const pn = lab$(`#pane-${k}`); if (pn) pn.scrollTop = 0; }); }
+}
+function renderProjects() {
+  const busy = LAB.state !== 'idle';
+  lab$('.ide-projects').lang = LLANG === 'vi' && LS?.Vi ? 'vi' : 'en';
+  lab$('.ide-projects').innerHTML = LAB.def.projects.map((p, n) => {
+    const r = tally(p), all = r.total && r.pass === r.total;
+    return `<button role="tab" data-pid="${esc(p.id)}" aria-selected="${p.id === LAB.pid}" tabindex="${p.id === LAB.pid ? 0 : -1}" ${busy && p.id !== LAB.pid ? 'disabled' : ''}>
+      <span class="pnum${all ? ' all' : ''}" aria-hidden="true">${all ? TICKOK : n + 1}</span>${esc(p.title)}${r.ran ? `<span class="tally">${r.pass}/${r.total}<span class="sr"> tests passing</span></span>` : ''}</button>`;
+  }).join('');
+  const done = S.tasks[LAB.id]?.status === 'done';
+  LAB.el.querySelectorAll('[data-ls="done"]').forEach(b => { b.textContent = done ? 'Lesson done' : 'Mark lesson done'; b.disabled = done || !S.canWrite; });
+  const r = tally(proj()), dot = lab$('#tests-dot');
+  dot.hidden = !r.ran; dot.textContent = r.ran ? `${r.pass}/${r.total}` : ''; dot.className = `dot${r.ran && r.pass === r.total ? ' all' : r.ran && r.pass < r.total ? ' bad' : ''}`;
+}
+function tally(p) {
+  const list = LAB.p[p.id].results?.list || [];
+  return {total: p.tests.length, pass: list.filter(x => x?.ok).length, ran: list.length > 0 && p.tests.length > 0};
+}
+function ideTab(tab, quiet) {
+  const side = ['brief', 'tests', 'notes'];
+  if (labWide.matches) { if (side.includes(tab)) LAB.side = tab; LAB.tab = tab; }
+  else LAB.tab = tab;
+  LAB.el.dataset.tab = LAB.tab; LAB.el.dataset.side = LAB.side;
+  const sel = labWide.matches ? LAB.side : LAB.tab;
+  LAB.el.querySelectorAll('.ide-tabs [data-tab]').forEach(b => { const on = b.dataset.tab === sel; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+  if (!quiet) labSave();
+}
+function ideTabKeys(e) { // arrow keys move between tabs, as tab lists do
+  if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+  const tabs = [...e.currentTarget.querySelectorAll('[role=tab]')].filter(b => b.getClientRects().length && !b.disabled), i = tabs.indexOf(document.activeElement);
+  if (i < 0) return;
+  e.preventDefault(); e.stopPropagation();
+  const n = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+  tabs[n].focus(); tabs[n].click();
+}
+function ideClicks(e) {
+  const h = e.target.closest('[data-hint]'); if (h) { pst().hints = Math.min(proj().hints.length, pst().hints + 1); renderBrief(); labSave(); lab$('.hint:last-of-type')?.focus?.(); return; }
+  const go = e.target.closest('[data-go]'); if (go) { ideTab(go.dataset.go); if (go.dataset.go === 'tests' && go.dataset.run) labTest(); return; }
+  const cc = e.target.closest('[data-cc]'); if (cc) { const [i, n] = cc.dataset.cc.split(':').map(Number); if (LAB.cq[i] == null) { LAB.cq[i] = n; sfx(n === LAB.L.cards[i].check.ok ? 'right' : 'wrong'); renderNotes(); } return; }
+  const q = e.target.closest('[data-qc]'); if (q) { const [k, n] = q.dataset.qc.split(':').map(Number); if (LAB.quiz[k] == null) { LAB.quiz[k] = n; sfx(n === LAB.L.quiz[k].ok ? 'right' : 'wrong'); renderNotes(); } return; }
+  if (!e.target.closest('#file-menu,#file-menu-btn')) fileMenu(false);
+}
+/* the brief: what to build, what it must do (the tests), details, an example run, docs, hints */
+function renderBrief() {
+  const p = proj(), s = pst(), list = s.results?.list || [], d = LAB.def, idx = d.projects.indexOf(p), last = idx === d.projects.length - 1;
+  const tk = i => { const r = list[i]; return r ? `<span class="tick ${r.ok ? 'ok' : 'no'}" aria-hidden="true">${r.ok ? TICKOK : TICKNO}</span><span class="sr">${r.ok ? 'Passing: ' : 'Failing: '}</span>` : '<span class="tick" aria-hidden="true"></span>'; };
+  lab$('#pane-brief').innerHTML = `${idx === 0 && d.intro ? `<p class="intro">${inline(d.intro)}</p>` : ''}
+    <h3>${d.projects.length > 1 ? `${idx + 1}. ` : ''}${esc(p.title)}</h3><p class="lead">${inline(p.goal)}</p>
+    ${p.tests.length ? `<h4>What it must do</h4><ol class="must">${p.tests.map((t, i) => `<li>${tk(i)}<span>${esc(t.name)}</span></li>`).join('')}</ol>
+      <button class="more" data-go="tests" data-run="1">Run the tests</button>` : ''}
+    <h4>Details</h4><ul class="plain">${p.specs.map(x => `<li>${inline(x)}</li>`).join('')}</ul>
+    <h4>Example run</h4><pre class="ls-code"><code>${esc(p.example)}</code></pre>
+    <h4>You’ll need</h4><ul class="links-d">${p.need.filter(l => safeUrl(l.url)).map(l => `<li><a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join('')}</ul>
+    ${p.hints.length ? `<h4>Stuck?</h4>${p.hints.slice(0, s.hints).map((x, i) => `<p class="hint" tabindex="-1"><b>Hint ${i + 1}</b>${inline(x)}</p>`).join('')}
+      ${s.hints < p.hints.length ? `<button class="more" data-hint>${s.hints ? 'Show another hint' : 'Show a hint'} (${s.hints + 1} of ${p.hints.length})</button>` : ''}` : ''}
+    <div class="done-when"><p><strong>Done when</strong> ${p.tests.length ? 'every test passes' : 'it does everything on your list'} and you can explain each line out loud.${last && d.outro ? ` ${inline(d.outro)}` : ''}</p>
+      ${!last ? `<button class="more" data-pid-next="1">Next: ${esc(d.projects[idx + 1].title)}</button>` : ''}
+      <div class="pane-done"><button class="btn wide" data-ls="done"></button></div></div>`;
+  lab$('[data-pid-next]')?.addEventListener('click', () => { ideProject(d.projects[idx + 1].id); lab$('#pane-brief').focus?.(); });
+  renderProjects();
+}
+/* tests: one row per requirement, with the reason and the program's output when it fails */
+function renderTests() {
+  const p = proj(), s = pst(), list = s.results?.list || [], r = tally(p), busy = LAB.state !== 'idle';
+  const box = lab$('#pane-tests');
+  if (!p.tests.length) { box.innerHTML = `<h3>Tests</h3><p class="empty-note" style="margin-top:var(--s3)">No fixed tests for this one: the design is yours. Write your own list of what it must do first, then check each point by running it.</p>`; return renderProjects(); }
+  const stale = r.ran && s.results.hash !== codeHash(p);
+  box.innerHTML = `<div class="t-head"><div><h3>Tests</h3><p class="t-sum${r.ran && r.pass === r.total && !busy ? ' all' : ''}" id="t-sum" tabindex="-1">${LAB.state === 'testing' && LAB.runPid === p.id ? 'Running the tests…' : r.ran ? `${r.pass} of ${r.total} passing` : `${r.total} tests, not run yet`}</p></div>
+      <button class="btn blue" id="lab-test" ${busy ? 'disabled' : ''}>${r.ran ? 'Run again' : 'Run tests'}</button></div>
+    ${stale ? '<p class="t-stale" id="t-stale">You’ve changed the code since these results.</p>' : ''}
+    <ol class="tests">${p.tests.map((t, i) => testRow(t, list[i], i)).join('')}</ol>
+    <p class="kbd-hint">Ctrl + Shift + Enter runs the tests from anywhere.</p>`;
+  lab$('#lab-test').addEventListener('click', () => labTest());
+  renderProjects();
+}
+function testRow(t, r, i) {
+  const state = r?.state || (r ? (r.ok ? 'ok' : 'no') : 'idle');
+  const icon = state === 'ok' ? `<span class="tick ok" aria-hidden="true">${TICKOK}</span>` : state === 'no' || state === 'nocode' || state === 'slow' ? `<span class="tick no" aria-hidden="true">${TICKNO}</span>` : state === 'run' ? '<span class="tick run" aria-hidden="true"></span>' : '<span class="tick" aria-hidden="true"></span>';
+  const word = {ok: 'Passed', no: 'Failed', nocode: 'Not run', slow: 'Stopped', run: 'Running…', idle: 'Not run yet', skip: 'Not run'}[state];
+  const shown = ['run', 'idle', 'skip'].includes(state); // a tick or a reason already says pass or fail
+  return `<li class="${['no', 'slow', 'nocode'].includes(state) ? 'no' : state}" id="test-${i}">${icon}<div><p class="tn">${esc(t.name)}<span class="sr">: ${word}</span></p>${shown ? `<span class="st" aria-hidden="true">${word}</span>` : ''}
+    ${r && !r.ok && r.msg ? `<p class="why">${esc(r.msg)}</p>` : ''}
+    ${r?.shown && !r.ok ? `<details><summary>What your program printed</summary><pre>${esc(r.shown)}</pre></details>` : ''}</div></li>`;
+}
+function testsStale() {
+  const p = proj(), s = pst(); if (!s.results?.list?.length || LAB.state !== 'idle') return;
+  const stale = s.results.hash !== codeHash(p), el = lab$('#t-stale');
+  if (stale && !el) lab$('#pane-tests .tests')?.insertAdjacentHTML('beforebegin', '<p class="t-stale" id="t-stale">You’ve changed the code since these results.</p>');
+  if (!stale && el) el.remove();
+}
+/* notes: the lesson's cards as one page to scroll while you code, then a quick check */
+function renderNotes() {
+  const L = LAB.L, t = LAB.t, srcs = (L.src || []).filter(s => safeUrl(s.url));
+  LAB.cq = LAB.cq || {}; LAB.ex = LAB.ex ?? '';
+  const mini = (q, a, i) => `<div class="q"><p>${inline(q.q)}</p><div class="opts">${q.a.map((x, n) => `<button class="opt${a == null ? '' : n === q.ok ? ' right' : n === a ? ' wrong' : ''}" data-cc="${i}:${n}" ${a == null ? '' : 'disabled'}>${inline(x)}</button>`).join('')}</div>
+        ${a == null ? '' : `<p class="why" role="status"><strong>${a === q.ok ? 'Right.' : `Not quite: ${inline(q.a[q.ok])}.`}</strong> ${inline(q.why || '')}</p>`}</div>`;
+  lab$('#pane-notes').innerHTML = `${(L.cards || []).map((c, i) => `<article class="note">${KIND[c.k] ? `<p class="ls-kicker k-${c.k}">${esc(KIND[c.k])}</p>` : ''}<h3>${esc(c.h)}</h3><div class="ls-text">${rich(c.p)}</div>${figure(c.fig)}${c.code ? `<pre class="ls-code"><code>${esc(c.code)}</code></pre>` : ''}${c.out ? `<div class="ls-out"><span class="meta">Output</span><pre><code>${esc(c.out)}</code></pre></div>` : ''}${c.tip ? `<p class="ls-tip"><strong>Tip</strong> ${inline(c.tip)}</p>` : ''}${srcLine(L, c.src)}
+      ${c.check ? `<div class="qc"><p class="ls-kicker k-check">Quick check</p>${mini(c.check, LAB.cq[i], i)}</div>` : ''}</article>`).join('')}
+    ${L.explain ? `<section class="qc"><h3>Explain it back</h3><p style="margin-top:var(--s2)">${esc(L.explain.q)}</p><label class="ex-l" for="ex-lab" style="margin-top:var(--s2)">Your own words first, then compare.</label><textarea id="ex-lab" class="ex-ta" rows="4">${esc(LAB.ex)}</textarea>
+      <details><summary>Compare with the key points</summary><ul class="ls-list">${L.explain.pts.map(pt => `<li>${inline(pt)}</li>`).join('')}</ul></details></section>` : ''}
+    ${(L.quiz || []).length ? `<section class="qc" aria-labelledby="qc-h"><h3 id="qc-h">Questions</h3>${L.quiz.map((q, k) => { const a = LAB.quiz[k];
+      return `<div class="q"><p>${inline(q.q)}</p><div class="opts">${q.a.map((x, n) => `<button class="opt${a == null ? '' : n === q.ok ? ' right' : n === a ? ' wrong' : ''}" data-qc="${k}:${n}" ${a == null ? '' : 'disabled'}>${inline(x)}</button>`).join('')}</div>
+        ${a == null ? '' : `<p class="why" role="status"><strong>${a === q.ok ? 'Right.' : `Not quite: ${inline(q.a[q.ok])}.`}</strong> ${inline(q.why || '')}</p>`}</div>`; }).join('')}</section>` : ''}
+    ${srcs.length ? `<section class="qc"><h3>Sources</h3><ul class="links-d" style="margin-top:var(--s2)">${srcs.map(s => `<li><a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul></section>` : ''}`;
+}
+/* files */
+function renderFiles() {
+  const p = proj(), s = pst(), names = fileOrder(p, Object.keys(s.files));
+  lab$('.ftabs').innerHTML = names.map(n => { const i = n.lastIndexOf('/') + 1;
+    return `<button data-f="${esc(n)}" aria-current="${n === s.open}">${i ? `<span class="dir">${esc(n.slice(0, i))}</span>` : ''}${esc(n.slice(i))}</button>`; }).join('');
+}
+function labShow(name) {
+  const p = proj(), s = pst();
+  if (s.files[name] == null) name = s.files[p.main] != null ? p.main : fileOrder(p, Object.keys(s.files))[0];
+  s.open = name;
+  const ta = lab$('#lab-ed');
+  ta.value = name == null ? '' : s.files[name]; ta.disabled = name == null;
+  ta.setAttribute('aria-label', name == null ? 'No file open' : `Editing ${name}`);
+  lab$('.ed').classList.toggle('plain', !isPy(name || ''));
+  lab$('.ftabs').querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-current', b.dataset.f === name));
+  lab$(`.ftabs [aria-current=true]`)?.scrollIntoView?.({block: 'nearest', inline: 'nearest'});
+  ta.scrollTop = 0; ta.scrollLeft = 0; edPaint(); edScroll();
+  lab$('#m-del').textContent = `Delete ${name || 'file'}`; lab$('#m-del').disabled = name == null || name === p.main;
+  lab$('#m-reset').textContent = `Start ${p.title.toLowerCase()} again`;
+}
+function fileMenu(open) {
+  const m = lab$('#file-menu'), b = lab$('#file-menu-btn'); if (!m) return;
+  const on = open ?? m.hidden; m.hidden = !on; b.setAttribute('aria-expanded', on);
+  if (on) m.querySelector('button:not(:disabled)')?.focus();
+}
+function fileMenuPick(e) {
+  const a = e.target.closest('[data-m]')?.dataset.m; if (!a) return;
+  fileMenu(false);
+  const p = proj(), s = pst();
+  if (a === 'new') {
+    const inp = document.createElement('input');
+    inp.className = 'new'; inp.placeholder = 'name.py'; inp.setAttribute('aria-label', 'New file name, then Enter'); inp.spellcheck = false; inp.autocapitalize = 'off';
+    lab$('.ftabs').appendChild(inp); inp.focus();
+    let done = false;
+    const finish = ok => {
+      if (done) return; done = true;
+      const n = inp.value.trim().replace(/^\.\/+/, '');
+      if (ok && n) {
+        if (!/^[\w.\- ]+(\/[\w.\- ]+)*$/.test(n) || n.split('/').some(x => x === '.' || x === '..')) { done = false; inp.setAttribute('aria-invalid', 'true'); sfx('error'); return conStatus('File names: letters, numbers, dots, dashes, and / for folders.', 'bad'); }
+        if (s.files[n] == null) s.files[n] = '';
+        renderFiles(); labShow(n); labSave(); lab$('#lab-ed').focus(); conStatus('');
+      } else { inp.remove(); lab$('#file-menu-btn').focus(); }
+    };
+    inp.addEventListener('keydown', k => { if (k.key === 'Enter') { k.preventDefault(); finish(true); } if (k.key === 'Escape') { k.preventDefault(); k.stopPropagation(); finish(false); } });
+    inp.addEventListener('blur', () => setTimeout(() => finish(!!inp.value.trim()), 0));
+  }
+  if (a === 'del') {
+    const n = s.open; if (n == null || n === p.main) return;
+    if (!confirm(`Delete ${n}? This can’t be undone.`)) return;
+    delete s.files[n]; renderFiles(); labShow(p.main); labSave(true);
+  }
+  if (a === 'reset') {
+    if (!confirm(`Put back the starter files for ${p.title}? Everything you wrote for it will be replaced.`)) return;
+    s.files = {...p.files}; s.args = p.args ?? ''; s.results = null; const ai = lab$('#lab-args'); if (ai) ai.value = s.args;
+    renderFiles(); labShow(p.main); renderTests(); renderBrief(); labSave(true); conClear(); conStatus('Starter files are back.');
+  }
+}
+/* editor: highlighting, line numbers, indentation */
+const PY_KW = new Set('False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield match case'.split(' '));
+const PY_BI = new Set('print input len range open int str float bool list dict set tuple sorted sum min max enumerate zip abs round type isinstance super map filter any all reversed self'.split(' '));
+const PY_RE = /(#[^\n]*)|([rRbBuUfF]{0,2}(?:'''[\s\S]*?(?:'''|$)|"""[\s\S]*?(?:"""|$)|'(?:\\.|[^'\\\n])*'?|"(?:\\.|[^"\\\n])*"?))|(\b\d[\d_]*(?:\.\d*)?(?:[eE][+-]?\d+)?j?\b)|([A-Za-z_]\w*)/g;
+function pyHl(src) {
+  let out = '', at = 0, prev = '';
+  for (const m of src.matchAll(PY_RE)) {
+    out += esc(src.slice(at, m.index)); at = m.index + m[0].length;
+    const [w, cm, st, nu, id] = m, cls = cm ? 'cm' : st ? 'st' : nu ? 'nu' : PY_KW.has(id) ? 'kw' : (prev === 'def' || prev === 'class') ? 'fn' : PY_BI.has(id) ? 'bi' : '';
+    out += cls ? w.split('\n').map(p => `<span class="${cls}">${esc(p)}</span>`).join('\n') : esc(w); // no span crosses a line break, so lines can be split below
+    if (id) prev = id;
+  }
+  return out + esc(src.slice(at));
+}
+function edPaint() {
+  const ta = lab$('#lab-ed'), v = ta.value, n = v.split('\n').length;
+  lab$('.ed-hl').innerHTML = (isPy(pst().open || '') ? pyHl(v) : esc(v)).split('\n').map(l => `<div>${l}\n</div>`).join('');
+  const gut = lab$('.ed-gut'); if (gut.childElementCount !== n) gut.innerHTML = Array.from({length: n}, (_, i) => `<div>${i + 1}</div>`).join('');
+  edGutSize();
+}
+function edGutSize() { // each line number as tall as its (possibly wrapped) line
+  const rows = lab$('.ed-hl')?.children, nums = lab$('.ed-gut')?.children; if (!rows || !nums) return;
+  const hs = Array.from(rows, r => r.getBoundingClientRect().height);
+  hs.forEach((h, i) => { if (nums[i]) nums[i].style.height = h ? h + 'px' : ''; });
+}
+function edScroll() { const ta = lab$('#lab-ed'), hl = lab$('.ed-hl'); hl.scrollTop = ta.scrollTop; hl.scrollLeft = ta.scrollLeft; lab$('.ed-gut').scrollTop = ta.scrollTop; }
+function edInsert(ta, text, from, to) { // keeps the browser's undo history where it can
+  ta.setSelectionRange(from, to);
+  if (!(text ? document.execCommand('insertText', false, text) : document.execCommand('delete'))) { ta.setRangeText(text, from, to, 'end'); ta.dispatchEvent(new Event('input')); }
+}
+function edIndent(ta, out) {
+  const v = ta.value, a = ta.selectionStart, b = ta.selectionEnd, ls = v.lastIndexOf('\n', a - 1) + 1;
+  if (a === b && !out) return edInsert(ta, ' '.repeat(4 - (a - ls) % 4), a, b);
+  const le = v.indexOf('\n', b - (b > a && v[b - 1] === '\n' ? 1 : 0)), end = le < 0 ? v.length : le;
+  const block = v.slice(ls, end).split('\n').map(l => out ? l.replace(/^ {1,4}/, '') : '    ' + l).join('\n');
+  edInsert(ta, block, ls, end);
+  if (a !== b) ta.setSelectionRange(ls, ls + block.length);
+}
+function edKey(e) {
+  const ta = e.target, v = ta.value, a = ta.selectionStart, b = ta.selectionEnd, mod = e.ctrlKey || e.metaKey;
+  if (mod && e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); return e.shiftKey ? labTest() : labRun(); }
+  if (mod && e.key.toLowerCase() === 's') { e.preventDefault(); return labSave(true); }
+  if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); return lab$('#lab-run').focus(); }
+  const ls = v.lastIndexOf('\n', a - 1) + 1; // start of the caret's line
+  if (e.key === 'Tab') { e.preventDefault(); e.stopPropagation(); return edIndent(ta, e.shiftKey); }
+  if (e.key === 'Enter' && !e.shiftKey && !e.altKey && !mod) {
+    e.preventDefault();
+    const line = v.slice(ls, a), ind = line.match(/^ */)[0] + (/:\s*(#.*)?$/.test(line) ? '    ' : '');
+    return edInsert(ta, '\n' + ind, a, b);
+  }
+  if (e.key === 'Backspace' && a === b && a > ls && /^ +$/.test(v.slice(ls, a)) && !mod) {
+    e.preventDefault(); return edInsert(ta, '', a - ((a - ls) % 4 || 4), a);
+  }
+}
+function edQuickKey(k) { // the phone key row
+  const ta = lab$('#lab-ed'); if (ta.disabled) return;
+  if (document.activeElement !== ta) ta.focus({preventScroll: true});
+  if (k === '\t' || k === '\b') return edIndent(ta, k === '\b');
+  edInsert(ta, k, ta.selectionStart, ta.selectionEnd);
+}
+/* running */
+function labButtons() {
+  if (!LAB) return;
+  const run = lab$('#lab-run'), stop = lab$('#lab-stop'), busy = LAB.state !== 'idle', p = proj();
+  run.innerHTML = `${RUNICON}Run<span class="sr"> ${esc(p.main)}</span>`; run.title = `Run ${p.main} (Ctrl + Enter)`; run.disabled = busy; run.setAttribute('aria-busy', String(LAB.state === 'running')); lab$('#lab-run2').disabled = busy;
+  stop.hidden = !busy;
+  const tt = lab$('#lab-test-top'); tt.hidden = !p.tests.length || busy; tt.disabled = busy;
+  const t2 = lab$('#lab-test'); if (t2) t2.disabled = busy;
+  renderProjects();
+}
+function conStatus(msg, cls = '') { const s = lab$('#lab-status'); if (s) { s.textContent = msg; s.className = `meta ${cls}`; } }
+function conClear() { const o = lab$('#lab-out'); if (o) o.textContent = ''; if (LAB) LAB.buf = []; }
+function conEmpty() { const o = lab$('#lab-out'); if (o && !o.textContent) o.innerHTML = `<span class="empty">Press Run to run ${esc(proj().main)}${labWide.matches ? ' (Ctrl + Enter)' : ''}. What it prints shows up here, and when it asks for input you type the answer here.</span>`; }
+function conAppend(text, cls = '') {
+  if (!LAB || !text) return;
+  if (!LAB.buf.length) requestAnimationFrame(conFlush);
+  LAB.buf.push([text, cls]);
+}
+function conFlush() { // many prints in a row land as a few nodes, and the console keeps only the newest ~100k characters
+  const o = lab$('#lab-out'); if (!o || !LAB.buf.length) return;
+  o.querySelector('.empty')?.remove();
+  const stick = o.scrollHeight - o.scrollTop - o.clientHeight < 40;
+  let last = o.lastChild;
+  for (const [text, cls] of LAB.buf) {
+    if (last && last.nodeType === 1 && last.tagName === 'SPAN' && (last.className || '') === cls) last.textContent += text;
+    else { last = document.createElement('span'); if (cls) last.className = cls; last.textContent = text; o.appendChild(last); }
+  }
+  LAB.buf = [];
+  let len = o.textContent.length;
+  while (len > 100000 && o.firstChild && o.firstChild !== LAB.waiting) { len -= o.firstChild.textContent.length; o.firstChild.remove(); }
+  if (stick) o.scrollTop = o.scrollHeight;
+}
+function labWorker() {
+  if (LAB.worker) return LAB.worker;
+  let w;
+  try { w = new Worker('py-worker.js'); } catch { conStatus('Open the roadmap from its web address (not a saved file) to run code.', 'bad'); return null; }
+  LAB.worker = w; LAB.ready = false;
+  w.onmessage = e => { if (LAB?.worker === w) labMsg(e.data); };
+  w.onerror = () => { if (LAB?.worker === w) labMsg({type: 'fail', message: 'Python stopped unexpectedly. Press Run to try again.'}); };
+  w.postMessage({type: 'warm', url: window.__pyodideURL});
+  return w;
+}
+const loadingMsg = 'Loading Python… the first time downloads about 10 MB';
+function labMsg(m) {
+  if (m.type === 'status') {
+    LAB.ready = m.state === 'ready';
+    if (LAB.state === 'running') conStatus(LAB.ready ? 'Running…' : loadingMsg, 'run');
+    else if (LAB.state === 'testing') conStatus(LAB.ready ? 'Running the tests…' : loadingMsg, 'run');
+    else if (!LAB.ready) conStatus('Loading Python…');
+    else if (/^Loading Python/.test(lab$('#lab-status').textContent) || !lab$('#lab-status').textContent) conStatus('Python is ready');
+  }
+  else if (m.type === 'out') { if (LAB.state === 'testing') return; conAppend(m.text, m.err ? 'e' : ''); if (m.err) LAB.hadErr = true; }
+  else if (m.type === 'input') conAsk();
+  else if (m.type === 'done') labDone(m.files);
+  else if (m.type === 'test-start') testStart(m.i);
+  else if (m.type === 'test-result') testResult(m);
+  else if (m.type === 'tests-done') testsDone();
+  else if (m.type === 'fail') {
+    LAB.worker?.terminate(); LAB.worker = null; LAB.ready = false; clearTimeout(LAB.timer);
+    if (LAB.state === 'running') conAppend(m.message + '\n', 'e');
+    if (LAB.state === 'testing') { const s = LAB.p[LAB.runPid]; s.results = null; renderTests(); }
+    LAB.state = 'idle'; conStatus('Python didn’t load. Check your connection, then try again.', 'bad'); labButtons();
+  }
+}
+function conAsk() { // the program called input(): type the answer at the end of the output
+  conFlush();
+  if (!labWide.matches) ideTab('output');
+  const o = lab$('#lab-out'), inp = document.createElement('input');
+  inp.className = 'con-in'; inp.spellcheck = false; inp.autocomplete = 'off'; inp.autocapitalize = 'off'; inp.setAttribute('aria-label', 'Your answer to the program, then Enter');
+  o.appendChild(inp); LAB.waiting = inp; inp.focus({preventScroll: true}); o.scrollTop = o.scrollHeight;
+  conStatus('Waiting for your answer', 'run');
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.stopPropagation(); return; }
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    const v = inp.value, s = document.createElement('span'); s.className = 'u'; s.textContent = v + '\n';
+    inp.replaceWith(s); LAB.waiting = null; conStatus('Running…', 'run');
+    LAB.worker?.postMessage({type: 'input', value: v});
+  });
+}
+function labRun() {
+  if (!LAB || LAB.state !== 'idle') return;
+  const p = proj(), s = pst();
+  const argv = (s.args.match(/"[^"]*"|'[^']*'|\S+/g) || []).map(x => x.replace(/^(["'])(.*)\1$/, '$2'));
+  labSave(true); conClear(); fileMenu(false);
+  conAppend(`$ python ${p.main}${argv.length ? ' ' + s.args.trim() : ''}\n`, 'sys');
+  const w = labWorker(); if (!w) return;
+  LAB.state = 'running'; LAB.runPid = p.id; LAB.hadErr = false; LAB.t0 = performance.now(); labButtons();
+  if (!labWide.matches) ideTab('output');
+  conStatus(LAB.ready ? 'Running…' : loadingMsg, 'run');
+  w.postMessage({type: 'run', url: window.__pyodideURL, file: p.main, files: s.files, argv, stdin: s.stdin});
+}
+function labDone(files) {
+  const secs = ((performance.now() - LAB.t0) / 1000).toFixed(1), s = LAB.p[LAB.runPid];
+  LAB.state = 'idle'; LAB.waiting = null; conFlush();
+  if (files) { // what the program left in its folder becomes your files (your top-level .py files are never dropped)
+    const next = {...files};
+    for (const [n, v] of Object.entries(s.files)) if (isPy(n) && !n.includes('/') && next[n] == null) next[n] = v;
+    const changed = JSON.stringify(Object.keys(next).sort()) !== JSON.stringify(Object.keys(s.files).sort()), openChanged = next[s.open] !== s.files[s.open];
+    s.files = next;
+    if (LAB.runPid === LAB.pid) { if (changed) renderFiles(); if (openChanged || changed) labShow(s.open); }
+    labSave(true);
+  }
+  conStatus(LAB.hadErr ? `Finished with an error after ${secs} s` : `Finished in ${secs} s`, LAB.hadErr ? 'bad' : '');
+  announce(LAB.hadErr ? 'Program finished with an error' : 'Program finished');
+  labButtons();
+}
+function labStop() {
+  if (!LAB || LAB.state === 'idle') return;
+  const was = LAB.state;
+  LAB.worker?.terminate(); LAB.worker = null; LAB.ready = false; LAB.state = 'idle'; LAB.waiting = null; clearTimeout(LAB.timer);
+  if (was === 'running') { conFlush(); lab$('#lab-out .con-in')?.remove(); conAppend('\nStopped.\n', 'sys'); conStatus('Stopped'); }
+  else { const s = LAB.p[LAB.runPid]; (s.results?.list || []).forEach((r, i) => { if (r?.state === 'run' || !r) s.results.list[i] = {ok: false, state: 'skip', msg: ''}; }); renderTests(); renderBrief(); conStatus('Tests stopped'); }
+  labButtons(); lab$('#lab-run').focus();
+  labWorker(); // get a fresh Python ready for the next run
+}
+/* tests */
+function labTest() {
+  if (!LAB || LAB.state !== 'idle') return;
+  const p = proj(), s = pst(); if (!p.tests.length) return;
+  ideTab('tests');
+  labSave(true);
+  if (!hasCode(p)) { // an empty program "copes" with everything, so don't run it
+    s.results = {hash: codeHash(p), at: new Date().toISOString(), list: p.tests.map(() => ({ok: false, state: 'nocode', msg: `Write some code in ${p.main} first: it only has comments so far.`}))};
+    renderTests(); renderBrief(); sfx('error'); return;
+  }
+  const w = labWorker(); if (!w) return;
+  LAB.state = 'testing'; LAB.runPid = p.id;
+  s.results = {hash: codeHash(p), at: new Date().toISOString(), list: p.tests.map(() => null)};
+  renderTests(); labButtons();
+  conStatus(LAB.ready ? 'Running the tests…' : loadingMsg, 'run');
+  LAB.timer = setTimeout(() => testTimeout(0), TEST_MS + (LAB.ready ? 0 : 60000)); // the first run also waits for Python to load
+  w.postMessage({type: 'test', url: window.__pyodideURL, file: p.main, files: s.files, tests: p.tests});
+}
+function testStart(i) {
+  const s = LAB.p[LAB.runPid]; s.results.list[i] = {state: 'run', ok: false};
+  clearTimeout(LAB.timer); LAB.timer = setTimeout(() => testTimeout(i), TEST_MS);
+  if (LAB.runPid === LAB.pid) { const li = lab$(`#test-${i}`); if (li) li.outerHTML = testRow(proj().tests[i], s.results.list[i], i); }
+}
+function testResult(m) {
+  const s = LAB.p[LAB.runPid]; s.results.list[m.i] = {ok: m.ok, msg: m.msg, shown: m.shown};
+  if (LAB.runPid === LAB.pid) { const li = lab$(`#test-${m.i}`); if (li) li.outerHTML = testRow(proj().tests[m.i], s.results.list[m.i], m.i); }
+}
+function testTimeout(i) {
+  if (!LAB || LAB.state !== 'testing') return;
+  const s = LAB.p[LAB.runPid];
+  s.results.list = s.results.list.map((r, k) => k === i ? {ok: false, state: 'slow', msg: `Still running after ${TEST_MS / 1000} seconds, so it was stopped. Is there a loop that never ends, or one that never reaches quit?`} : (r && r.state !== 'run' ? r : {ok: false, state: 'skip', msg: ''}));
+  LAB.worker?.terminate(); LAB.worker = null; LAB.ready = false;
+  testsDone(); labWorker();
+}
+function testsDone() {
+  clearTimeout(LAB.timer);
+  const p = LAB.def.projects.find(x => x.id === LAB.runPid), s = LAB.p[LAB.runPid];
+  s.results.list = s.results.list.map(r => r || {ok: false, state: 'skip', msg: ''});
+  LAB.state = 'idle'; labSave(true);
+  const pass = s.results.list.filter(r => r.ok).length, all = pass === p.tests.length;
+  conStatus(LAB.ready ? 'Python is ready' : '');
+  renderTests(); renderBrief(); labButtons();
+  announce(`${pass} of ${p.tests.length} tests passing`); sfx(all ? 'end' : 'wrong');
+  if (all) lab$('#t-sum')?.focus?.();
+}
+function monthSheet(id) {
+  const m = {id, ...S.months[id]};
+  const body = () => {
+    const blocks = (m.weekIds || []).map(wid => { const w = S.weeks[wid]; const wt = tasksOf('weekId', wid); return `<section class="sec" style="margin-top:var(--s5)"><p class="strong">Module ${esc(w.number)}: ${esc(w.title)}</p><p class="meta">${wt.filter(t => t.status === 'done').length} of ${plural(wt.length, 'lesson')} done</p><ul class="rail" style="margin-top:var(--s2)">${wt.map(t => stopRow(t)).join('')}</ul></section>`; }).join('');
+    const cp = S.checkpoints[id] ? `<section class="sec" style="margin-top:var(--s5)"><ul class="rail">${cpRow(m)}</ul></section>` : '';
+    const nx = (m.weekIds || []).flatMap(wid => tasksOf('weekId', wid)).find(t => t.status !== 'done');
+    return `<p><span class="strong">Unit goal:</span> ${esc(cap(m.goal || ''))}</p>${startBtn(nx)}${blocks}${cp}`;
+  };
+  openSheet(esc(m.heading), body());
+  sheetRender = () => { const b = $('#sheet-body'); if (b && !(b.contains(document.activeElement) && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) { const y = $('.sheet').scrollTop, k = focusKey(b); b.innerHTML = body(); $('.sheet').scrollTop = y; refocus(b, k); } };
+}
+function weekSheet(id) {
+  const w = S.weeks[id]; if (!w) return;
+  const m = S.months[w.monthId], last = m && (m.weekIds || []).slice(-1)[0] === id;
+  const body = () => { const w = S.weeks[id], pos = position(), isNow = !pos?.finished && pos?.week.id === id, list = tasksOf('weekId', id);
+    const nx = list.find(t => t.status !== 'done'), dn = list.filter(t => t.status === 'done').length;
+    return `<p class="meta">${esc(m?.name || '')}: ${esc(m?.theme || '')}${phaseName(w.phase) ? ` ∙ ${esc(phaseName(w.phase))}` : ''}</p>
+    ${w.canDo ? `<p style="margin-top:var(--s3)"><span class="strong">By the end you can:</span> ${esc(w.canDo)}</p>` : ''}
+    ${w.why ? `<p class="small muted" style="margin-top:var(--s1)">Why it matters: ${esc(w.why)}</p>` : ''}
+    ${startBtn(nx)}
+    <p class="meta" style="margin-top:var(--s5)">${dn} of ${plural(list.length, 'lesson')} done${isNow ? ' ∙ you are here' : ''}</p>
+    <ul class="rail">${list.map(t => stopRow(t)).join('')}${last ? cpRow({id: w.monthId, ...m}) : ''}</ul>
+    <section class="sec"><label class="f" style="margin-top:0"><span class="head">Notes for this module</span><span class="hint">What you got stuck on, or anything you want to remember. Saved when you stop typing.</span>
+    <textarea class="in" id="note" data-id="${esc(id)}" ${S.canWrite ? '' : 'readonly'}>${esc(w.note || '')}</textarea></label>
+    <p class="meta" id="note-status" style="margin-top:6px">${w.noteAt ? `Saved ${esc(fWhen(w.noteAt))}` : ''}</p></section>`; };
+  openSheet(`Module ${esc(w.number)}: ${esc(w.title)}`, body());
+  sheetRender = () => { const b = $('#sheet-body'); if (b && !(b.contains(document.activeElement) && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) { const y = $('.sheet').scrollTop, k = focusKey(b); b.innerHTML = body(); $('.sheet').scrollTop = y; refocus(b, k); } };
+}
+function bad(list) { document.querySelectorAll('#scrim [aria-invalid]').forEach(f => { f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); }); list.forEach(([id]) => { const f = $(`#${id}`); f.setAttribute('aria-invalid', 'true'); f.setAttribute('aria-describedby', `${id}-err`); }); if (list.length) { $(`#${list[0][0]}`).focus(); sfx('error'); } return list.length > 0; }
+function field(id, label, input, hint = '') { return `<label class="f" for="${id}">${label}${hint ? `<span class="hint">${hint}</span>` : ''}${input}<span class="err" id="${id}-err" role="alert"></span></label>`; }
+function metricSheet() {
+  const p = S.projects[project]; if (!p) return;
+  openSheet(`Record a result: ${esc(p.title)}`, `<form novalidate>
+    ${field('r-metric', 'Metric', `<select class="in" id="r-metric">${(p.metrics || []).map(m => `<option value="${esc(m.key)}">${esc(m.label)}${m.unit ? ` (${esc(m.unit)})` : ''}</option>`).join('')}</select>`)}
+    ${field('r-val', 'Value', `<input class="in" type="number" id="r-val" inputmode="decimal" min="0" step="any" required>`, 'Percentages as a number, for example 82.5.')}
+    ${field('r-date', 'Date', `<input class="in" type="date" id="r-date" value="${today()}" max="${today()}">`)}
+    <div class="actions"><button class="btn wide" type="submit">Save result</button></div></form>`, el => {
+    el.querySelector('form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const metric = $('#r-metric').value, value = parseFloat($('#r-val').value), date = $('#r-date').value || today();
+      const def = (p.metrics || []).find(m => m.key === metric);
+      $('#r-val-err').textContent = '';
+      if (!(value >= 0) || (def?.unit === '%' && value > 100)) { $('#r-val-err').textContent = def?.unit === '%' ? 'Enter a percentage from 0 to 100.' : 'Enter a number of 0 or more.'; bad([['r-val']]); return; }
+      const ref = S.db.collection('metrics').doc();
+      if (await write(`metrics/${ref.id}`, {project, metric, value, date}, `${p.title}: ${def?.label || metric} ${n2(value)}${def?.unit || ''}`, 'set')) { closeSheet(false, 'save'); toast('Result saved'); }
+    });
+  }, '#r-val');
+}
+function skillSheet(id) {
+  const s = S.skills[id]; if (!s) return;
+  let st = s.status || 'not-started';
+  const weeksTxt = (s.weekIds || []).map(w => S.weeks[w] ? `Module ${S.weeks[w].number}` : '').filter(Boolean).join(', ');
+  openSheet(esc(s.name), `<p class="meta">${esc(s.groupName)}${weeksTxt ? ` ∙ taught in ${esc(weeksTxt)}` : ''}</p>
+    <form novalidate><fieldset style="border:0;padding:0;margin:var(--s4) 0 0"><legend class="strong small" style="margin-bottom:var(--s1)">Status</legend>
+    <div class="seg" style="--k:4" id="k-seg">${STATUS.map(([k, n]) => `<button type="button" data-st="${k}" aria-pressed="${k === st}">${n}</button>`).join('')}</div></fieldset>
+    ${field('k-date', 'Date', `<input class="in" type="date" id="k-date" value="${esc(s.statusDate || today())}" max="${today()}">`, 'When it reached this status.')}
+    ${field('k-url', 'Evidence link', `<input class="in" type="url" id="k-url" inputmode="url" autocomplete="off" placeholder="https://github.com/…" value="${esc(s.evidence?.url || '')}">`, 'Optional. A repo, notebook or write-up.')}
+    ${field('k-note', 'Evidence note', `<textarea class="in" id="k-note" maxlength="500" placeholder="Solved Two Sum and Group Anagrams without hints">${esc(s.evidence?.note || '')}</textarea>`, 'Optional.')}
+    <div class="actions"><button class="btn wide" type="submit">Save skill</button></div></form>`, el => {
+    let dateTouched = false;
+    $('#k-date').addEventListener('input', () => dateTouched = true);
+    $('#k-seg').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (!b) return; st = b.dataset.st; el.querySelectorAll('[data-st]').forEach(x => x.setAttribute('aria-pressed', x === b)); if (!dateTouched && st !== s.status) $('#k-date').value = today(); });
+    el.querySelector('form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const url = $('#k-url').value.trim(), note = $('#k-note').value.trim(), date = $('#k-date').value || today();
+      $('#k-url-err').textContent = '';
+      if (url && !safeUrl(url)) { $('#k-url-err').textContent = 'Links must start with https://'; bad([['k-url']]); return; }
+      if (await write(`skills/${id}`, {status: st, statusDate: st === 'not-started' ? null : date, evidence: {url, note}}, `${s.name}: ${statusName(st)}`)) { closeSheet(false, 'save'); toast('Skill saved'); }
+    });
+  });
+}
+
+/* ---------- router and render ---------- */
+/* Re-rendering replaces markup, so remember the focused control by its data-act/data-id and find it again afterwards. */
+const focusKey = root => { const a = document.activeElement?.closest?.('[data-act]'); return a && root.contains(a) ? {act: a.dataset.act, id: a.dataset.id || '', kind: a.dataset.kind || ''} : null; };
+const keySel = k => `[data-act="${k.act}"]${k.id ? `[data-id="${CSS.escape(k.id)}"]` : ''}${k.kind ? `[data-kind="${k.kind}"]` : ''}`;
+function refocus(root, k, fallback) { if (!k) return; const el = root.querySelector(keySel(k)) || (fallback && fallback()); if (el && el !== document.activeElement) el.focus({preventScroll: true}); }
+const VIEWS = {roadmap: viewRoadmap, skills: viewSkills, projects: viewProjects, profile: viewProfile};
+const OLD = {week: 'roadmap', reports: 'profile', progress: 'profile'};
+let raf = 0, showRep = false;
+function render() { cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); }
+function paint() {
+  document.querySelectorAll('nav.tabs a').forEach(a => a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  const main = $('#main');
+  if (main.contains(document.activeElement) && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { paint.pending = true; return; }
+  let html;
+  if (S.status === 'nodb') html = `<div class="state"><h1 class="title">AI Engineer Roadmap</h1><p>Couldn’t load the plan or open storage on this device. Check your connection, make sure the browser allows site data (private browsing can block it), then reload.</p></div>`;
+  else if (S.status === 'error') html = `<div class="state"><h1 class="title">AI Engineer Roadmap</h1><p>Something went wrong reading your saved progress. Reload to try again.</p></div>`;
+  else if (S.metaKnown && !S.meta) html = `<div class="state"><h1 class="title">AI Engineer Roadmap</h1><p>The plan data is missing. Reload to try again.</p></div>`;
+  else if (!weeks().length) html = `<div class="state"><p class="head">Opening your roadmap…</p>${S.slow ? `<p class="small">Can’t reach your saved data yet. Ticks will save once it connects.</p>` : ''}<div class="skel" style="width:40%"></div><div class="skel"></div><div class="skel" style="width:85%"></div></div>`;
+  else html = VIEWS[tab]() + (S.slow ? `<p class="note-bar">Can’t reach your saved data right now. What you see may be out of date.</p>` : '') + (!S.canWrite ? `<p class="note-bar">You can view this roadmap but not change it.</p>` : '');
+  const y = window.scrollY, fk = focusKey(main);
+  main.innerHTML = html;
+  window.scrollTo(0, y);
+  if (tab === 'roadmap' && !drawn && $('#here-node')) { drawn = true; const r = $('#here-node').getBoundingClientRect(); window.scrollTo(0, Math.max(0, r.top + window.scrollY + r.height / 2 - window.innerHeight / 2)); }
+  if (tab === 'roadmap') drawTrack();
+  if (showRep && $('#rep-h')) { showRep = false; $('#rep-h').scrollIntoView({block: 'start'}); $('#rep-h').focus({preventScroll: true}); }
+  else refocus(main, fk);
+  if (sheetRender) sheetRender();
+}
+function route() {
+  const h = location.hash.slice(1);
+  const next = VIEWS[h] ? h : OLD[h] || 'roadmap';
+  if (next !== tab) { if (toastEl.classList.contains('act')) hideToast(); if ($('#main').contains(document.activeElement)) document.activeElement.blur(); paint.pending = false; tab = next; drawn = false; window.scrollTo(0, 0); }
+  render();
+}
+window.addEventListener('hashchange', route);
+document.addEventListener('focusout', () => setTimeout(() => { if (paint.pending && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) { paint.pending = false; render(); } }, 0));
+const ro = new ResizeObserver(() => { if (tab === 'roadmap') drawTrack(); });
+ro.observe(document.body);
+
+/* ---------- events ---------- */
+// The row flips at once for speed; if the save fails it flips back and the screen re-renders from the stored state.
+function revertIfFailed(el, on, ok) { if (!ok) { el.setAttribute('aria-checked', String(!on)); render(); } return ok; }
+async function act(el) {
+  const a = el.dataset.act, id = el.dataset.id;
+  if (a === 'close') return closeSheet();
+  if (a === 'tick') {
+    const t = S.tasks[id]; if (!t) return;
+    const on = t.status !== 'done';
+    el.setAttribute('aria-checked', on); sfx(on ? 'on' : 'off');
+    return revertIfFailed(el, on, await write(`tasks/${id}`, {status: on ? 'done' : 'todo', doneAt: on ? today() : null}, `${on ? 'Ticked' : 'Unticked'}: ${label(t)}`));
+  }
+  if (a === 'cp') {
+    const c = S.checkpoints[id]; if (!c) return; const on = c.status !== 'done';
+    el.setAttribute('aria-checked', on); sfx(on ? 'on' : 'off');
+    return revertIfFailed(el, on, await write(`checkpoints/${id}`, {status: on ? 'done' : 'todo', doneAt: on ? today() : null}, `${on ? 'Checked' : 'Reopened'} the ${S.months[id]?.name || id} checkpoint`));
+  }
+  if (a === 'guard') {
+    const g = S.guardrails[id]; if (!g) return; const on = !g.checks?.[project]?.done;
+    el.setAttribute('aria-checked', on); sfx(on ? 'on' : 'off');
+    return revertIfFailed(el, on, await write(`guardrails/${id}`, {checks: {[project]: {done: on, at: on ? new Date().toISOString() : null, by: 'me'}}}, `${S.projects[project]?.title}: check "${g.label}" ${on ? 'met' : 'reopened'}`));
+  }
+  if (a === 'task') {
+    const t = S.tasks[id]; if (!t) return;
+    const open = !openTasks.has(id); open ? openTasks.add(id) : openTasks.delete(id);
+    el.setAttribute('aria-expanded', open);
+    const li = el.closest('li'), cur = li.querySelector(':scope > .tdet');
+    if (cur) cur.remove();
+    if (open) li.insertAdjacentHTML('beforeend', taskDetails({id, ...t}));
+    return;
+  }
+  if (a === 'metric') return metricSheet();
+  if (a === 'skill') return skillSheet(id);
+  if (a === 'month') return monthSheet(id);
+  if (a === 'week') return weekSheet(id);
+  if (a === 'here') { const pos = position(); return pos && weekSheet(pos.week.id); }
+  if (a === 'lesson') return openLesson(id);
+  if (a === 'proj') { project = id; try { localStorage.setItem('aier-project', id); } catch {} return render(); }
+  if (a === 'viewrep') { reportView = id; showRep = true; return render(); }
+  if (a === 'report') {
+    el.setAttribute('aria-busy', 'true');
+    const r = buildReport(); const {id: rid, ...body} = r;
+    const ok = await write(`reports/${rid}`, body, `Wrote the ${r.title}`, 'set');
+    el.removeAttribute('aria-busy');
+    if (ok) { reportView = rid; sfx('save'); toast('Report saved'); render(); }
+    return;
+  }
+  if (a === 'copy') {
+    const r = S.reports[id]; if (!r) return;
+    try { await navigator.clipboard.writeText(r.text); sfx('save'); toast('Copied'); }
+    catch { const s = $('#slip'); const rg = document.createRange(); rg.selectNodeContents(s); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(rg); toast('Couldn’t copy. The text is selected: copy it by hand.'); }
+  }
+}
+document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (el && !el.disabled) { e.preventDefault(); act(el); } });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('#lesson')) {
+    const f = e.target.closest && e.target.closest('.ide input,.ide textarea'); if (f) return f.blur();
+    if (LAB && !lab$('#file-menu').hidden) { fileMenu(false); return lab$('#file-menu-btn').focus(); }
+    return closeLesson();
+  }
+  if ($('#lesson') && LS && !e.altKey) { // keys: Ctrl/Cmd+Enter runs the code (+Shift: the tests), 1-9 picks an answer, Enter checks or continues, Left goes back
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && LAB) { e.preventDefault(); return e.shiftKey ? labTest() : labRun(); }
+    const typing = e.target.closest && e.target.closest('textarea,input,select'), st = LS.steps[LS.i];
+    if (!typing && !e.ctrlKey && !e.metaKey && !LS.ide) {
+      if (e.key === 'ArrowLeft' && LS.i > 0 && !e.target.closest('[role=radiogroup]')) { e.preventDefault(); return goStep(LS.i - 1, 'back'); }
+      const opt = /^[1-9]$/.test(e.key) && isQ(st) && !LS.checked && $(`#lesson .opt[data-n="${+e.key - 1}"]`);
+      if (opt) { e.preventDefault(); return opt.click(); }
+      const go = e.key === 'Enter' && !e.target.closest('button,a') && $('#lesson .ls-foot .btn:not(.back):not(:disabled)');
+      if (go) { e.preventDefault(); return go.click(); }
+    }
+  }
+  if (e.key === 'Tab' && $('#lesson')) {
+    const f = [...$('#lesson').querySelectorAll('button:not([disabled]),a[href],textarea,input')].filter(x => x.getClientRects().length); if (!f.length) return;
+    const first = f[0], last = f[f.length - 1], inside = $('#lesson').contains(document.activeElement);
+    if (e.shiftKey && (document.activeElement === first || !inside)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && (document.activeElement === last || !inside)) { e.preventDefault(); first.focus(); }
+    return;
+  }
+  if (e.key === 'Escape' && $('#scrim')) return closeSheet();
+  if (e.key === 'Tab' && $('#scrim')) {
+    const f = [...$('.sheet').querySelectorAll('button:not([disabled]),input,select,textarea,a[href],[tabindex="0"]')];
+    if (f.length) { const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !$('.sheet').contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (document.activeElement === last || !$('.sheet').contains(document.activeElement))) { e.preventDefault(); first.focus(); } }
+  }
+});
+let noteTimer;
+document.addEventListener('input', e => {
+  if (e.target.id !== 'note') return;
+  const ta = e.target; $('#note-status').textContent = 'Not saved yet';
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(async () => {
+    const id = ta.dataset.id, val = ta.value.slice(0, 2000);
+    if ((S.weeks[id]?.note || '') === val) return;
+    if (await write(`weeks/${id}`, {note: val, noteBy: 'me', noteAt: new Date().toISOString()}, `Updated the Module ${S.weeks[id]?.number} note`)) { const st = $('#note-status'); if (st) st.textContent = `Saved ${fWhen(new Date().toISOString())}`; }
+  }, 900);
+});
+
+/* ---------- data ---------- */
+async function start() {
+  route();
+  let db;
+  try { db = await window.RoadmapStore.open(); } catch { S.status = 'nodb'; return render(); }
+  S.db = db; S.status = 'live';
+  const fail = () => { S.status = 'error'; render(); };
+  db.doc('meta/app').onSnapshot(s => { S.meta = s.exists ? s.data() : null; S.metaKnown = true; render(); }, fail);
+  db.doc('profile/me').onSnapshot(s => { S.profile = s.exists ? s.data() : null; render(); }, fail);
+  const q = {activity: c => c.orderBy('at', 'desc').limit(40), reports: c => c.orderBy('generatedAt', 'desc').limit(60)};
+  for (const col of COLS) {
+    const ref = (q[col] || (c => c))(db.collection(col));
+    ref.onSnapshot(snap => { const o = {}; snap.docs.forEach(d => { o[d.id] = d.data(); }); S[col] = o; render(); }, fail);
+  }
+}
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+start();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,3529 @@
+{
+"meta/app": {
+"schema": 2,
+"source": "AI Engineer Roadmap"
+},
+"profile/me": {
+"goal": "understand the concepts behind AI engineering well enough to explain them, build with them, and ship real projects.",
+"phases": [
+{
+"id": "foundations",
+"name": "Foundations"
+},
+{
+"id": "ml",
+"name": "Machine learning and LLMs"
+},
+{
+"id": "build",
+"name": "Build and ship"
+},
+{
+"id": "deeper",
+"name": "Go deeper"
+},
+{
+"id": "second",
+"name": "Your second project"
+}
+],
+"rules": [
+"Go at your own pace. Finish a module before you start the next one.",
+"If you’re stuck on a problem for 25 minutes, read the solution, then solve it again yourself a few days later.",
+"Write the code yourself. Use AI to explain things, not to write your answers.",
+"Come back to the warm-up questions: they bring back what you’re starting to forget."
+]
+},
+"weeks/w01": {
+"number": 1,
+"order": 1,
+"title": "Python core, by hand",
+"canDo": "write small Python programs on your own, without AI",
+"why": "Everything later in the roadmap (data, machine learning and both projects) is built in Python, so it has to feel natural.",
+"monthId": "u01",
+"phase": "foundations",
+"routine": "green"
+},
+"tasks/w01-1": {
+"title": "Python basics",
+"weekId": "w01",
+"monthId": "u01",
+"order": 1,
+"code": "M1-L1",
+"learn": "Numbers, text (strings) and lists, making decisions with if, repeating with for and while, and writing your own functions.",
+"outcome": "Write a short program that takes some data, makes decisions and repeats steps.",
+"why": "These are the building blocks of every Python program you'll write, from small scripts to your AI projects.",
+"steps": [
+"Install Python from python.org if you haven't yet, and open a code editor such as VS Code.",
+"Read chapter 3. Type every example into a file called basics.py and run it.",
+"Read chapter 4 the same way.",
+"Change each example a little, guess what it will print, then run it to check."
+],
+"links": [
+{
+"label": "Chapter 3: An informal introduction to Python",
+"url": "https://docs.python.org/3/tutorial/introduction.html"
+},
+{
+"label": "Chapter 4: More control flow tools",
+"url": "https://docs.python.org/3/tutorial/controlflow.html"
+}
+]
+},
+"tasks/w01-2": {
+"title": "Storing data: lists, dicts and sets",
+"weekId": "w01",
+"monthId": "u01",
+"order": 2,
+"code": "M1-L2",
+"learn": "The main ways Python stores data: lists, tuples, sets and dictionaries, plus list comprehensions.",
+"outcome": "Pick the right one for the job and look things up quickly.",
+"why": "Almost every program uses these, and picking the right one is often what makes code simple and fast.",
+"steps": [
+"Read chapter 5 and type the examples into a file called data.py.",
+"For each type, write 3 lines of your own using real data from your life, like your weekly spending or your favourite songs.",
+"Write one sentence for each type saying when you'd use it."
+],
+"links": [
+{
+"label": "Chapter 5: Data structures",
+"url": "https://docs.python.org/3/tutorial/datastructures.html"
+}
+]
+},
+"tasks/w01-3": {
+"title": "Files, errors and modules",
+"weekId": "w01",
+"monthId": "u01",
+"order": 3,
+"code": "M1-L3",
+"learn": "Splitting code into files (modules), printing neatly with f-strings, reading and saving files, JSON, and handling errors with try and except.",
+"outcome": "Write a program that saves and loads its data and doesn't crash when something goes wrong.",
+"why": "Real programs read files and talk to other systems, and your projects will need to handle bad input without crashing.",
+"steps": [
+"Read chapters 6, 7 and 8, typing the examples as you go.",
+"Write a script that reads a text file and prints a friendly message if the file doesn't exist.",
+"Save a small dictionary to a JSON file, then load it back and print it."
+],
+"links": [
+{
+"label": "Chapter 6: Modules",
+"url": "https://docs.python.org/3/tutorial/modules.html"
+},
+{
+"label": "Chapter 7: Input and output",
+"url": "https://docs.python.org/3/tutorial/inputoutput.html"
+},
+{
+"label": "Chapter 8: Errors and exceptions",
+"url": "https://docs.python.org/3/tutorial/errors.html"
+}
+]
+},
+"tasks/w01-4": {
+"title": "Classes",
+"weekId": "w01",
+"monthId": "u01",
+"order": 4,
+"code": "M1-L4",
+"learn": "How to make your own types with classes, and give them methods.",
+"outcome": "Turn something real, like a workout or a bus trip, into a class with its own data and methods.",
+"why": "The libraries you'll use later, like pandas, PyTorch and FastAPI, are built from classes, so you need to read and write them.",
+"steps": [
+"Read chapter 9 up to and including the part on inheritance. Leave the rest for Module 3.",
+"Write a Session class (a study or workout session) with a date, a start time and an end time, plus a minutes() method that works out its length.",
+"Make a list of your sessions this module and print the total time."
+],
+"links": [
+{
+"label": "Chapter 9: Classes",
+"url": "https://docs.python.org/3/tutorial/classes.html"
+}
+]
+},
+"tasks/w01-5": {
+"title": "Build 3 small programs",
+"weekId": "w01",
+"monthId": "u01",
+"order": 5,
+"code": "M1-L5",
+"learn": "Putting everything from this module together, with no help from AI.",
+"outcome": "Three working programs you wrote yourself, saved on your GitHub.",
+"why": "Building without AI shows you what you really know, and code on GitHub is something you can share and come back to.",
+"steps": [
+"Word counter: read a .txt file and print the 10 most common words.",
+"To-do list: add tasks, list them and mark them done, saved in todo.json.",
+"Guessing game: pick a random number from 1 to 100, say \"too high\" or \"too low\", and don't crash if someone types a word.",
+"Use only the Python documentation, no AI. When all three work, put them in a GitHub repository."
+],
+"links": [
+{
+"label": "Python documentation (look things up here)",
+"url": "https://docs.python.org/3/"
+},
+{
+"label": "GitHub: create your first repository",
+"url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories"
+}
+]
+},
+"weeks/w02": {
+"number": 2,
+"order": 2,
+"title": "How Python really works",
+"canDo": "explain what Python is really doing when your code runs, and read other people's code",
+"why": "Knowing why code is slow, or why a change broke something, is what separates guessing from understanding. You will read far more code than you write.",
+"monthId": "u01",
+"phase": "foundations",
+"routine": "green"
+},
+"tasks/w02-1": {
+"title": "How Python stores things",
+"weekId": "w02",
+"monthId": "u01",
+"order": 1,
+"code": "M2-L1",
+"learn": "What happens in memory with lists, dicts and sets: mutability, references, and how fast each operation is.",
+"outcome": "Predict when changing one variable changes another, and say which operations are slow and why.",
+"why": "This is behind most real bugs and most \"why is this slow?\" questions.",
+"steps": [
+"Read Ned Batchelder's article.",
+"In a notebook, compare is with ==, and copy() with deepcopy(), on a list inside a list.",
+"Time list.insert(0, x) against list.append(x) with timeit and write down what you see."
+],
+"links": [
+{
+"label": "Ned Batchelder: Facts and myths about Python names and values",
+"url": "https://nedbatchelder.com/text/names1.html"
+},
+{
+"label": "Python time complexity table",
+"url": "https://wiki.python.org/moin/TimeComplexity"
+}
+]
+},
+"tasks/w02-2": {
+"title": "Read a real library",
+"weekId": "w02",
+"monthId": "u01",
+"order": 2,
+"code": "M2-L2",
+"learn": "How to read someone else's code: start at the README, find the main entry point, follow one function through.",
+"outcome": "Explain, module by module, how a small open-source library works.",
+"why": "Most real work means joining code someone else wrote, and reading it quickly is a core skill.",
+"steps": [
+"Pick python-dotenv or tabulate and clone it from GitHub.",
+"Read the README, then run its tests so you know it works.",
+"Write one paragraph per module: what it does and its main functions."
+],
+"links": [
+{
+"label": "python-dotenv on GitHub",
+"url": "https://github.com/theskumar/python-dotenv"
+},
+{
+"label": "tabulate on PyPI",
+"url": "https://pypi.org/project/tabulate/"
+}
+]
+},
+"tasks/w02-3": {
+"title": "Get quizzed on that code",
+"weekId": "w02",
+"monthId": "u01",
+"order": 3,
+"code": "M2-L3",
+"learn": "Explaining code from memory.",
+"outcome": "Answer questions about the library you read without opening it.",
+"why": "If you can explain code out loud, you understand it. If you can’t, you’ve found the gap.",
+"steps": [
+"Paste one module you read into an AI chat and ask for 10 questions, one at a time, without showing the answers.",
+"Answer each question from memory, then check.",
+"Re-read what you got wrong and ask for 5 more questions on it."
+]
+},
+"tasks/w02-4": {
+"title": "DSA: Big O and arrays",
+"weekId": "w02",
+"monthId": "u01",
+"order": 4,
+"code": "M2-L4",
+"learn": "Big O (how running time grows as the input grows), plus 3 easy array problems.",
+"outcome": "Solve easy array problems and give their time and space cost.",
+"why": "Big O is how you reason about whether code will still be fast when the data gets big.",
+"steps": [
+"Learn Big O from NeetCode.",
+"Give each problem 25 minutes with no AI.",
+"If stuck, watch the solution, close it, and code it again from scratch.",
+"Write the time and space cost as a comment on each answer."
+],
+"dsa": 3,
+"links": [
+{
+"label": "NeetCode (Big O video and problem roadmap)",
+"url": "https://neetcode.io/roadmap"
+},
+{
+"label": "Merge Sorted Array",
+"url": "https://leetcode.com/problems/merge-sorted-array/"
+},
+{
+"label": "Remove Duplicates from Sorted Array",
+"url": "https://leetcode.com/problems/remove-duplicates-from-sorted-array/"
+},
+{
+"label": "Move Zeroes",
+"url": "https://leetcode.com/problems/move-zeroes/"
+}
+]
+},
+"weeks/w03": {
+"number": 3,
+"order": 3,
+"title": "The concepts AI uses without explaining",
+"canDo": "use the Python features that AI-written code relies on, and build a small tool with them",
+"why": "Real codebases and AI-generated code use decorators, generators and type hints everywhere, so you need them to check AI code properly.",
+"monthId": "u01",
+"phase": "foundations",
+"routine": "green"
+},
+"tasks/w03-1": {
+"title": "Decorators, generators and friends",
+"weekId": "w03",
+"monthId": "u01",
+"order": 1,
+"code": "M3-L1",
+"learn": "Decorators, generators, context managers (with), type hints and async/await.",
+"outcome": "Write a small working example of each one by hand.",
+"why": "They appear in FastAPI, PyTorch and almost every AI library you'll use.",
+"steps": [
+"Read one article a day and type its examples.",
+"Write your own: a timing decorator, a generator that reads a file line by line, a with-block timer, a typed function, and 3 async tasks run together."
+],
+"links": [
+{
+"label": "Real Python: decorators",
+"url": "https://realpython.com/primer-on-python-decorators/"
+},
+{
+"label": "Real Python: generators",
+"url": "https://realpython.com/introduction-to-python-generators/"
+},
+{
+"label": "Real Python: the with statement",
+"url": "https://realpython.com/python-with-statement/"
+},
+{
+"label": "Real Python: type checking",
+"url": "https://realpython.com/python-type-checking/"
+},
+{
+"label": "Real Python: async IO",
+"url": "https://realpython.com/async-io-python/"
+}
+]
+},
+"tasks/w03-2": {
+"title": "Build a command-line tool",
+"weekId": "w03",
+"monthId": "u01",
+"order": 2,
+"code": "M3-L2",
+"learn": "Putting this module's features together in one small program, with no AI.",
+"outcome": "A working tool on GitHub, such as a folder organiser that sorts files by type.",
+"why": "A finished tool proves you can build, not just follow tutorials.",
+"steps": [
+"Plan it on paper: what it takes in, what it does, what it prints.",
+"Use argparse for options, a generator to walk the files, a decorator to log each move, and type hints.",
+"Test it on a copy of a folder, never the real one.",
+"Push it to GitHub with a short README."
+],
+"links": [
+{
+"label": "argparse tutorial",
+"url": "https://docs.python.org/3/howto/argparse.html"
+},
+{
+"label": "pathlib (working with files and folders)",
+"url": "https://docs.python.org/3/library/pathlib.html"
+}
+]
+},
+"tasks/w03-3": {
+"title": "DSA: hash maps",
+"weekId": "w03",
+"monthId": "u01",
+"order": 3,
+"code": "M3-L3",
+"learn": "Using a dict or set to find things in one pass.",
+"outcome": "Solve 4 classic hash map problems.",
+"why": "Hash maps turn many slow searches into instant lookups, and they solve a big share of problems.",
+"steps": [
+"25 minutes each, no AI.",
+"Solve with a dict or set and write the Big O as a comment.",
+"For Group Anagrams, try both a sorted-string key and a letter-count key."
+],
+"dsa": 4,
+"links": [
+{
+"label": "Two Sum",
+"url": "https://leetcode.com/problems/two-sum/"
+},
+{
+"label": "Contains Duplicate",
+"url": "https://leetcode.com/problems/contains-duplicate/"
+},
+{
+"label": "Valid Anagram",
+"url": "https://leetcode.com/problems/valid-anagram/"
+},
+{
+"label": "Group Anagrams",
+"url": "https://leetcode.com/problems/group-anagrams/"
+}
+]
+},
+"weeks/w04": {
+"number": 4,
+"order": 4,
+"title": "Vectors, and a rewrite from memory",
+"canDo": "picture what vectors and matrices do, and redo Module 1 from memory",
+"why": "Machine learning is mostly vector and matrix maths, and redoing work from memory is what makes it stick. This module is deliberately light.",
+"monthId": "u01",
+"phase": "foundations",
+"routine": "green"
+},
+"tasks/w04-1": {
+"title": "Vectors, the visual way",
+"weekId": "w04",
+"monthId": "u01",
+"order": 1,
+"code": "M4-L1",
+"learn": "What vectors, linear combinations and matrices mean, shown as pictures.",
+"outcome": "Explain what a matrix does to a vector, and do it in NumPy.",
+"why": "Embeddings and neural networks, which your projects use, are built on this.",
+"steps": [
+"Watch episodes 1 to 3 and pause to sketch each picture.",
+"After each episode, write 3 lines in your own words.",
+"In NumPy, add two vectors, scale one, and multiply a 2x2 matrix by a vector."
+],
+"links": [
+{
+"label": "3Blue1Brown: Essence of linear algebra",
+"url": "https://www.3blue1brown.com/topics/linear-algebra"
+}
+]
+},
+"tasks/w04-2": {
+"title": "DSA: 3 easy problems",
+"weekId": "w04",
+"monthId": "u01",
+"order": 2,
+"code": "M4-L2",
+"learn": "Light practice in a light module.",
+"outcome": "3 more easy problems solved.",
+"why": "Short, regular practice beats cramming.",
+"steps": [
+"25 minutes each, no AI.",
+"Write the Big O as a comment."
+],
+"dsa": 3,
+"links": [
+{
+"label": "Majority Element",
+"url": "https://leetcode.com/problems/majority-element/"
+},
+{
+"label": "Plus One",
+"url": "https://leetcode.com/problems/plus-one/"
+},
+{
+"label": "Missing Number",
+"url": "https://leetcode.com/problems/missing-number/"
+}
+]
+},
+"tasks/w04-3": {
+"title": "Rewrite Module 1 from memory",
+"weekId": "w04",
+"monthId": "u01",
+"order": 3,
+"code": "M4-L3",
+"learn": "What you really remember from Module 1.",
+"outcome": "Your three Module 1 programs working again, written without looking.",
+"why": "Rebuilding from memory shows the gaps you’d otherwise only find later.",
+"steps": [
+"Open an empty folder and don't look at the originals.",
+"Rewrite the word counter, the to-do list and the guessing game.",
+"Compare with your Module 1 versions and note what you forgot or now do better."
+]
+},
+"weeks/w05": {
+"number": 5,
+"order": 5,
+"title": "Review Unit 1",
+"canDo": "write a 150-line program on your own and finish Unit 1 with no gaps",
+"why": "This proves your Python has stuck before you move on to data and maths.",
+"monthId": "u01",
+"phase": "foundations",
+"routine": "green"
+},
+"tasks/w05-1": {
+"title": "Your first 150-line program",
+"weekId": "w05",
+"monthId": "u01",
+"order": 1,
+"code": "M5-L1",
+"learn": "Planning and writing a bigger program without help.",
+"outcome": "A 150-line program, such as a budget tracker, that you wrote and then improved after a review.",
+"why": "Bigger programs need structure, and that’s what real projects look like.",
+"steps": [
+"Pick an idea, for example a budget tracker that saves expenses to JSON and prints a monthly summary.",
+"Plan the functions on paper first.",
+"Write it with only the Python docs, no AI.",
+"Get a code review (from AI or a friend), then fix the top 3 issues yourself."
+],
+"links": [
+{
+"label": "Python documentation",
+"url": "https://docs.python.org/3/"
+}
+]
+},
+"tasks/w05-2": {
+"title": "Redo the DSA you missed",
+"weekId": "w05",
+"monthId": "u01",
+"order": 2,
+"code": "M5-L2",
+"learn": "Fixing the problems you got wrong.",
+"outcome": "Every Unit 1 problem solved first time from a blank editor.",
+"why": "The problems you once failed are the ones that teach you the most.",
+"steps": [
+"List every problem you failed or needed the solution for.",
+"Redo each from a blank editor with no notes.",
+"Only tick this when each one passes first time."
+],
+"links": [
+{
+"label": "Your LeetCode submissions",
+"url": "https://leetcode.com/submissions/"
+}
+]
+},
+"months/u01": {
+"order": 1,
+"name": "Unit 1",
+"heading": "Unit 1: Python foundations",
+"theme": "Python foundations",
+"goal": "write real Python by hand without AI, and read other people’s Python and explain it.",
+"phase": "foundations",
+"routine": "green",
+"weekIds": [
+"w01",
+"w02",
+"w03",
+"w04",
+"w05"
+]
+},
+"checkpoints/u01": {
+"monthId": "u01",
+"order": 1,
+"text": "you can write a 150-line Python program with no AI, explain the code of a real library you read, and you’ve solved your first DSA problems."
+},
+"weeks/w06": {
+"number": 6,
+"order": 6,
+"title": "NumPy",
+"canDo": "work with arrays of numbers in NumPy and see matrix multiplication as a picture",
+"why": "NumPy is the base of pandas, scikit-learn and PyTorch, and matrix multiplication is what a neural network does at every layer.",
+"monthId": "u02",
+"phase": "foundations",
+"routine": "green"
+},
+"tasks/w06-1": {
+"title": "NumPy basics",
+"weekId": "w06",
+"monthId": "u02",
+"order": 1,
+"code": "M6-L1",
+"learn": "Arrays, indexing and slicing, and doing maths on a whole array at once.",
+"outcome": "Replace slow Python loops with fast NumPy operations.",
+"why": "Every data and ML library you'll use is built on NumPy arrays.",
+"steps": [
+"Work through the guide in a Jupyter notebook, typing every example.",
+"Rewrite a loop that adds two lists as one NumPy line, and time both with %timeit."
+],
+"links": [
+{
+"label": "NumPy: the absolute basics for beginners",
+"url": "https://numpy.org/doc/stable/user/absolute_beginners.html"
+}
+]
+},
+"tasks/w06-2": {
+"title": "Matrix multiplication",
+"weekId": "w06",
+"monthId": "u02",
+"order": 2,
+"code": "M6-L2",
+"learn": "Matrix multiplication as combining transformations, plus determinants and inverses.",
+"outcome": "Multiply matrices by hand and in NumPy, and explain what the result means.",
+"why": "A neural network layer is a matrix multiplication, so this is the core of deep learning.",
+"steps": [
+"Watch episodes 4 to 7.",
+"Multiply two 2x2 matrices by hand, then check with A @ B in NumPy.",
+"Show with one example that A @ B and B @ A are different.",
+"Write one line on what a determinant of 0 means."
+],
+"links": [
+{
+"label": "3Blue1Brown: Essence of linear algebra",
+"url": "https://www.3blue1brown.com/topics/linear-algebra"
+}
+]
+},
+"tasks/w06-3": {
+"title": "DSA: two pointers",
+"weekId": "w06",
+"monthId": "u02",
+"order": 3,
+"code": "M6-L3",
+"learn": "Walking through a list from both ends instead of checking every pair.",
+"outcome": "Solve 3 two-pointer problems.",
+"why": "It turns slow answers into fast ones, a classic algorithm move.",
+"steps": [
+"25 minutes each, no AI.",
+"Draw the two pointers on paper before coding.",
+"For 3Sum, sort first and skip duplicates.",
+"Write the Big O as a comment."
+],
+"dsa": 3,
+"links": [
+{
+"label": "Valid Palindrome",
+"url": "https://leetcode.com/problems/valid-palindrome/"
+},
+{
+"label": "Two Sum II",
+"url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/"
+},
+{
+"label": "3Sum",
+"url": "https://leetcode.com/problems/3sum/"
+}
+]
+},
+"weeks/w07": {
+"number": 7,
+"order": 7,
+"title": "pandas",
+"canDo": "load, clean and chart a real dataset with pandas",
+"why": "Every AI project starts with messy data, and a data notebook is the clearest way to show what you found.",
+"monthId": "u02",
+"phase": "foundations",
+"routine": "green"
+},
+"tasks/w07-1": {
+"title": "pandas basics",
+"weekId": "w07",
+"monthId": "u02",
+"order": 1,
+"code": "M7-L1",
+"learn": "Loading data into tables (DataFrames), picking rows and columns, grouping and summarising.",
+"outcome": "Answer simple questions about any CSV file.",
+"why": "pandas is the standard tool for preparing data before any machine learning.",
+"steps": [
+"Do all 6 lessons in order.",
+"Do every exercise yourself before using a hint.",
+"Finish with the free certificate."
+],
+"links": [
+{
+"label": "Kaggle Learn: pandas",
+"url": "https://www.kaggle.com/learn/pandas"
+}
+]
+},
+"tasks/w07-2": {
+"title": "Mini-project: analyse a dataset",
+"weekId": "w07",
+"monthId": "u02",
+"order": 2,
+"code": "M7-L2",
+"learn": "Running a small analysis from a question to charts.",
+"outcome": "A notebook on GitHub that answers one question with 3 charts.",
+"why": "It shows you can turn raw data into an answer, which data and AI teams do every day.",
+"steps": [
+"Pick a dataset you care about, such as house prices in your city, and write one question at the top.",
+"Fix missing values and column types, then use groupby to answer the question.",
+"Make a bar chart, a line chart and a histogram with titles and labels.",
+"End with 3 sentences of findings and push it to GitHub."
+],
+"links": [
+{
+"label": "Kaggle datasets",
+"url": "https://www.kaggle.com/datasets"
+},
+{
+"label": "Matplotlib",
+"url": "https://matplotlib.org/"
+}
+]
+},
+"tasks/w07-3": {
+"title": "DSA: arrays and hash maps",
+"weekId": "w07",
+"monthId": "u02",
+"order": 3,
+"code": "M7-L3",
+"learn": "Medium-level array and hash map problems.",
+"outcome": "Solve 3 medium problems.",
+"why": "Medium problems are where patterns start to combine.",
+"steps": [
+"25 minutes each, no AI.",
+"If stuck, watch the NeetCode solution, close it, and code it again.",
+"Write the Big O as a comment."
+],
+"dsa": 3,
+"links": [
+{
+"label": "Top K Frequent Elements",
+"url": "https://leetcode.com/problems/top-k-frequent-elements/"
+},
+{
+"label": "Product of Array Except Self",
+"url": "https://leetcode.com/problems/product-of-array-except-self/"
+},
+{
+"label": "Longest Consecutive Sequence",
+"url": "https://leetcode.com/problems/longest-consecutive-sequence/"
+}
+]
+},
+"weeks/w08": {
+"number": 8,
+"order": 8,
+"title": "Probability and statistics",
+"canDo": "explain mean, variance, the normal distribution and Bayes' rule, and check them in code",
+"why": "Machine learning is built on statistics, and you'll need it to judge whether your project's results are real.",
+"monthId": "u02",
+"phase": "foundations",
+"routine": "green"
+},
+"tasks/w08-1": {
+"title": "Statistics basics",
+"weekId": "w08",
+"monthId": "u02",
+"order": 1,
+"code": "M8-L1",
+"learn": "Mean, variance, distributions, the normal distribution and Bayes' rule.",
+"outcome": "Explain each idea simply and know when to use it.",
+"why": "Model accuracy, testing and probabilities all come from these ideas.",
+"steps": [
+"Do the units on summarising data, random variables and the normal distribution, and conditional probability.",
+"Do the practice sets until you reach Proficient.",
+"Write each formula on one page of notes."
+],
+"links": [
+{
+"label": "Khan Academy: Statistics and probability",
+"url": "https://www.khanacademy.org/math/statistics-probability"
+}
+]
+},
+"tasks/w08-2": {
+"title": "DSA: sliding window",
+"weekId": "w08",
+"monthId": "u02",
+"order": 2,
+"code": "M8-L2",
+"learn": "Keeping a moving window over a list instead of re-checking everything.",
+"outcome": "Solve 3 sliding-window problems.",
+"why": "A common pattern for strings and arrays.",
+"steps": [
+"25 minutes each, no AI.",
+"Draw the window on paper: when does it grow, and when does it shrink?",
+"Write the Big O as a comment."
+],
+"dsa": 3,
+"links": [
+{
+"label": "Best Time to Buy and Sell Stock",
+"url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
+},
+{
+"label": "Longest Substring Without Repeating Characters",
+"url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+},
+{
+"label": "Maximum Average Subarray I",
+"url": "https://leetcode.com/problems/maximum-average-subarray-i/"
+}
+]
+},
+"tasks/w08-3": {
+"title": "Statistics by hand, then in code",
+"weekId": "w08",
+"monthId": "u02",
+"order": 3,
+"code": "M8-L3",
+"learn": "Working out statistics yourself before trusting a library.",
+"outcome": "A mean, a variance and a Bayes answer done on paper and matched in NumPy.",
+"why": "Doing it once by hand means you'll notice when code gives a wrong number.",
+"steps": [
+"Take your hours from the last 5 weeks and work out the mean and variance on paper.",
+"Bayes: a test is 99% accurate for something 1% of people have. What's the chance a positive result is real?",
+"Check all three with np.mean, np.var and a few lines of Python."
+],
+"links": [
+{
+"label": "NumPy statistics functions",
+"url": "https://numpy.org/doc/stable/reference/routines.statistics.html"
+}
+]
+},
+"weeks/w09": {
+"number": 9,
+"order": 9,
+"title": "Derivatives and Project 1 plan",
+"canDo": "explain gradient descent, and plan Project 1 with real sources and questions",
+"why": "Gradient descent is how every model learns, and a clear plan makes Project 1 much faster to build.",
+"monthId": "u02",
+"phase": "foundations",
+"routine": "green"
+},
+"tasks/w09-1": {
+"title": "Derivatives and gradient descent",
+"weekId": "w09",
+"monthId": "u02",
+"order": 1,
+"code": "M9-L1",
+"learn": "What a derivative is, and how gradient descent uses it to improve a model step by step.",
+"outcome": "Explain gradient descent in 3 sentences and estimate a slope in code.",
+"why": "This is how every model you'll train actually learns.",
+"steps": [
+"Watch calculus episodes 1 to 3, then the gradient descent video in the neural networks series.",
+"In NumPy, estimate the slope of x squared at x = 3 with (f(x + h) - f(x)) / h for a small h.",
+"Explain gradient descent in 3 sentences, as if to a friend."
+],
+"links": [
+{
+"label": "3Blue1Brown: Essence of calculus",
+"url": "https://www.3blue1brown.com/topics/calculus"
+},
+{
+"label": "3Blue1Brown: Neural networks",
+"url": "https://www.3blue1brown.com/topics/neural-networks"
+}
+]
+},
+"tasks/w09-2": {
+"title": "Plan Project 1",
+"weekId": "w09",
+"monthId": "u02",
+"order": 2,
+"code": "M9-L2",
+"learn": "How to scope a project: sources, users and test questions before any code.",
+"outcome": "A sheet of official sources for 3 topics, and 30 real questions people ask about them.",
+"why": "Good sources and test questions decide how good Project 1 can be, and how you’ll prove it works.",
+"steps": [
+"Pick an area where people need trustworthy answers from official pages: public services where you live, your university’s rules, or a product’s documentation.",
+"Choose 3 topics in it, and for each find 3 to 5 official pages.",
+"Collect real questions from friends, forums, community groups and Reddit.",
+"Put them in a sheet: question, topic, source page, expected answer. If you speak a second language, add each question in that language too."
+],
+"project": "p1",
+"links": [
+{
+"label": "Example: a government services site (gov.uk)",
+"url": "https://www.gov.uk/browse"
+},
+{
+"label": "Example: Australian Government services (my.gov.au)",
+"url": "https://my.gov.au/"
+}
+]
+},
+"tasks/w09-3": {
+"title": "DSA: mixed practice",
+"weekId": "w09",
+"monthId": "u02",
+"order": 3,
+"code": "M9-L3",
+"learn": "Two pointers and sliding windows together.",
+"outcome": "Solve 3 medium problems that mix both patterns.",
+"why": "Real problems don’t tell you the pattern, so you need to spot it yourself.",
+"steps": [
+"25 minutes each, no AI.",
+"Before coding, write which pattern you think fits and why.",
+"Write the Big O as a comment."
+],
+"dsa": 3,
+"links": [
+{
+"label": "Container With Most Water",
+"url": "https://leetcode.com/problems/container-with-most-water/"
+},
+{
+"label": "Permutation in String",
+"url": "https://leetcode.com/problems/permutation-in-string/"
+},
+{
+"label": "Minimum Size Subarray Sum",
+"url": "https://leetcode.com/problems/minimum-size-subarray-sum/"
+}
+]
+},
+"months/u02": {
+"order": 2,
+"name": "Unit 2",
+"heading": "Unit 2: Data tools and maths",
+"theme": "Data tools and maths",
+"goal": "work with NumPy and pandas, and explain the maths machine learning is built on.",
+"phase": "foundations",
+"routine": "green",
+"weekIds": [
+"w06",
+"w07",
+"w08",
+"w09"
+]
+},
+"checkpoints/u02": {
+"monthId": "u02",
+"order": 2,
+"text": "you can load, clean and chart a CSV in pandas, and explain vectors, matrix multiplication, variance and derivatives in your own words."
+},
+"weeks/w10": {
+"number": 10,
+"order": 10,
+"title": "Start machine learning",
+"canDo": "explain linear regression and build one in NumPy",
+"why": "Linear regression is the hello world of machine learning, and every later model builds on the same ideas.",
+"monthId": "u03",
+"phase": "ml",
+"routine": "blue"
+},
+"tasks/w10-1": {
+"title": "Start machine learning: linear regression",
+"weekId": "w10",
+"monthId": "u03",
+"order": 1,
+"code": "M10-L1",
+"learn": "What a model, a cost function and training are, using linear regression.",
+"outcome": "Write the cost function and one gradient descent step in NumPy yourself.",
+"why": "Every model, up to the LLMs in your projects, is trained this way.",
+"steps": [
+"Enrol in Course 1 (audit for free, or apply for financial aid).",
+"Watch week 1, run every optional lab and pass the quizzes.",
+"Close the lab and write the cost function and one gradient descent step in NumPy from scratch."
+],
+"links": [
+{
+"label": "Coursera: Machine Learning Specialization",
+"url": "https://www.coursera.org/specializations/machine-learning-introduction"
+}
+]
+},
+"tasks/w10-2": {
+"title": "DSA: stacks",
+"weekId": "w10",
+"monthId": "u03",
+"order": 2,
+"code": "M10-L2",
+"learn": "Stacks: last in, first out.",
+"outcome": "Solve 2 stack problems.",
+"why": "Stacks are behind undo, matching brackets and parsing.",
+"steps": [
+"Use a Python list as the stack.",
+"25 minutes each, no AI.",
+"For Min Stack, keep a second stack of minimums so every operation is O(1)."
+],
+"dsa": 2,
+"links": [
+{
+"label": "Valid Parentheses",
+"url": "https://leetcode.com/problems/valid-parentheses/"
+},
+{
+"label": "Min Stack",
+"url": "https://leetcode.com/problems/min-stack/"
+}
+]
+},
+"weeks/w11": {
+"number": 11,
+"order": 11,
+"title": "Gradient descent and how LLMs work",
+"canDo": "train a model with many inputs, and explain how LLMs work inside",
+"why": "Your projects are built on LLMs, so you need to know why they make things up and how to control them.",
+"monthId": "u03",
+"phase": "ml",
+"routine": "blue"
+},
+"tasks/w11-1": {
+"title": "Many inputs and feature scaling",
+"weekId": "w11",
+"monthId": "u03",
+"order": 1,
+"code": "M11-L1",
+"learn": "Linear regression with many inputs, vectorised maths, and feature scaling.",
+"outcome": "Run gradient descent with and without feature scaling and explain the difference.",
+"why": "Real data has many columns, and bad scaling is a common reason training fails.",
+"steps": [
+"Watch Course 1, week 2 and do the optional labs and the graded lab.",
+"Run gradient descent with and without feature scaling on the same data.",
+"Note how many steps each one takes and explain why."
+],
+"links": [
+{
+"label": "Coursera: Machine Learning Specialization",
+"url": "https://www.coursera.org/specializations/machine-learning-introduction"
+}
+]
+},
+"tasks/w11-2": {
+"title": "How LLMs work",
+"weekId": "w11",
+"monthId": "u03",
+"order": 2,
+"code": "M11-L2",
+"learn": "Tokens, context windows, temperature, and why models make things up.",
+"outcome": "Explain each idea in your own words with an example.",
+"why": "Both projects use LLMs, so you need to know how they work and where they fail.",
+"steps": [
+"Watch Karpathy's talk.",
+"Paste a paragraph into the tokenizer and count the tokens.",
+"Run the same prompt at temperature 0 and at 1, three times each, and compare.",
+"Write one paragraph per idea, then check it against the talk."
+],
+"links": [
+{
+"label": "Andrej Karpathy: Intro to Large Language Models (1-hour talk)",
+"url": "https://www.youtube.com/watch?v=zjkBMFhNj_g"
+},
+{
+"label": "Tokenizer: see how text becomes tokens",
+"url": "https://platform.openai.com/tokenizer"
+}
+]
+},
+"tasks/w11-3": {
+"title": "DSA: more stacks",
+"weekId": "w11",
+"monthId": "u03",
+"order": 3,
+"code": "M11-L3",
+"learn": "Using a stack to process items in order.",
+"outcome": "Solve 2 medium stack problems.",
+"why": "Daily Temperatures teaches the monotonic stack, which comes up often.",
+"steps": [
+"25 minutes each, no AI.",
+"Trace the stack on paper for a small example first."
+],
+"dsa": 2,
+"links": [
+{
+"label": "Evaluate Reverse Polish Notation",
+"url": "https://leetcode.com/problems/evaluate-reverse-polish-notation/"
+},
+{
+"label": "Daily Temperatures",
+"url": "https://leetcode.com/problems/daily-temperatures/"
+}
+]
+},
+"weeks/w12": {
+"number": 12,
+"order": 12,
+"title": "Classification and FastAPI",
+"canDo": "classify things with logistic regression and trace a request through a web API",
+"why": "Classification is the most common ML task, and Project 1 runs as a FastAPI web API.",
+"monthId": "u03",
+"phase": "ml",
+"routine": "blue"
+},
+"tasks/w12-1": {
+"title": "Classification and overfitting",
+"weekId": "w12",
+"monthId": "u03",
+"order": 1,
+"code": "M12-L1",
+"learn": "Logistic regression for yes/no predictions, overfitting, and how regularisation fixes it.",
+"outcome": "Build a classifier, show overfitting happening, then fix it.",
+"why": "Overfitting is the first thing to suspect when a model looks too good.",
+"steps": [
+"Watch Course 1, week 3 and do the optional labs and the graded lab.",
+"Code the sigmoid and the logistic cost in NumPy.",
+"Fit a high-degree polynomial to 10 points to see overfitting, then fix it with regularisation."
+],
+"links": [
+{
+"label": "Coursera: Machine Learning Specialization",
+"url": "https://www.coursera.org/specializations/machine-learning-introduction"
+}
+]
+},
+"tasks/w12-2": {
+"title": "How a web API works (FastAPI)",
+"weekId": "w12",
+"monthId": "u03",
+"order": 2,
+"code": "M12-L2",
+"learn": "What happens between a request arriving and a response going back.",
+"outcome": "Draw the full path of one request through a FastAPI app.",
+"why": "Project 1 runs as a FastAPI app, and this is how you'll debug it.",
+"steps": [
+"Build the tutorial's first app with one GET and one POST endpoint, and run it with uvicorn.",
+"Add a print line in a middleware, a dependency and the endpoint, then send a request from the /docs page.",
+"Draw the path: uvicorn, routing, Pydantic validation, your function, the response."
+],
+"links": [
+{
+"label": "FastAPI tutorial: first steps",
+"url": "https://fastapi.tiangolo.com/tutorial/first-steps/"
+},
+{
+"label": "FastAPI: middleware",
+"url": "https://fastapi.tiangolo.com/tutorial/middleware/"
+},
+{
+"label": "Excalidraw (for the drawing)",
+"url": "https://excalidraw.com/"
+}
+]
+},
+"tasks/w12-3": {
+"title": "DSA: binary search",
+"weekId": "w12",
+"monthId": "u03",
+"order": 3,
+"code": "M12-L3",
+"learn": "Halving the search space at every step.",
+"outcome": "Solve 2 binary search problems without off-by-one bugs.",
+"why": "Binary search is fast, and its edge cases teach careful thinking.",
+"steps": [
+"25 minutes each, no AI.",
+"Write the loop condition and how mid moves before coding, since that's where the bugs are."
+],
+"dsa": 2,
+"links": [
+{
+"label": "Binary Search",
+"url": "https://leetcode.com/problems/binary-search/"
+},
+{
+"label": "Search a 2D Matrix",
+"url": "https://leetcode.com/problems/search-a-2d-matrix/"
+}
+]
+},
+"weeks/w13": {
+"number": 13,
+"order": 13,
+"title": "Your first LLM endpoint",
+"canDo": "write a working LLM endpoint by hand and explain every line",
+"why": "An endpoint is how an LLM becomes something other programs can use, and writing the first one yourself gets Project 1 moving.",
+"monthId": "u03",
+"phase": "ml",
+"routine": "blue"
+},
+"tasks/w13-3": {
+"title": "Project 1: your first endpoint",
+"weekId": "w13",
+"monthId": "u03",
+"order": 1,
+"code": "M13-L1",
+"learn": "Building an API endpoint that calls an LLM, by hand.",
+"outcome": "A GitHub repo with a working POST /ask endpoint that answers a question with an LLM.",
+"why": "It's the base of Project 1, and writing it yourself means you can explain every line.",
+"steps": [
+"Make a new GitHub repo with a POST /ask endpoint that takes a question and returns an answer as JSON.",
+"Call an LLM using the provider's official Python SDK.",
+"Keep the API key in a .env file that git ignores.",
+"Test it from the /docs page."
+],
+"project": "p1",
+"links": [
+{
+"label": "FastAPI tutorial",
+"url": "https://fastapi.tiangolo.com/tutorial/"
+},
+{
+"label": "Anthropic API docs",
+"url": "https://docs.anthropic.com/"
+},
+{
+"label": "python-dotenv (keeps your API key out of the code)",
+"url": "https://pypi.org/project/python-dotenv/"
+}
+]
+},
+"tasks/w13-4": {
+"title": "DSA: harder binary search",
+"weekId": "w13",
+"monthId": "u03",
+"order": 2,
+"code": "M13-L2",
+"learn": "Binary search on answers and on rotated lists.",
+"outcome": "Solve 2 medium binary search problems.",
+"why": "They show binary search works on more than plain sorted lists.",
+"steps": [
+"25 minutes each, no AI.",
+"Write what you're searching for in one line before coding."
+],
+"dsa": 2,
+"links": [
+{
+"label": "Koko Eating Bananas",
+"url": "https://leetcode.com/problems/koko-eating-bananas/"
+},
+{
+"label": "Find Minimum in Rotated Sorted Array",
+"url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/"
+}
+]
+},
+"tasks/w14-2": {
+"title": "DSA: linked lists intro",
+"weekId": "w13",
+"monthId": "u03",
+"order": 3,
+"code": "M13-L3",
+"learn": "How linked lists work: nodes that point to the next node.",
+"outcome": "Solve 2 easy linked list problems.",
+"why": "Linked lists test whether you can track pointers carefully.",
+"steps": [
+"Draw the nodes and pointers on paper before coding.",
+"25 minutes each, no AI."
+],
+"dsa": 2,
+"links": [
+{
+"label": "Reverse Linked List",
+"url": "https://leetcode.com/problems/reverse-linked-list/"
+},
+{
+"label": "Merge Two Sorted Lists",
+"url": "https://leetcode.com/problems/merge-two-sorted-lists/"
+}
+]
+},
+"months/u03": {
+"order": 3,
+"name": "Unit 3",
+"heading": "Unit 3: Machine learning and how LLMs work",
+"theme": "Machine learning and how LLMs work",
+"goal": "train your first models, understand how LLMs work inside, and hand-write an LLM endpoint.",
+"phase": "ml",
+"routine": "blue",
+"weekIds": [
+"w10",
+"w11",
+"w12",
+"w13"
+]
+},
+"checkpoints/u03": {
+"monthId": "u03",
+"order": 3,
+"text": "you can explain linear and logistic regression, how an LLM produces text, and every line of your hand-written LLM endpoint."
+},
+"weeks/w15": {
+"number": 14,
+"order": 14,
+"title": "Neural networks and embeddings",
+"canDo": "explain neural networks, and find the closest web page to a question using embeddings",
+"why": "Embeddings are how Project 1 finds the right official page for each question.",
+"monthId": "u04",
+"phase": "ml",
+"routine": "blue"
+},
+"tasks/w15-1": {
+"title": "Neural networks",
+"weekId": "w15",
+"monthId": "u04",
+"order": 1,
+"code": "M14-L1",
+"learn": "Layers, neurons and forward propagation.",
+"outcome": "Write forward propagation for a small network in plain NumPy.",
+"why": "Neural networks power the LLMs and embeddings your projects use.",
+"steps": [
+"Watch Course 2, week 1 and do the optional labs and the graded lab.",
+"Write forward propagation for a 2-layer network in NumPy.",
+"Check it gives the same output as the lab's TensorFlow model."
+],
+"links": [
+{
+"label": "Coursera: Machine Learning Specialization",
+"url": "https://www.coursera.org/specializations/machine-learning-introduction"
+}
+]
+},
+"tasks/w15-2": {
+"title": "Project 1: embeddings search",
+"weekId": "w15",
+"monthId": "u04",
+"order": 2,
+"code": "M14-L2",
+"learn": "Turning text into vectors (embeddings) and finding the closest one with cosine similarity.",
+"outcome": "A script that finds the right page for 5 test questions, with the maths written by you in NumPy.",
+"why": "This is the search at the heart of Project 1.",
+"steps": [
+"Save the text of 10 pages from your source list.",
+"Get an embedding for each from an embeddings API or sentence-transformers (all-MiniLM-L6-v2).",
+"Stack them in a NumPy array and write cosine similarity yourself.",
+"Check that 5 test questions find the right page."
+],
+"project": "p1",
+"links": [
+{
+"label": "Sentence Transformers",
+"url": "https://www.sbert.net/"
+}
+]
+},
+"tasks/w15-3": {
+"title": "DSA: review mix",
+"weekId": "w15",
+"monthId": "u04",
+"order": 3,
+"code": "M14-L3",
+"learn": "Binary search and sliding windows, mixed together.",
+"outcome": "Solve 3 medium review problems.",
+"why": "Coming back to patterns keeps them fresh.",
+"steps": [
+"25 minutes each, no AI.",
+"Name the pattern before you start coding."
+],
+"dsa": 3,
+"links": [
+{
+"label": "Search in Rotated Sorted Array",
+"url": "https://leetcode.com/problems/search-in-rotated-sorted-array/"
+},
+{
+"label": "Time Based Key-Value Store",
+"url": "https://leetcode.com/problems/time-based-key-value-store/"
+},
+{
+"label": "Longest Repeating Character Replacement",
+"url": "https://leetcode.com/problems/longest-repeating-character-replacement/"
+}
+]
+},
+"weeks/w16": {
+"number": 15,
+"order": 15,
+"title": "Vector database",
+"canDo": "train a neural network, and store Project 1's pages in a vector database",
+"why": "A vector database lets Project 1 search thousands of chunks quickly, the way real products do.",
+"monthId": "u04",
+"phase": "ml",
+"routine": "blue"
+},
+"tasks/w16-1": {
+"title": "Training neural networks",
+"weekId": "w16",
+"monthId": "u04",
+"order": 1,
+"code": "M15-L1",
+"learn": "Activation functions (ReLU, sigmoid, softmax) and the Adam optimiser.",
+"outcome": "Explain when to use each activation, and what Adam improves.",
+"why": "These choices decide whether a network trains well.",
+"steps": [
+"Watch Course 2, week 2 and do the optional labs and the graded lab.",
+"Write in your own words when to use ReLU, sigmoid and softmax."
+],
+"links": [
+{
+"label": "Coursera: Machine Learning Specialization",
+"url": "https://www.coursera.org/specializations/machine-learning-introduction"
+}
+]
+},
+"tasks/w16-2": {
+"title": "Project 1: vector database",
+"weekId": "w16",
+"monthId": "u04",
+"order": 2,
+"code": "M15-L2",
+"learn": "Splitting pages into chunks and storing them in Chroma.",
+"outcome": "All your pages chunked and searchable in Chroma, with the source URL on every chunk.",
+"why": "Good chunks are the main thing that makes RAG answers accurate.",
+"steps": [
+"Split each page at its headings with Beautiful Soup, keeping the URL and heading with each chunk.",
+"Install chromadb and add the chunks to a persistent collection.",
+"Query it with 5 test questions and check the top chunk makes sense."
+],
+"project": "p1",
+"links": [
+{
+"label": "Chroma docs",
+"url": "https://docs.trychroma.com/"
+},
+{
+"label": "Beautiful Soup docs",
+"url": "https://www.crummy.com/software/BeautifulSoup/bs4/doc/"
+}
+]
+},
+"tasks/w16-3": {
+"title": "DSA: linked lists",
+"weekId": "w16",
+"monthId": "u04",
+"order": 3,
+"code": "M15-L3",
+"learn": "Fast and slow pointers on linked lists.",
+"outcome": "Solve 3 medium linked list problems.",
+"why": "Fast and slow pointers are a well-known technique worth knowing.",
+"steps": [
+"Draw each step on paper first.",
+"25 minutes each, no AI."
+],
+"dsa": 3,
+"links": [
+{
+"label": "Linked List Cycle",
+"url": "https://leetcode.com/problems/linked-list-cycle/"
+},
+{
+"label": "Remove Nth Node From End of List",
+"url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/"
+},
+{
+"label": "Reorder List",
+"url": "https://leetcode.com/problems/reorder-list/"
+}
+]
+},
+"weeks/w17": {
+"number": 16,
+"order": 16,
+"title": "Full RAG flow",
+"canDo": "judge a model properly, and get Project 1 answering with its sources",
+"why": "This is the module where Project 1 becomes a working RAG app you can show people.",
+"monthId": "u04",
+"phase": "ml",
+"routine": "blue"
+},
+"tasks/w17-1": {
+"title": "Advice for applying ML",
+"weekId": "w17",
+"monthId": "u04",
+"order": 1,
+"code": "M16-L1",
+"learn": "Train, validation and test sets, bias and variance, and error analysis.",
+"outcome": "Tell whether a model has high bias or high variance, and what to do about it.",
+"why": "It's how you'll improve Project 1's accuracy instead of guessing.",
+"steps": [
+"Watch Course 2, week 3 and do the optional labs and the graded lab.",
+"Split your Module 7 dataset into train, validation and test sets.",
+"Write down whether a simple model on it has high bias or high variance."
+],
+"links": [
+{
+"label": "Coursera: Machine Learning Specialization",
+"url": "https://www.coursera.org/specializations/machine-learning-introduction"
+}
+]
+},
+"tasks/w17-2": {
+"title": "Project 1: answers with sources",
+"weekId": "w17",
+"monthId": "u04",
+"order": 2,
+"code": "M16-L2",
+"learn": "Retrieval-augmented generation (RAG): find the best chunks, then have the LLM answer only from them.",
+"outcome": "A page where you ask a question and get an answer with links to its official sources.",
+"why": "Answering only from sources, with links, is what makes Project 1 trustworthy.",
+"steps": [
+"Get the top 4 chunks from Chroma for the question.",
+"Put them in the prompt with a rule: answer only from these sources, cite the URL, or say you don't know.",
+"Return the answer and the links, and show both on a simple HTML page."
+],
+"project": "p1",
+"links": [
+{
+"label": "Chroma docs",
+"url": "https://docs.trychroma.com/"
+},
+{
+"label": "Anthropic API docs",
+"url": "https://docs.anthropic.com/"
+}
+]
+},
+"tasks/w17-3": {
+"title": "DSA: harder linked lists",
+"weekId": "w17",
+"monthId": "u04",
+"order": 3,
+"code": "M16-L3",
+"learn": "Harder pointer problems.",
+"outcome": "Solve 3 medium problems to finish linked lists.",
+"why": "Finishing a topic fully means it won't surprise you later.",
+"steps": [
+"25 minutes each, no AI.",
+"Draw the pointers on paper first."
+],
+"dsa": 3,
+"links": [
+{
+"label": "Add Two Numbers",
+"url": "https://leetcode.com/problems/add-two-numbers/"
+},
+{
+"label": "Copy List with Random Pointer",
+"url": "https://leetcode.com/problems/copy-list-with-random-pointer/"
+},
+{
+"label": "Find the Duplicate Number",
+"url": "https://leetcode.com/problems/find-the-duplicate-number/"
+}
+]
+},
+"tasks/w18-2": {
+"title": "DSA: redo your hardest 2",
+"weekId": "w17",
+"monthId": "u04",
+"order": 4,
+"code": "M16-L4",
+"learn": "Fixing your weakest problems.",
+"outcome": "Your 2 hardest problems so far solved from scratch.",
+"why": "Your weak spots are where the learning is.",
+"steps": [
+"Pick the 2 problems you found hardest.",
+"Solve them from a blank editor with no notes."
+],
+"dsa": 2,
+"links": [
+{
+"label": "Your LeetCode submissions",
+"url": "https://leetcode.com/submissions/"
+}
+]
+},
+"months/u04": {
+"order": 4,
+"name": "Unit 4",
+"heading": "Unit 4: Neural networks and RAG",
+"theme": "Neural networks and RAG",
+"goal": "explain neural networks and embeddings, and get Project 1 answering with its sources.",
+"phase": "ml",
+"routine": "blue",
+"weekIds": [
+"w15",
+"w16",
+"w17"
+]
+},
+"checkpoints/u04": {
+"monthId": "u04",
+"order": 4,
+"text": "Project 1 answers questions and links the exact official page, and you can explain neural networks and embeddings without notes."
+},
+"weeks/w19": {
+"number": 17,
+"order": 17,
+"title": "Chat history",
+"canDo": "use decision trees, and give Project 1 a memory of the conversation",
+"why": "Chat history lets people ask follow-up questions, which makes Project 1 feel like a real product.",
+"monthId": "u05",
+"phase": "build",
+"routine": "green"
+},
+"tasks/w19-1": {
+"title": "Decision trees",
+"weekId": "w19",
+"monthId": "u05",
+"order": 1,
+"code": "M17-L1",
+"learn": "How decision trees split data, plus random forests and XGBoost.",
+"outcome": "Train a decision tree and a random forest and compare them.",
+"why": "Tree models are still the go-to for table data in many companies.",
+"steps": [
+"Watch Course 2, week 4 and do the optional labs and the graded lab.",
+"Train a scikit-learn decision tree and a random forest on a small dataset.",
+"Compare their test accuracy and explain the difference."
+],
+"links": [
+{
+"label": "Coursera: Machine Learning Specialization",
+"url": "https://www.coursera.org/specializations/machine-learning-introduction"
+},
+{
+"label": "scikit-learn: decision trees",
+"url": "https://scikit-learn.org/stable/modules/tree.html"
+},
+{
+"label": "scikit-learn: random forests and ensembles",
+"url": "https://scikit-learn.org/stable/modules/ensemble.html"
+}
+]
+},
+"tasks/w19-2": {
+"title": "Project 1: chat history",
+"weekId": "w19",
+"monthId": "u05",
+"order": 2,
+"code": "M17-L2",
+"learn": "Saving conversations in a SQL database.",
+"outcome": "Project 1 remembers the last few messages, so follow-up questions work.",
+"why": "Follow-ups are how real people ask, and it shows you can use databases in an AI app.",
+"steps": [
+"Create SQLite tables for conversations and messages (role, text, sources, time).",
+"Save every question and answer.",
+"Send the last 5 messages with each new question so follow-ups make sense."
+],
+"project": "p1",
+"links": [
+{
+"label": "Python sqlite3",
+"url": "https://docs.python.org/3/library/sqlite3.html"
+}
+]
+},
+"tasks/w19-3": {
+"title": "DSA: stacks and queues",
+"weekId": "w19",
+"monthId": "u05",
+"order": 3,
+"code": "M17-L3",
+"learn": "More stack practice, plus building a queue out of stacks.",
+"outcome": "Solve 3 problems.",
+"why": "These mix patterns, like real problems do.",
+"steps": [
+"25 minutes each, no AI.",
+"For Generate Parentheses, draw the choices as a tree first."
+],
+"dsa": 3,
+"links": [
+{
+"label": "Generate Parentheses",
+"url": "https://leetcode.com/problems/generate-parentheses/"
+},
+{
+"label": "Car Fleet",
+"url": "https://leetcode.com/problems/car-fleet/"
+},
+{
+"label": "Implement Queue using Stacks",
+"url": "https://leetcode.com/problems/implement-queue-using-stacks/"
+}
+]
+},
+"weeks/w20": {
+"number": 18,
+"order": 18,
+"title": "Test your AI",
+"canDo": "measure how accurate Project 1 really is, and make it refuse what it shouldn't answer",
+"why": "Measured results and safe refusals are what turn a demo into something people can trust.",
+"monthId": "u05",
+"phase": "build",
+"routine": "green"
+},
+"tasks/w20-1": {
+"title": "Project 1: test it properly",
+"weekId": "w20",
+"monthId": "u05",
+"order": 1,
+"code": "M18-L1",
+"learn": "Building a test set and measuring accuracy and refusals.",
+"outcome": "100 checked questions, with an accuracy score and a refusal score.",
+"why": "A measured number like “87% accurate” tells you, and anyone else, whether the system really works.",
+"steps": [
+"Keep the questions in a CSV: question, should it answer (yes or no), and the expected source.",
+"Write a script that runs them all and saves each answer, then mark them by hand.",
+"Work out accuracy and the refusal rate the way the Projects tab defines them for Project 1.",
+"Make it refuse questions the sources don't cover and questions that need personal professional advice (legal, medical, financial). Try two chunk sizes and keep the better one."
+],
+"project": "p1",
+"links": [
+{
+"label": "Python csv module",
+"url": "https://docs.python.org/3/library/csv.html"
+}
+]
+},
+"tasks/w20-2": {
+"title": "DSA: trees",
+"weekId": "w20",
+"monthId": "u05",
+"order": 2,
+"code": "M18-L2",
+"learn": "Binary trees and recursion.",
+"outcome": "Solve 3 easy tree problems.",
+"why": "Trees and recursion show up everywhere, from file systems to parsers.",
+"steps": [
+"Draw a small tree for each before coding.",
+"Solve each with recursion, then Maximum Depth again with a queue.",
+"25 minutes each, no AI."
+],
+"dsa": 3,
+"links": [
+{
+"label": "Maximum Depth of Binary Tree",
+"url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/"
+},
+{
+"label": "Invert Binary Tree",
+"url": "https://leetcode.com/problems/invert-binary-tree/"
+},
+{
+"label": "Same Tree",
+"url": "https://leetcode.com/problems/same-tree/"
+}
+]
+},
+"weeks/w21": {
+"number": 19,
+"order": 19,
+"title": "Docker",
+"canDo": "run Project 1 in Docker on any machine",
+"why": "Docker is how real apps are shipped: the same image runs on your laptop and in the cloud.",
+"monthId": "u05",
+"phase": "build",
+"routine": "green"
+},
+"tasks/w21-1": {
+"title": "Project 1 in Docker",
+"weekId": "w21",
+"monthId": "u05",
+"order": 1,
+"code": "M19-L1",
+"learn": "Packaging an app in a Docker container.",
+"outcome": "Project 1 running in Docker, with a comment on every Dockerfile line.",
+"why": "Almost every team ships apps in containers, and you'll need it to deploy in the next unit.",
+"steps": [
+"Install Docker Desktop.",
+"Write a Dockerfile from python:3.12-slim that installs requirements.txt and starts uvicorn.",
+"Add a .dockerignore, and pass the API key with --env-file.",
+"Write a comment above every line saying what it does."
+],
+"project": "p1",
+"links": [
+{
+"label": "Docker: get started",
+"url": "https://docs.docker.com/get-started/"
+},
+{
+"label": "FastAPI in containers",
+"url": "https://fastapi.tiangolo.com/deployment/docker/"
+}
+]
+},
+"tasks/w21-3": {
+"title": "DSA: more trees",
+"weekId": "w21",
+"monthId": "u05",
+"order": 2,
+"code": "M19-L2",
+"learn": "Tree problems that need information from both sides.",
+"outcome": "Solve 2 tree problems.",
+"why": "Returning two things from recursion is a key tree skill.",
+"steps": [
+"25 minutes each, no AI."
+],
+"dsa": 2,
+"links": [
+{
+"label": "Diameter of Binary Tree",
+"url": "https://leetcode.com/problems/diameter-of-binary-tree/"
+},
+{
+"label": "Balanced Binary Tree",
+"url": "https://leetcode.com/problems/balanced-binary-tree/"
+}
+]
+},
+"tasks/w22-2": {
+"title": "DSA: redo 2 tree problems",
+"weekId": "w21",
+"monthId": "u05",
+"order": 3,
+"code": "M19-L3",
+"learn": "Getting faster at trees.",
+"outcome": "Your 2 slowest tree problems solved again from scratch.",
+"why": "Solving a problem again, faster, shows it has really stuck.",
+"steps": [
+"Pick the 2 tree problems you were slowest on.",
+"Solve them from a blank editor."
+],
+"dsa": 2
+},
+"months/u05": {
+"order": 5,
+"name": "Unit 5",
+"heading": "Unit 5: Make Project 1 solid",
+"theme": "Make Project 1 solid",
+"goal": "give Project 1 memory, honest test results and a Docker image.",
+"phase": "build",
+"routine": "green",
+"weekIds": [
+"w19",
+"w20",
+"w21"
+]
+},
+"checkpoints/u05": {
+"monthId": "u05",
+"order": 5,
+"text": "Project 1 remembers the conversation, has measured test results, and runs in Docker."
+},
+"weeks/w23": {
+"number": 20,
+"order": 20,
+"title": "Deploy",
+"canDo": "put Project 1 online so anyone can use it",
+"why": "A live link lets anyone try what you built, and deploying teaches you what breaks outside your laptop.",
+"monthId": "u06",
+"phase": "build",
+"routine": "green"
+},
+"tasks/w23-1": {
+"title": "Deploy Project 1 to AWS",
+"weekId": "w23",
+"monthId": "u06",
+"order": 1,
+"code": "M20-L1",
+"learn": "Deploying a Docker app to a cloud server safely.",
+"outcome": "Project 1 live at a public URL, with a billing alert set.",
+"why": "Cloud deployment is how almost every real app reaches its users.",
+"steps": [
+"First, create a zero-spend budget in AWS Budgets with an email alert.",
+"Launch a free-tier EC2 instance and install Docker on it.",
+"Run your container with the API key as an environment variable, and open only the port you need.",
+"Test the public URL from your phone."
+],
+"project": "p1",
+"links": [
+{
+"label": "AWS Free Tier",
+"url": "https://aws.amazon.com/free/"
+},
+{
+"label": "AWS Budgets",
+"url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+},
+{
+"label": "Amazon EC2 docs",
+"url": "https://docs.aws.amazon.com/ec2/"
+}
+]
+},
+"tasks/w23-2": {
+"title": "DSA: trees",
+"weekId": "w23",
+"monthId": "u06",
+"order": 2,
+"code": "M20-L2",
+"learn": "Tree recursion with extra information passed down.",
+"outcome": "Solve 2 tree problems.",
+"why": "Passing values down a tree is a common recursive step.",
+"steps": [
+"25 minutes each, no AI."
+],
+"dsa": 2,
+"links": [
+{
+"label": "Subtree of Another Tree",
+"url": "https://leetcode.com/problems/subtree-of-another-tree/"
+},
+{
+"label": "Count Good Nodes in Binary Tree",
+"url": "https://leetcode.com/problems/count-good-nodes-in-binary-tree/"
+}
+]
+},
+"weeks/w24": {
+"number": 21,
+"order": 21,
+"title": "Write it up",
+"canDo": "show Project 1 off properly and get real people using it",
+"why": "A clear README, a demo video and real users turn a project into proof you can deliver.",
+"monthId": "u06",
+"phase": "build",
+"routine": "green"
+},
+"tasks/w24-1": {
+"title": "Project 1 README",
+"weekId": "w24",
+"monthId": "u06",
+"order": 1,
+"code": "M21-L1",
+"learn": "Writing a README that sells a project in 30 seconds.",
+"outcome": "A README with the problem, a diagram, how the RAG works, your results and a demo GIF.",
+"why": "Most people only read the README, so it has to do the talking.",
+"steps": [
+"Write the sections in this order: problem, diagram, how the RAG works, results, demo.",
+"Draw the diagram in Mermaid so GitHub shows it.",
+"Explain the RAG flow in 5 numbered steps, and paste your Module 18 test results as a table.",
+"Record a short GIF (under 10 MB) of one question being answered with sources."
+],
+"project": "p1",
+"links": [
+{
+"label": "GitHub: diagrams with Mermaid",
+"url": "https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams"
+}
+]
+},
+"tasks/w24-2": {
+"title": "Demo video and real testers",
+"weekId": "w24",
+"monthId": "u06",
+"order": 2,
+"code": "M21-L2",
+"learn": "Demoing your work and collecting feedback.",
+"outcome": "A 2-minute demo video, and feedback from 10 to 20 real people.",
+"why": "Real users and feedback show you what to fix next, and they’re rare in learning projects.",
+"steps": [
+"Script the 2 minutes: the problem, a real question, the sources it cites, and a refusal.",
+"Record the screen and upload it to YouTube as unlisted.",
+"Share the app with a few communities who need it, with a 3-question feedback form.",
+"Write down the top 3 things people asked for."
+],
+"project": "p1",
+"links": [
+{
+"label": "Google Forms",
+"url": "https://docs.google.com/forms/"
+}
+]
+},
+"tasks/w24-3": {
+"title": "DSA: tree traversals",
+"weekId": "w24",
+"monthId": "u06",
+"order": 3,
+"code": "M21-L3",
+"learn": "Tree traversal orders: level order, in-order and pre-order.",
+"outcome": "Solve 3 medium tree problems.",
+"why": "Traversal orders come up in almost every tree problem.",
+"steps": [
+"Write the traversal order on paper for a small tree first.",
+"25 minutes each, no AI."
+],
+"dsa": 3,
+"links": [
+{
+"label": "Binary Tree Right Side View",
+"url": "https://leetcode.com/problems/binary-tree-right-side-view/"
+},
+{
+"label": "Kth Smallest Element in a BST",
+"url": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/"
+},
+{
+"label": "Construct Binary Tree from Preorder and Inorder Traversal",
+"url": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/"
+}
+]
+},
+"months/u06": {
+"order": 6,
+"name": "Unit 6",
+"heading": "Unit 6: Ship Project 1",
+"theme": "Ship Project 1",
+"goal": "put Project 1 online with a clear write-up and real people using it.",
+"phase": "build",
+"routine": "green",
+"weekIds": [
+"w23",
+"w24"
+]
+},
+"checkpoints/u06": {
+"monthId": "u06",
+"order": 6,
+"text": "Project 1 is live with a link, a README write-up and a demo video, and real people have tried it."
+},
+"weeks/w25": {
+"number": 22,
+"order": 22,
+"title": "Clustering",
+"canDo": "group data with clustering, and keep DSA going",
+"why": "Clustering finds patterns in data without labels, and it rounds out your machine learning basics.",
+"monthId": "u07",
+"phase": "deeper",
+"routine": "blue"
+},
+"tasks/w25-1": {
+"title": "Clustering",
+"weekId": "w25",
+"monthId": "u07",
+"order": 1,
+"code": "M22-L1",
+"learn": "Unsupervised learning: k-means clustering and anomaly detection.",
+"outcome": "Group a dataset into clusters and plot them.",
+"why": "Not all data has labels, and clustering is how you find structure without them.",
+"steps": [
+"Watch Course 3, week 1 and do the optional labs and the graded lab.",
+"Run scikit-learn's KMeans on a small dataset with 3 different values of k.",
+"Plot the clusters and pick the k that makes the most sense."
+],
+"links": [
+{
+"label": "Coursera: Machine Learning Specialization",
+"url": "https://www.coursera.org/specializations/machine-learning-introduction"
+},
+{
+"label": "scikit-learn: clustering",
+"url": "https://scikit-learn.org/stable/modules/clustering.html"
+}
+]
+},
+"tasks/w25-2": {
+"title": "DSA: backtracking",
+"weekId": "w25",
+"monthId": "u07",
+"order": 2,
+"code": "M22-L2",
+"learn": "Backtracking: trying choices and undoing them.",
+"outcome": "Solve 3 backtracking problems.",
+"why": "Backtracking is how you solve “find every combination” questions.",
+"steps": [
+"Draw the decision tree on paper before coding.",
+"25 minutes each, no AI."
+],
+"dsa": 3,
+"links": [
+{
+"label": "Subsets",
+"url": "https://leetcode.com/problems/subsets/"
+},
+{
+"label": "Combination Sum",
+"url": "https://leetcode.com/problems/combination-sum/"
+},
+{
+"label": "Permutations",
+"url": "https://leetcode.com/problems/permutations/"
+}
+]
+},
+"tasks/w26-2": {
+"title": "DSA: 2 easy problems",
+"weekId": "w25",
+"monthId": "u07",
+"order": 3,
+"code": "M22-L3",
+"learn": "Keeping in practice alongside new topics.",
+"outcome": "2 easy problems solved.",
+"why": "A little practice keeps the habit alive.",
+"steps": [
+"Pick 2 easy problems from any topic you've done.",
+"25 minutes each, no AI."
+],
+"dsa": 2,
+"links": [
+{
+"label": "NeetCode practice list",
+"url": "https://neetcode.io/practice"
+}
+]
+},
+"weeks/w30": {
+"number": 23,
+"order": 23,
+"title": "Recommender systems",
+"canDo": "explain and build a simple recommender, and get strong at tree problems",
+"why": "Finishing the course gives you a full machine learning foundation.",
+"monthId": "u07",
+"phase": "deeper",
+"routine": "blue"
+},
+"tasks/w30-1": {
+"title": "Recommender systems",
+"weekId": "w30",
+"monthId": "u07",
+"order": 1,
+"code": "M23-L1",
+"learn": "How recommendations work: collaborative filtering and content-based filtering.",
+"outcome": "A small movie recommender built from real ratings.",
+"why": "Recommenders are one of the most common machine learning systems in industry.",
+"steps": [
+"Watch Course 3, weeks 2 and 3, and do the labs. You can skim the reinforcement learning part.",
+"Download the MovieLens small dataset.",
+"Build a simple recommender that suggests 5 movies for one user."
+],
+"links": [
+{
+"label": "Coursera: Machine Learning Specialization",
+"url": "https://www.coursera.org/specializations/machine-learning-introduction"
+},
+{
+"label": "MovieLens datasets",
+"url": "https://grouplens.org/datasets/movielens/"
+}
+]
+},
+"tasks/w30-2": {
+"title": "DSA: 6 tree problems",
+"weekId": "w30",
+"monthId": "u07",
+"order": 2,
+"code": "M23-L2",
+"learn": "A full round of tree practice.",
+"outcome": "Solve 6 tree problems.",
+"why": "Trees come up in a lot of real problems.",
+"steps": [
+"Do one a day, 25 minutes each, no AI.",
+"Draw the tree first every time."
+],
+"dsa": 6,
+"links": [
+{
+"label": "Binary Tree Level Order Traversal",
+"url": "https://leetcode.com/problems/binary-tree-level-order-traversal/"
+},
+{
+"label": "Validate Binary Search Tree",
+"url": "https://leetcode.com/problems/validate-binary-search-tree/"
+},
+{
+"label": "Lowest Common Ancestor of a BST",
+"url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/"
+},
+{
+"label": "Symmetric Tree",
+"url": "https://leetcode.com/problems/symmetric-tree/"
+},
+{
+"label": "Path Sum",
+"url": "https://leetcode.com/problems/path-sum/"
+},
+{
+"label": "Binary Tree Zigzag Level Order Traversal",
+"url": "https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/"
+}
+]
+},
+"tasks/w31-3": {
+"title": "DSA: mixed review",
+"weekId": "w30",
+"monthId": "u07",
+"order": 3,
+"code": "M23-L3",
+"learn": "One problem from every topic so far.",
+"outcome": "6 problems solved under time pressure.",
+"why": "Mixed, timed practice shows whether you can spot the pattern on your own.",
+"steps": [
+"Redo one problem each from arrays, two pointers, sliding window, stacks, binary search and linked lists.",
+"30 minutes each, timed, no AI."
+],
+"dsa": 6,
+"links": [
+{
+"label": "NeetCode practice list",
+"url": "https://neetcode.io/practice"
+}
+]
+},
+"months/u07": {
+"order": 7,
+"name": "Unit 7",
+"heading": "Unit 7: More machine learning",
+"theme": "More machine learning",
+"goal": "find structure in unlabelled data and build a recommender.",
+"phase": "deeper",
+"routine": "blue",
+"weekIds": [
+"w25",
+"w30"
+]
+},
+"checkpoints/u07": {
+"monthId": "u07",
+"order": 7,
+"text": "you can explain clustering and recommenders, and when to use them instead of a supervised model."
+},
+"weeks/w32": {
+"number": 24,
+"order": 24,
+"title": "PyTorch basics",
+"canDo": "train a small neural network in PyTorch, and solve graph problems",
+"why": "PyTorch is the main deep learning library in industry and research.",
+"monthId": "u08",
+"phase": "deeper",
+"routine": "blue"
+},
+"tasks/w32-1": {
+"title": "PyTorch basics",
+"weekId": "w32",
+"monthId": "u08",
+"order": 1,
+"code": "M24-L1",
+"learn": "Tensors, datasets, building a model and training it in PyTorch.",
+"outcome": "A small image classifier trained on FashionMNIST.",
+"why": "Most AI teams and research code use PyTorch.",
+"steps": [
+"Open the tutorial in Google Colab with a GPU.",
+"Type the code yourself, section by section.",
+"When it trains, change one thing (layers, learning rate or epochs) and write down how accuracy changes."
+],
+"links": [
+{
+"label": "PyTorch: Learn the Basics",
+"url": "https://pytorch.org/tutorials/beginner/basics/intro.html"
+},
+{
+"label": "Google Colab (free GPU)",
+"url": "https://colab.research.google.com/"
+}
+]
+},
+"tasks/w32-2": {
+"title": "DSA: graphs",
+"weekId": "w32",
+"monthId": "u08",
+"order": 2,
+"code": "M24-L2",
+"learn": "Graphs, and searching them with BFS and DFS.",
+"outcome": "Solve 4 graph problems.",
+"why": "Graph search is behind maps, networks and dependency problems.",
+"steps": [
+"Solve Number of Islands with both BFS and DFS.",
+"25 minutes each for the others, no AI.",
+"Explain why Rotting Oranges needs BFS."
+],
+"dsa": 4,
+"links": [
+{
+"label": "Number of Islands",
+"url": "https://leetcode.com/problems/number-of-islands/"
+},
+{
+"label": "Max Area of Island",
+"url": "https://leetcode.com/problems/max-area-of-island/"
+},
+{
+"label": "Clone Graph",
+"url": "https://leetcode.com/problems/clone-graph/"
+},
+{
+"label": "Rotting Oranges",
+"url": "https://leetcode.com/problems/rotting-oranges/"
+}
+]
+},
+"weeks/w33": {
+"number": 25,
+"order": 25,
+"title": "Tool use and agents",
+"canDo": "explain how tool calling works, and build an AI agent by hand",
+"why": "Agents that use tools are a big part of AI work right now, and building one yourself makes you stand out.",
+"monthId": "u08",
+"phase": "deeper",
+"routine": "blue"
+},
+"tasks/w33-1": {
+"title": "How tool calling works",
+"weekId": "w33",
+"monthId": "u08",
+"order": 1,
+"code": "M25-L1",
+"learn": "What the model receives and sends back at each step when it uses a tool.",
+"outcome": "Explain the tool-calling cycle in 4 steps, with real request and response examples.",
+"why": "Agents are built on tool calling, so you need to understand what happens underneath.",
+"steps": [
+"Read the tool use guide for the LLM API you use.",
+"Make one call with a single tool and print the raw request and response at each step.",
+"Write the cycle in 4 steps: tools sent, tool call returned, your code runs it, result sent back."
+],
+"links": [
+{
+"label": "Anthropic API docs (see Tool use)",
+"url": "https://docs.anthropic.com/"
+}
+]
+},
+"tasks/w33-2": {
+"title": "Build an agent by hand",
+"weekId": "w33",
+"monthId": "u08",
+"order": 2,
+"code": "M25-L2",
+"learn": "Writing an agent loop with no framework.",
+"outcome": "A working agent with 2 tools that copes when a tool fails.",
+"why": "Building it without a framework means you understand how agents really work.",
+"steps": [
+"Pick 2 tools, for example a calculator and a page fetcher.",
+"Loop: send the messages, run any tool call, add the result, and stop at a final answer or after 5 steps.",
+"When a tool errors, send the error back as the tool result, and test it with a tool that always fails."
+],
+"links": [
+{
+"label": "Anthropic API docs (see Tool use)",
+"url": "https://docs.anthropic.com/"
+}
+]
+},
+"tasks/w33-3": {
+"title": "DSA: harder graphs",
+"weekId": "w33",
+"monthId": "u08",
+"order": 3,
+"code": "M25-L3",
+"learn": "Harder graph searches, including spotting cycles.",
+"outcome": "Solve 3 medium graph problems.",
+"why": "Course Schedule teaches dependency order, which real systems use too.",
+"steps": [
+"Draw the graph for a small example first.",
+"25 minutes each, no AI."
+],
+"dsa": 3,
+"links": [
+{
+"label": "Course Schedule",
+"url": "https://leetcode.com/problems/course-schedule/"
+},
+{
+"label": "Pacific Atlantic Water Flow",
+"url": "https://leetcode.com/problems/pacific-atlantic-water-flow/"
+},
+{
+"label": "Surrounded Regions",
+"url": "https://leetcode.com/problems/surrounded-regions/"
+}
+]
+},
+"months/u08": {
+"order": 8,
+"name": "Unit 8",
+"heading": "Unit 8: PyTorch and agents",
+"theme": "PyTorch and agents",
+"goal": "train a model in PyTorch, and build an AI agent by hand.",
+"phase": "deeper",
+"routine": "blue",
+"weekIds": [
+"w32",
+"w33"
+]
+},
+"checkpoints/u08": {
+"monthId": "u08",
+"order": 8,
+"text": "you’ve trained a PyTorch model, and built an agent with tool calling that you can explain step by step."
+},
+"weeks/w34": {
+"number": 26,
+"order": 26,
+"title": "Start Project 2",
+"canDo": "start Project 2 and get a large set of real documents into your code",
+"why": "Project 2 teaches you to handle big, complex documents that cross-reference each other, a harder retrieval problem than Project 1.",
+"monthId": "u09",
+"phase": "second",
+"routine": "green"
+},
+"tasks/w34-1": {
+"title": "Start Project 2",
+"weekId": "w34",
+"monthId": "u09",
+"order": 1,
+"code": "M26-L1",
+"learn": "Using a public API to fetch a large set of structured documents.",
+"outcome": "A first working request to a public document API, and 3 long documents chosen.",
+"why": "Every Project 2 answer depends on getting the source data right.",
+"steps": [
+"Pick a source of long, structured documents with a public API. The lessons use a country’s laws (Australia’s Federal Register of Legislation) as the example; your own country’s legislation site, technical standards or a large project’s docs work too.",
+"Make a first request from Python, then pick 3 documents that a real person would need to search, for example 3 laws a small business must follow.",
+"Read the site's terms of use before storing any text."
+],
+"project": "p2",
+"links": [
+{
+"label": "Federal Register of Legislation",
+"url": "https://www.legislation.gov.au/"
+}
+]
+},
+"tasks/w34-2": {
+"title": "Project 2: split documents into sections",
+"weekId": "w34",
+"monthId": "u09",
+"order": 2,
+"code": "M26-L2",
+"learn": "Turning long documents into clean, citable sections.",
+"outcome": "Each document stored as sections, with section number, heading, text and version date.",
+"why": "Clean sections are what let Project 2 cite the exact section.",
+"steps": [
+"Get the latest version of each document.",
+"Split it into sections (number, heading, text) and save the version date with each one.",
+"Store them as JSON or in SQLite.",
+"Check the section counts against each document's contents page."
+],
+"project": "p2",
+"links": [
+{
+"label": "Federal Register of Legislation",
+"url": "https://www.legislation.gov.au/"
+}
+]
+},
+"tasks/w34-3": {
+"title": "DSA: heaps",
+"weekId": "w34",
+"monthId": "u09",
+"order": 3,
+"code": "M26-L3",
+"learn": "Heaps (priority queues) with Python's heapq.",
+"outcome": "Solve 3 heap problems.",
+"why": "Heaps solve “top k” and scheduling questions quickly.",
+"steps": [
+"Read the heapq docs first.",
+"25 minutes each, no AI."
+],
+"dsa": 3,
+"links": [
+{
+"label": "Python heapq",
+"url": "https://docs.python.org/3/library/heapq.html"
+},
+{
+"label": "Kth Largest Element in a Stream",
+"url": "https://leetcode.com/problems/kth-largest-element-in-a-stream/"
+},
+{
+"label": "Last Stone Weight",
+"url": "https://leetcode.com/problems/last-stone-weight/"
+},
+{
+"label": "K Closest Points to Origin",
+"url": "https://leetcode.com/problems/k-closest-points-to-origin/"
+}
+]
+},
+"weeks/w35": {
+"number": 27,
+"order": 27,
+"title": "Test Project 2",
+"canDo": "measure Project 2’s search accuracy",
+"why": "Measured results make Project 2 believable.",
+"monthId": "u09",
+"phase": "second",
+"routine": "green"
+},
+"tasks/w35-1": {
+"title": "Project 2: test and log",
+"weekId": "w35",
+"monthId": "u09",
+"order": 1,
+"code": "M27-L1",
+"learn": "Measuring search accuracy and adding logging.",
+"outcome": "50 checked test questions with a top-5 accuracy score, and a log of every query.",
+"why": "A clear accuracy number is something people can trust.",
+"steps": [
+"Write 50 questions a real user would ask, each with the right section number, found by reading the documents yourself.",
+"Write a script that checks whether that section is in the top 5 results (target 80% or more).",
+"Use Python's logging module to save each query, its results and the time taken."
+],
+"project": "p2",
+"links": [
+{
+"label": "Python logging guide",
+"url": "https://docs.python.org/3/howto/logging.html"
+}
+]
+},
+"tasks/w35-3": {
+"title": "DSA: more heaps",
+"weekId": "w35",
+"monthId": "u09",
+"order": 2,
+"code": "M27-L2",
+"learn": "Medium heap problems.",
+"outcome": "Solve 2 medium heap problems.",
+"why": "Task Scheduler is a classic heap and greedy problem.",
+"steps": [
+"25 minutes each, no AI."
+],
+"dsa": 2,
+"links": [
+{
+"label": "Task Scheduler",
+"url": "https://leetcode.com/problems/task-scheduler/"
+},
+{
+"label": "Kth Largest Element in an Array",
+"url": "https://leetcode.com/problems/kth-largest-element-in-an-array/"
+}
+]
+},
+"weeks/w37": {
+"number": 28,
+"order": 28,
+"title": "Accounts, permissions and audit log",
+"canDo": "add accounts, permissions and an audit log to Project 2",
+"why": "These are what real organisations need before they trust an app with their data.",
+"monthId": "u09",
+"phase": "second",
+"routine": "green"
+},
+"tasks/w37-1": {
+"title": "Project 2: accounts and audit log",
+"weekId": "w37",
+"monthId": "u09",
+"order": 1,
+"code": "M28-L1",
+"learn": "Login, roles and permissions, and keeping an audit log.",
+"outcome": "Project 2 with organisation accounts, admin and member roles, and a log of every answer and its sources.",
+"why": "Accounts, permissions and audit logs are what organisations need before they trust an app with their data.",
+"steps": [
+"Add organisations and users tables with admin and member roles.",
+"Log in with FastAPI's OAuth2 password flow and JWT tokens.",
+"Check organisation membership on every endpoint.",
+"Write each question, answer, sources, user and time to an audit_log table that only admins can read."
+],
+"project": "p2",
+"links": [
+{
+"label": "FastAPI: OAuth2 with JWT",
+"url": "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/"
+}
+]
+},
+"tasks/w36-3": {
+"title": "DSA: dynamic programming intro",
+"weekId": "w37",
+"monthId": "u09",
+"order": 2,
+"code": "M28-L2",
+"learn": "Dynamic programming: solving a problem by reusing answers to smaller ones.",
+"outcome": "Solve Climbing Stairs with recursion, then with a loop.",
+"why": "DP questions worry most candidates, so starting slowly pays off.",
+"steps": [
+"Solve it with plain recursion first.",
+"Then add memoisation, then rewrite it as a loop."
+],
+"dsa": 1,
+"links": [
+{
+"label": "Climbing Stairs",
+"url": "https://leetcode.com/problems/climbing-stairs/"
+}
+]
+},
+"tasks/w37-2": {
+"title": "DSA: dynamic programming",
+"weekId": "w37",
+"monthId": "u09",
+"order": 3,
+"code": "M28-L3",
+"learn": "Classic DP problems.",
+"outcome": "Solve 2 DP problems.",
+"why": "These two patterns cover many DP questions.",
+"steps": [
+"Write the rule (the recurrence) in one line before coding.",
+"25 minutes each, no AI."
+],
+"dsa": 2,
+"links": [
+{
+"label": "House Robber",
+"url": "https://leetcode.com/problems/house-robber/"
+},
+{
+"label": "Coin Change",
+"url": "https://leetcode.com/problems/coin-change/"
+}
+]
+},
+"weeks/w38": {
+"number": 29,
+"order": 29,
+"title": "Deploy Project 2",
+"canDo": "put Project 2 online",
+"why": "Deploying a second, more complex app shows you understand the steps rather than following a recipe.",
+"monthId": "u09",
+"phase": "second",
+"routine": "green"
+},
+"tasks/w38-1": {
+"title": "Deploy Project 2",
+"weekId": "w38",
+"monthId": "u09",
+"order": 1,
+"code": "M29-L1",
+"learn": "Reusing your deployment setup for a second app.",
+"outcome": "Project 2 live at a public URL, tested with admin and member accounts.",
+"why": "Deploying a second time shows the skill is real, not a one-off.",
+"steps": [
+"Reuse your earlier Dockerfile and AWS setup, and check the billing alert is still on.",
+"Pass secrets as environment variables, and open only the port you need.",
+"Test the public URL with an admin account and a member account."
+],
+"project": "p2",
+"links": [
+{
+"label": "AWS Free Tier",
+"url": "https://aws.amazon.com/free/"
+},
+{
+"label": "Docker: get started",
+"url": "https://docs.docker.com/get-started/"
+}
+]
+},
+"tasks/w38-2": {
+"title": "DSA: more dynamic programming",
+"weekId": "w38",
+"monthId": "u09",
+"order": 2,
+"code": "M29-L2",
+"learn": "Harder DP problems.",
+"outcome": "Solve 2 medium DP problems.",
+"why": "These are common medium-level DP questions.",
+"steps": [
+"Write the recurrence in one line before coding.",
+"25 minutes each, no AI."
+],
+"dsa": 2,
+"links": [
+{
+"label": "Longest Increasing Subsequence",
+"url": "https://leetcode.com/problems/longest-increasing-subsequence/"
+},
+{
+"label": "Word Break",
+"url": "https://leetcode.com/problems/word-break/"
+}
+]
+},
+"weeks/w39": {
+"number": 30,
+"order": 30,
+"title": "Write it up",
+"canDo": "explain Project 2 clearly to anyone",
+"why": "Explaining a system clearly is how you find out whether you really understand it.",
+"monthId": "u09",
+"phase": "second",
+"routine": "green"
+},
+"tasks/w39-1": {
+"title": "Project 2 README",
+"weekId": "w39",
+"monthId": "u09",
+"order": 1,
+"code": "M30-L1",
+"learn": "Writing up a project so anyone can understand it.",
+"outcome": "A README with the problem, a diagram, how search over long documents works, the results, security features and a demo GIF.",
+"why": "A clear write-up lets anyone understand your work in a minute.",
+"steps": [
+"Cover the problem, an architecture diagram in Mermaid, and how search over long documents works.",
+"Add the test results (top-5 accuracy, refusal rate) as a table.",
+"Describe the accounts and audit logging, and add a demo GIF."
+],
+"project": "p2",
+"links": [
+{
+"label": "GitHub: diagrams with Mermaid",
+"url": "https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams"
+}
+]
+},
+"tasks/w39-3": {
+"title": "DSA: intervals",
+"weekId": "w39",
+"monthId": "u09",
+"order": 2,
+"code": "M30-L2",
+"learn": "Interval problems: sort first, then merge.",
+"outcome": "Solve 2 interval problems.",
+"why": "Intervals come up in scheduling questions all the time.",
+"steps": [
+"Sort first, then draw the intervals on a line.",
+"25 minutes each, no AI."
+],
+"dsa": 2,
+"links": [
+{
+"label": "Merge Intervals",
+"url": "https://leetcode.com/problems/merge-intervals/"
+},
+{
+"label": "Insert Interval",
+"url": "https://leetcode.com/problems/insert-interval/"
+}
+]
+},
+"months/u09": {
+"order": 9,
+"name": "Unit 9",
+"heading": "Unit 9: Project 2: a bigger system",
+"theme": "Project 2: a bigger system",
+"goal": "build a second, harder RAG system with accounts, an audit log and measured accuracy.",
+"phase": "second",
+"routine": "green",
+"weekIds": [
+"w34",
+"w35",
+"w37",
+"w38",
+"w39"
+]
+},
+"checkpoints/u09": {
+"monthId": "u09",
+"order": 9,
+"text": "Project 2 is live, measures its retrieval accuracy, has accounts and an audit log, and has a clear write-up."
+},
+"weeks/w40": {
+"number": 31,
+"order": 31,
+"title": "Keep practising",
+"canDo": "solve new problems while explaining your thinking out loud",
+"why": "Problem-solving fades without practice, and explaining your thinking out loud makes it clearer.",
+"monthId": "u10",
+"phase": "second",
+"routine": "green"
+},
+"tasks/w40-2": {
+"title": "DSA: one interval problem",
+"weekId": "w40",
+"monthId": "u10",
+"order": 1,
+"code": "M31-L1",
+"learn": "One more interval pattern.",
+"outcome": "Solve Non-overlapping Intervals.",
+"why": "It keeps problem-solving going alongside project work.",
+"steps": [
+"25 minutes, no AI."
+],
+"dsa": 1,
+"links": [
+{
+"label": "Non-overlapping Intervals",
+"url": "https://leetcode.com/problems/non-overlapping-intervals/"
+}
+]
+},
+"tasks/w41-2": {
+"title": "DSA: think out loud",
+"weekId": "w40",
+"monthId": "u10",
+"order": 2,
+"code": "M31-L2",
+"learn": "Solving problems while explaining out loud.",
+"outcome": "2 new medium problems solved, explained as you go.",
+"why": "Talking while you code makes your thinking clearer, and shows where it isn’t.",
+"steps": [
+"Pick 2 medium problems you haven't done from the Blind 75 list.",
+"25 minutes each, explaining out loud as you go."
+],
+"dsa": 2,
+"links": [
+{
+"label": "NeetCode practice (Blind 75 list)",
+"url": "https://neetcode.io/practice"
+}
+]
+},
+"tasks/w42-2": {
+"title": "DSA: one new problem",
+"weekId": "w40",
+"monthId": "u10",
+"order": 3,
+"code": "M31-L3",
+"learn": "Staying sharp.",
+"outcome": "1 new medium problem, explained out loud.",
+"why": "It keeps your problem-solving sharp.",
+"steps": [
+"Pick 1 medium problem you haven't done.",
+"25 minutes, explaining out loud."
+],
+"dsa": 1,
+"links": [
+{
+"label": "NeetCode practice",
+"url": "https://neetcode.io/practice"
+}
+]
+},
+"months/u10": {
+"order": 10,
+"name": "Unit 10",
+"heading": "Unit 10: Keep practising",
+"theme": "Keep practising",
+"goal": "keep your problem-solving sharp and explain your thinking out loud.",
+"phase": "second",
+"routine": "green",
+"weekIds": [
+"w40"
+]
+},
+"checkpoints/u10": {
+"monthId": "u10",
+"order": 10,
+"text": "you can solve a new medium problem while explaining your thinking out loud."
+},
+"skills/py-collections": {
+"name": "Lists, dicts and sets: mutability, references, time cost",
+"group": "programming",
+"groupName": "Programming",
+"groupOrder": 1,
+"order": 1,
+"weekIds": [
+"w02"
+]
+},
+"skills/py-reading": {
+"name": "Reading other people's Python and explaining it",
+"group": "programming",
+"groupName": "Programming",
+"groupOrder": 1,
+"order": 2,
+"weekIds": [
+"w02"
+]
+},
+"skills/py-decorators": {
+"name": "Decorators",
+"group": "programming",
+"groupName": "Programming",
+"groupOrder": 1,
+"order": 3,
+"weekIds": [
+"w03"
+]
+},
+"skills/py-generators": {
+"name": "Generators",
+"group": "programming",
+"groupName": "Programming",
+"groupOrder": 1,
+"order": 4,
+"weekIds": [
+"w03"
+]
+},
+"skills/py-context": {
+"name": "Context managers",
+"group": "programming",
+"groupName": "Programming",
+"groupOrder": 1,
+"order": 5,
+"weekIds": [
+"w03"
+]
+},
+"skills/py-types": {
+"name": "Type hints",
+"group": "programming",
+"groupName": "Programming",
+"groupOrder": 1,
+"order": 6,
+"weekIds": [
+"w03"
+]
+},
+"skills/py-async": {
+"name": "async/await",
+"group": "programming",
+"groupName": "Programming",
+"groupOrder": 1,
+"order": 7,
+"weekIds": [
+"w03"
+]
+},
+"skills/py-noai": {
+"name": "Writing a 150-line program with no AI",
+"group": "programming",
+"groupName": "Programming",
+"groupOrder": 1,
+"order": 8,
+"weekIds": [
+"w05"
+]
+},
+"skills/big-o": {
+"name": "Big O",
+"group": "dsa",
+"groupName": "DSA",
+"groupOrder": 2,
+"order": 9,
+"weekIds": [
+"w02"
+]
+},
+"skills/arrays": {
+"name": "Arrays",
+"group": "dsa",
+"groupName": "DSA",
+"groupOrder": 2,
+"order": 10,
+"weekIds": [
+"w02",
+"w07"
+]
+},
+"skills/hash-maps": {
+"name": "Hash maps",
+"group": "dsa",
+"groupName": "DSA",
+"groupOrder": 2,
+"order": 11,
+"weekIds": [
+"w03",
+"w07"
+]
+},
+"skills/two-pointers": {
+"name": "Two pointers",
+"group": "dsa",
+"groupName": "DSA",
+"groupOrder": 2,
+"order": 12,
+"weekIds": [
+"w06"
+]
+},
+"skills/sliding-window": {
+"name": "Sliding window",
+"group": "dsa",
+"groupName": "DSA",
+"groupOrder": 2,
+"order": 13,
+"weekIds": [
+"w08"
+]
+},
+"skills/stacks": {
+"name": "Stacks",
+"group": "dsa",
+"groupName": "DSA",
+"groupOrder": 2,
+"order": 14,
+"weekIds": [
+"w10"
+]
+},
+"skills/binary-search": {
+"name": "Binary search",
+"group": "dsa",
+"groupName": "DSA",
+"groupOrder": 2,
+"order": 15,
+"weekIds": [
+"w12"
+]
+},
+"skills/linked-lists": {
+"name": "Linked lists",
+"group": "dsa",
+"groupName": "DSA",
+"groupOrder": 2,
+"order": 16,
+"weekIds": [
+"w16"
+]
+},
+"skills/trees": {
+"name": "Trees",
+"group": "dsa",
+"groupName": "DSA",
+"groupOrder": 2,
+"order": 17,
+"weekIds": [
+"w20",
+"w30"
+]
+},
+"skills/graphs": {
+"name": "Graphs (BFS/DFS)",
+"group": "dsa",
+"groupName": "DSA",
+"groupOrder": 2,
+"order": 18,
+"weekIds": [
+"w32"
+]
+},
+"skills/heaps": {
+"name": "Heaps",
+"group": "dsa",
+"groupName": "DSA",
+"groupOrder": 2,
+"order": 19,
+"weekIds": [
+"w34"
+]
+},
+"skills/vectors": {
+"name": "Vectors",
+"group": "maths",
+"groupName": "Maths",
+"groupOrder": 3,
+"order": 20,
+"weekIds": [
+"w04",
+"w06"
+]
+},
+"skills/matrix-mult": {
+"name": "Matrix multiplication",
+"group": "maths",
+"groupName": "Maths",
+"groupOrder": 3,
+"order": 21,
+"weekIds": [
+"w06"
+]
+},
+"skills/mean-variance": {
+"name": "Mean and variance",
+"group": "maths",
+"groupName": "Maths",
+"groupOrder": 3,
+"order": 22,
+"weekIds": [
+"w08"
+]
+},
+"skills/distributions": {
+"name": "Distributions and the normal distribution",
+"group": "maths",
+"groupName": "Maths",
+"groupOrder": 3,
+"order": 23,
+"weekIds": [
+"w08"
+]
+},
+"skills/bayes": {
+"name": "Bayes' rule",
+"group": "maths",
+"groupName": "Maths",
+"groupOrder": 3,
+"order": 24,
+"weekIds": [
+"w08"
+]
+},
+"skills/derivatives": {
+"name": "Derivatives",
+"group": "maths",
+"groupName": "Maths",
+"groupOrder": 3,
+"order": 25,
+"weekIds": [
+"w09"
+]
+},
+"skills/gradient-descent": {
+"name": "Gradient descent",
+"group": "maths",
+"groupName": "Maths",
+"groupOrder": 3,
+"order": 26,
+"weekIds": [
+"w09",
+"w11"
+]
+},
+"skills/numpy": {
+"name": "NumPy: arrays, indexing, vector maths",
+"group": "data",
+"groupName": "Data",
+"groupOrder": 4,
+"order": 27,
+"weekIds": [
+"w06"
+]
+},
+"skills/pandas": {
+"name": "pandas: load, clean and group a dataset",
+"group": "data",
+"groupName": "Data",
+"groupOrder": 4,
+"order": 28,
+"weekIds": [
+"w07"
+]
+},
+"skills/matplotlib": {
+"name": "matplotlib charts",
+"group": "data",
+"groupName": "Data",
+"groupOrder": 4,
+"order": 29,
+"weekIds": [
+"w07"
+]
+},
+"skills/linear-regression": {
+"name": "Linear regression",
+"group": "ml",
+"groupName": "Machine learning",
+"groupOrder": 5,
+"order": 30,
+"weekIds": [
+"w10"
+]
+},
+"skills/multiple-regression": {
+"name": "Multiple regression",
+"group": "ml",
+"groupName": "Machine learning",
+"groupOrder": 5,
+"order": 31,
+"weekIds": [
+"w11"
+]
+},
+"skills/logistic-regression": {
+"name": "Logistic regression",
+"group": "ml",
+"groupName": "Machine learning",
+"groupOrder": 5,
+"order": 32,
+"weekIds": [
+"w12"
+]
+},
+"skills/overfitting": {
+"name": "Overfitting",
+"group": "ml",
+"groupName": "Machine learning",
+"groupOrder": 5,
+"order": 33,
+"weekIds": [
+"w12"
+]
+},
+"skills/neural-networks": {
+"name": "Neural networks",
+"group": "ml",
+"groupName": "Machine learning",
+"groupOrder": 5,
+"order": 34,
+"weekIds": [
+"w15"
+]
+},
+"skills/training-nn": {
+"name": "Training neural networks",
+"group": "ml",
+"groupName": "Machine learning",
+"groupOrder": 5,
+"order": 35,
+"weekIds": [
+"w16"
+]
+},
+"skills/applying-ml": {
+"name": "Advice for applying ML",
+"group": "ml",
+"groupName": "Machine learning",
+"groupOrder": 5,
+"order": 36,
+"weekIds": [
+"w17"
+]
+},
+"skills/decision-trees": {
+"name": "Decision trees",
+"group": "ml",
+"groupName": "Machine learning",
+"groupOrder": 5,
+"order": 37,
+"weekIds": [
+"w19"
+]
+},
+"skills/clustering": {
+"name": "Clustering",
+"group": "ml",
+"groupName": "Machine learning",
+"groupOrder": 5,
+"order": 38,
+"weekIds": [
+"w25"
+]
+},
+"skills/recommenders": {
+"name": "Recommender systems",
+"group": "ml",
+"groupName": "Machine learning",
+"groupOrder": 5,
+"order": 39,
+"weekIds": [
+"w30"
+]
+},
+"skills/pytorch": {
+"name": "PyTorch: tensors and training a classifier",
+"group": "ml",
+"groupName": "Machine learning",
+"groupOrder": 5,
+"order": 40,
+"weekIds": [
+"w32"
+]
+},
+"skills/tokens": {
+"name": "Tokens and context windows",
+"group": "ai",
+"groupName": "AI engineering",
+"groupOrder": 6,
+"order": 41,
+"weekIds": [
+"w11"
+]
+},
+"skills/temperature": {
+"name": "Temperature",
+"group": "ai",
+"groupName": "AI engineering",
+"groupOrder": 6,
+"order": 42,
+"weekIds": [
+"w11"
+]
+},
+"skills/hallucination": {
+"name": "Why models make things up",
+"group": "ai",
+"groupName": "AI engineering",
+"groupOrder": 6,
+"order": 43,
+"weekIds": [
+"w11"
+]
+},
+"skills/embeddings": {
+"name": "Embeddings and cosine similarity",
+"group": "ai",
+"groupName": "AI engineering",
+"groupOrder": 6,
+"order": 44,
+"weekIds": [
+"w15"
+]
+},
+"skills/vector-db": {
+"name": "Chunking and a vector database (Chroma)",
+"group": "ai",
+"groupName": "AI engineering",
+"groupOrder": 6,
+"order": 45,
+"weekIds": [
+"w16"
+]
+},
+"skills/rag": {
+"name": "RAG: retrieve, prompt, cite the source",
+"group": "ai",
+"groupName": "AI engineering",
+"groupOrder": 6,
+"order": 46,
+"weekIds": [
+"w17"
+]
+},
+"skills/evals": {
+"name": "Test sets: accuracy and refusals",
+"group": "ai",
+"groupName": "AI engineering",
+"groupOrder": 6,
+"order": 47,
+"weekIds": [
+"w20",
+"w35"
+]
+},
+"skills/tool-calling": {
+"name": "How tool calling works",
+"group": "ai",
+"groupName": "AI engineering",
+"groupOrder": 6,
+"order": 48,
+"weekIds": [
+"w33"
+]
+},
+"skills/agent-loop": {
+"name": "An agent loop that handles tool failures",
+"group": "ai",
+"groupName": "AI engineering",
+"groupOrder": 6,
+"order": 49,
+"weekIds": [
+"w33"
+]
+},
+"skills/legal-retrieval": {
+"name": "Retrieval over long documents by section and version",
+"group": "ai",
+"groupName": "AI engineering",
+"groupOrder": 6,
+"order": 50,
+"weekIds": [
+"w34"
+]
+},
+"skills/fastapi": {
+"name": "FastAPI request flow",
+"group": "build",
+"groupName": "Build and deploy",
+"groupOrder": 7,
+"order": 51,
+"weekIds": [
+"w12"
+]
+},
+"skills/llm-endpoint": {
+"name": "A hand-written LLM endpoint",
+"group": "build",
+"groupName": "Build and deploy",
+"groupOrder": 7,
+"order": 52,
+"weekIds": [
+"w13"
+]
+},
+"skills/sql": {
+"name": "Chat history in SQL",
+"group": "build",
+"groupName": "Build and deploy",
+"groupOrder": 7,
+"order": 53,
+"weekIds": [
+"w19"
+]
+},
+"skills/docker": {
+"name": "Docker and the Dockerfile",
+"group": "build",
+"groupName": "Build and deploy",
+"groupOrder": 7,
+"order": 54,
+"weekIds": [
+"w21",
+"w38"
+]
+},
+"skills/aws": {
+"name": "Deploying to AWS (free tier, billing alert)",
+"group": "build",
+"groupName": "Build and deploy",
+"groupOrder": 7,
+"order": 55,
+"weekIds": [
+"w23",
+"w38"
+]
+},
+"skills/readme": {
+"name": "README write-up and demo",
+"group": "build",
+"groupName": "Build and deploy",
+"groupOrder": 7,
+"order": 56,
+"weekIds": [
+"w24",
+"w39"
+]
+},
+"skills/external-api": {
+"name": "Using the Federal Register API",
+"group": "build",
+"groupName": "Build and deploy",
+"groupOrder": 7,
+"order": 57,
+"weekIds": [
+"w34"
+]
+},
+"skills/logging": {
+"name": "Logging",
+"group": "build",
+"groupName": "Build and deploy",
+"groupOrder": 7,
+"order": 58,
+"weekIds": [
+"w35"
+]
+},
+"skills/auth-audit": {
+"name": "Accounts, permissions and audit logs",
+"group": "build",
+"groupName": "Build and deploy",
+"groupOrder": 7,
+"order": 59,
+"weekIds": [
+"w37"
+]
+},
+"projects/p1": {
+"title": "Project 1",
+"order": 1,
+"name": "an assistant that answers only from official sources",
+"heading": "Project 1: an assistant that answers only from official sources",
+"fields": [
+{
+"label": "The problem",
+"text": "official information (public services, university rules, product documentation) is long, changes often and is hard to search. A plain chatbot makes answers up."
+},
+{
+"label": "Pick your area",
+"text": "choose sources you care about and can check: the public services where you live, your university’s policies, a city council’s pages, or an open-source project’s docs."
+},
+{
+"label": "What it does",
+"text": "answers a question using only those pages, links the exact page it used, and refuses when the sources don’t cover the question or it would need personal professional advice."
+},
+{
+"label": "What proves it works",
+"text": "100 real questions with checked answers. Accuracy counts only the questions it should answer, and refusing one counts as wrong; the refusal rate counts only the ones it shouldn’t answer."
+},
+{
+"label": "Go further",
+"text": "answer in a second language and check the answer still matches the source, re-check the sources on a schedule and flag pages that changed, and log every answer with its sources."
+}
+],
+"metrics": [
+{
+"key": "accuracy",
+"label": "Test accuracy",
+"target": "85%+ on your test questions",
+"unit": "%"
+},
+{
+"key": "refusal",
+"label": "Refusal rate",
+"target": "95%+ of the questions it shouldn’t answer",
+"unit": "%"
+},
+{
+"key": "questions",
+"label": "Test questions",
+"target": "100 real questions with checked answers",
+"unit": ""
+},
+{
+"key": "users",
+"label": "Testers",
+"target": "10–20 real people",
+"unit": ""
+}
+]
+},
+"projects/p2": {
+"title": "Project 2",
+"order": 2,
+"name": "search and answers over long, connected documents",
+"heading": "Project 2: search and answers over long, connected documents",
+"fields": [
+{
+"label": "The problem",
+"text": "some documents are huge and point to each other: laws, technical standards, big manuals. Finding the one section that matters is slow, even for experts."
+},
+{
+"label": "What it does",
+"text": "fetches the documents from a public API, splits them into sections, finds the sections relevant to a question, and cites the exact section number."
+},
+{
+"label": "The example in the lessons",
+"text": "Australia’s Federal Register of Legislation. Use your own country’s legislation site, a standards body or a large project’s docs if you prefer: the techniques are the same."
+},
+{
+"label": "What proves it works",
+"text": "test questions checked against the documents by hand, and retrieval accuracy on long sections that cross-reference each other."
+},
+{
+"label": "Go further",
+"text": "fine-tune a reranker, track changes between versions, and add organisation accounts, permissions, audit logs and monitoring."
+}
+],
+"metrics": [
+{
+"key": "accuracy",
+"label": "Retrieval accuracy",
+"target": "the right section in the top 5 results for 80%+ of test questions",
+"unit": "%"
+},
+{
+"key": "refusal",
+"label": "Refusal rate",
+"target": "95%+ of the questions it shouldn’t answer",
+"unit": "%"
+},
+{
+"key": "questions",
+"label": "Test questions",
+"target": "50 questions checked against the documents",
+"unit": ""
+}
+]
+},
+"guardrails/g1": {
+"order": 1,
+"label": "Cite every answer",
+"text": "every answer links the exact page or section it came from, so people can check it themselves.",
+"checks": {
+"p1": {
+"done": false
+},
+"p2": {
+"done": false
+}
+}
+},
+"guardrails/g2": {
+"order": 2,
+"label": "Refuse when unsure",
+"text": "if the sources don’t cover the question, it says so instead of guessing. It never gives personal legal, medical, financial or immigration advice, and points people to a qualified professional.",
+"checks": {
+"p1": {
+"done": false
+},
+"p2": {
+"done": false
+}
+}
+},
+"guardrails/g3": {
+"order": 3,
+"label": "Respect the sources",
+"text": "read each site’s terms of use and copyright before storing text. Attribute it, link to it, say if you changed it, and don’t suggest the source endorses you.",
+"checks": {
+"p1": {
+"done": false
+},
+"p2": {
+"done": false
+}
+}
+},
+"guardrails/g4": {
+"order": 4,
+"label": "Protect privacy",
+"text": "collect as little personal information as you can. Don’t store questions alongside names, ID numbers or addresses, and don’t send personal data to an API you haven’t checked.",
+"checks": {
+"p1": {
+"done": false
+},
+"p2": {
+"done": false
+}
+}
+},
+"guardrails/g5": {
+"order": 5,
+"label": "Say what it is",
+"text": "tell users it’s an AI assistant and a learning project, not an official service. Before a public launch, get someone who knows the law where you live to review it.",
+"checks": {
+"p1": {
+"done": false
+},
+"p2": {
+"done": false
+}
+}
+}
+}
