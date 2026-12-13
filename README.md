@@ -1,5 +1,7 @@
 # AI Engineer Roadmap
 
+**Live site: https://kylev202.github.io/ai-engineer-roadmap/** (works on phone and desktop, and offline after the first visit)
+
 A free, self-paced roadmap of the concepts behind AI engineering: Python, data and maths,
 machine learning, how LLMs work, embeddings and RAG, evaluation, deployment, PyTorch and agents.
 
@@ -10,9 +12,18 @@ Python editor that runs in your browser. Along the way you build two real projec
 **There are no dates and no deadlines.** You go at your own pace: the app simply shows the first
 module you haven't finished.
 
+## Who it's for
+
+Anyone who wants to understand how AI systems are built, not just use them: students, career
+changers, and developers moving into AI. You need a computer and some time. No maths degree or prior
+machine learning is expected; Unit 1 starts from Python basics.
+
+It's a study plan, not a job-hunting plan: every step is there to help you understand a concept
+well enough to explain it and build with it.
+
 ## Use it
 
-Open the site and press **Start lesson**. That's it: no sign-up, no account.
+Open the site and press **Start lesson**. That's it: no sign-up, no account, no cost.
 
 - **Roadmap**: the path through every unit and module, with where you are.
 - **Skills**: rate yourself on each concept (learning, can explain it, proven) and link your evidence.
@@ -48,6 +59,24 @@ Andrew Ng's Machine Learning Specialization, NeetCode, FastAPI, PyTorch and the 
    accounts and an audit log. The lessons use Australian legislation as the worked example; any large
    document set (your country's laws, technical standards, a big project's docs) works the same way.
 
+## How a lesson works
+
+1. **Warm-up**: up to 3 questions from earlier lessons, so you keep what you learned (missed
+   questions come back after 1, 3, 7 and 21 days).
+2. **Cards**: one idea at a time, with code, diagrams and a quick check after each.
+3. **Explain it back**: write the idea in your own words, then compare with the key points.
+4. **Quiz**: a few questions to finish.
+
+Build lessons open a small code editor instead, with a brief, hints and tests. Python runs in
+your browser (Pyodide), so there is nothing to install.
+
+## Tips
+
+- Finish a module before you start the next one. There's no rush and no deadline.
+- If you're stuck on a problem for 25 minutes, read the solution, then solve it again yourself a few days later.
+- Write the code yourself. Use AI to explain things, not to write your answers.
+- Use **Skills** honestly: "proven" means you have something to show for it, like a repo or a notebook.
+
 ## Run it locally
 
 It's a static site with no build step.
@@ -68,6 +97,11 @@ The site appears at `https://<your-user>.github.io/ai-engineer-roadmap/`.
 - `lessons/<unit>.json`: the lesson content (cards, checks, quiz, and the editor projects for build lessons).
 - After changing any file the app caches, bump `CACHE` in `sw.js` so returning visitors get the update.
 
+## Contributing
+
+Corrections and improvements are welcome. Open an issue for a mistake in a lesson, a broken link
+or an idea for a new module, or send a pull request. Please run `node test/run.js` before you do.
+
 ## Tests
 
 ```sh
@@ -75,3 +109,11 @@ npm i -D playwright
 node test/run.js          # the self-paced flow, every tab, and that every lesson has content
 node test/lab.js <dir>    # the in-browser Python editor; <dir> holds an unpacked pyodide npm package
 ```
+
+## License
+
+- Code: [MIT](LICENSE)
+- Roadmap and lesson content: [CC BY 4.0](LICENSE-CONTENT.md). Share and adapt it freely, with credit.
+
+Linked courses, documentation and practice sites belong to their owners. Nothing here is
+affiliated with or endorsed by them.
